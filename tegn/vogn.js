@@ -5,7 +5,7 @@ const BILX=578,KJT={
     sete:{fører:508,pass:458,dyr:328,y:-187,dyrY:-178,z:.86,dyrZ:1,glans:0},boble:{dyr:[330,226],pass:[462,236],fører:[512,236]},
     foran:'M424 -148L424 -220Q426 -232 440 -232L520 -232Q536 -230 546 -218L560 -201L560 -148Z',bakrute:'M288 -224L376 -224Q383 -224 383 -217L383 -163Q383 -156 376 -156L288 -156Q281 -156 281 -163L281 -217Q281 -224 288 -224Z',
     skygger:[[10,730]],dør:g=>åpenDør(g),tegn:(l,v)=>{bobil(l);if(v)vol(l,q=>{q.fillStyle='#f4f8fd';q.fill(sm([[14,-282],[22,-294],[60,-303],[240,-304],[440,-303],[500,-290],[548,-258],[500,-277],[440,-290],[240,-290],[50,-288]]))},{r:4,d:.3,l:.4,dark:'#5a74a0'})}},
-  vogn:{boks:[-50,-308,1210,370],hjul:[170,BILX+104,BILX+392],lengde:1060,bredde:.76,fra:-1650,lykt:[BILX+464,-88],bak:[-24,-132],eksos:BILX-4,dørrute:[298,-236,60,62],ruter:[[14,-230,102,74],[150,-230,92,74],[402,-230,48,54]],
+  vogn:{boks:[-50,-308,1210,370],hjul:[170,BILX+104,BILX+392],lengde:1060,bredde:.76,fra:-1650,lykt:[BILX+464,-88],bak:[-24,-132],eksos:BILX-4,dørrute:[298,-236,60,62],inn:[740,122],bildør:g=>bilDør(g),ruter:[[14,-230,102,74],[150,-230,92,74],[402,-230,48,54]],
     sete:{fører:BILX+270,pass:BILX+228,dyr:BILX+146,y:-147,dyrY:-141,z:.66,dyrZ:.72,glans:BILX-220},boble:{dyr:[BILX+146,206],pass:[BILX+230,206],fører:[BILX+272,206]},
     foran:`M${BILX+200} -124v-42h52q26 4 44 16l30 26Z`,bakrute:`M${BILX+106} -124v-41l86 -1v42Z`,skygger:[[-20,486],[BILX+6,BILX+476]],dør:g=>vognDør(g,true),tegn:(l,v)=>{personbil(l,v);campingvogn(l,v)}}};
 let KJ=KJT.bobil;

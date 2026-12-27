@@ -6,7 +6,9 @@ const påVei=()=>REISE&&(REISE.fase==='vei'||REISE.fase==='fram');
 function startReise(){if(REISE)return true;if(!klarNå||!L||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(HIST)ryddHistorie();sier=[];
   REISE={fase:'pakk',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0};KAM.hånd=0;$('hopp').hidden=false;visTittel(O.reise.til[SET.plass]);lagVei(L.sted,L.år);
   for(const a of[A.p0,A.p1,A.dyr]){a.svar=0;a.fr=null;a.sluttdir=0;a.vei=[];a.løper=false;a.går=false;a.har=a.bærer=null;if(a.sk){a.akt='reise';a.still='stå'}else Object.assign(a,{ærend:null,neste:0,til:0});if(a.borte&&a.x<0){a.borte=false;a.x=-470}else if(!a.borte&&a.x<-470)a.x=-470}
-  const g0=(a,x,y,still,dir)=>{if(a.borte)return;a.vei=rute(a,x,y);a.sluttdir=dir;a.still=still};g0(A.p0,262,108,'pakke',1);g0(A.p1,96,112,'rekke',1);if(!A.dyr.borte)A.dyr.vei=[[190,126]];A.dyr.gjør='sitte';A.dyr.sluttdir=1;return true}
+  // De som er inne i vognen eller teltet, må ut og bort til bilen
+  if(KJ.inn)for(const a of[A.p0,A.p1,A.dyr])if(a.borte&&abs(a.x-316)<90)Object.assign(a,{borte:false,x:316,y:10});
+  const g0=(a,x,y,still,dir)=>{if(a.borte)return;a.vei=rute(a,x,y);a.sluttdir=dir;a.still=still};g0(A.p0,262,108,'pakke',1);g0(A.p1,96,112,'rekke',1);if(!A.dyr.borte)A.dyr.vei=[...(A.dyr.y<60?[[316,118]]:[]),[190,126]];A.dyr.gjør='sitte';A.dyr.sluttdir=1;return true}
 function sluttReise(){REISE=null;VEI=null;sier=[];$('hopp').hidden=true;$('tunnel').hidden=true;nå='';for(const a of[A.p0,A.p1]){a.akt='';a.still='stå'}A.dyr.til=0}
 // Hopp over: rett til det nye stedet
 function hoppReise(){if(!REISE)return;const bygger=!klarNå;sluttReise();if(bygger){$('vent').hidden=false;$('vent').style.opacity=1}else if(L.sted!==SET.plass)bygg();else{A.dyr.x=20;A.dyr.y=104;nyPlan(planlagt(minutt(),LYS),true)}}
@@ -14,16 +16,18 @@ const fase=n=>{REISE.fase=n;REISE.u=0;REISE.sagt=0};
 STILL.rekke=t=>({vis:'bak',h:[0,-90],l:sin(t*2.2)*.012,n:[-15+sin(t*2.6)*2,-178+sin(t*3.1)*5],f:[15+sin(t*2.6)*2,-176+sin(t*3.1+1)*5],fn:[-9,-9],ff:[9,-9]});
 STILL.pakke=t=>({vis:'side',h:[-7,-84],l:.42+sin(t*2.7)*.05,n:[44+sin(t*3.3)*7,-74+sin(t*2.7)*7],f:[48+sin(t*3.3+.7)*7,-78+sin(t*2.7+.5)*6],fn:[-13,-9],ff:[13,-9],u:'ned'});
 const alle=()=>[A.p0,A.p1,A.dyr],ved=(a,...v)=>{const[x,y]=KJ.inn||[316,a.sk?100:118];return[[x,y],...v]},inn=a=>{if(!a.borte){a.vei=ved(a,[KJ.inn?.[0]||316,10]);a.sluttdir=0;a.still='stå'}};
+// Med campingvogn sitter alle i bilen, så døra på vognen er lukket når leiren er pakket
+const vogndør=()=>!!KJ.inn&&!KJ.ute;
 function reiseliv(dt){const R=REISE;R.u+=dt;VEI?.kø.shift()?.();for(const a of alle())flytt(a,dt,a.sk?104:130);
-  if(R.fase==='pakk'){if(!R.klar&&(R.u>9||alle().every(a=>!a.vei.length)))R.klar=true;if(R.klar&&R.p<1){R.p=min(1,R.p+dt/5);if(R.p>=1){inn(A.dyr);R.gå=t}}
+  if(R.fase==='pakk'){if(!R.klar&&(R.u>9||alle().every(a=>!a.vei.length)))R.klar=true;if(R.klar&&R.p<1){R.p=min(1,R.p+dt/5);if(R.p>=1){inn(A.dyr);R.gå=t;R.dør=!vogndør()}}
     if(R.p>=1){if(!R.n1&&t>R.gå+.7){R.n1=1;inn(A.p1)}if(!R.n0&&t>R.gå+1.6){R.n0=1;inn(A.p0)}for(const a of alle())if(!a.borte&&!a.vei.length&&hypot(a.x-(KJ.inn?.[0]||316),a.y-10)<6)a.borte=true;if(alle().every(a=>a.borte)||t>R.gå+12){for(const a of alle()){a.borte=true;a.vei=[]}fase('ut')}}}
-  else if(R.fase==='ut'){R.dør=R.u<.7;if(R.u>.7&&!R.kropp)lagBilbilde();const v=max(0,R.u-1.9);R.fart=v*210;R.x=105*v*v;R.slør=kl(3.9,4.7,v);if(v>4.75){fase('vei');R.km=0}}
+  else if(R.fase==='ut'){R.dør=R.u<.7&&!vogndør();if(R.u>.7&&!R.kropp)lagBilbilde();const v=max(0,R.u-1.9);R.fart=v*210;R.x=105*v*v;R.slør=kl(3.9,4.7,v);if(v>4.75){fase('vei');R.km=0}}
   else if(R.fase==='vei'||R.fase==='fram'){R.fart=FART;R.km+=FART*dt;const vei=R.fase==='vei',S=O.reise,si=(n,k,fra,s)=>{if(R.sagt===n&&R.u>fra){R.sagt++;sier=[{a:k,tekst:s,til:t+2.4}]}};
     if(vei){si(0,R.pass,3.2,S.snart);si(1,R.sjåfør,5.9,S.svar);R.slør=max(1-kl(0,.7,R.u),kl(10.9,11.4,R.u));if(R.u>11.45)tunnelInn()}
     else{si(0,R.pass,3.2,S.ser[L.sted]);si(1,'dyr',5.9,(HUND.katt?O.sier.katt:O.sier.hund)[1]);R.slør=max(1-kl(0,.5,R.u),kl(9.6,10.2,R.u));if(R.u>10.25){fase('inn');R.x=KJ.fra;R.p=1;sier=[]}}}
-  else if(R.fase==='inn'){const T=4.6,q=min(1,R.u/T);R.x=KJ.fra*(1-q)**2;R.fart=-2*KJ.fra/T*(1-q);R.slør=1-kl(0,.7,R.u);if(R.u>T+.9){R.x=0;R.fart=0;R.dør=true;fase('opp');for(const a of alle()){Object.assign(a,{x:KJ.inn?.[0]||316,y:10,vei:[],borte:true,akt:'reise',svar:0,sluttdir:1})}}}
+  else if(R.fase==='inn'){const T=4.6,q=min(1,R.u/T);R.x=KJ.fra*(1-q)**2;R.fart=-2*KJ.fra/T*(1-q);R.slør=1-kl(0,.7,R.u);if(R.u>T+.9){R.x=0;R.fart=0;R.dør=!vogndør();fase('opp');for(const a of alle()){Object.assign(a,{x:KJ.inn?.[0]||316,y:10,vei:[],borte:true,akt:'reise',svar:0,sluttdir:1})}}}
   else if(R.fase==='opp'){const ut=(n,a,s,v,still)=>{if(!R[n]&&R.u>s){R[n]=1;a.borte=false;a.vei=v;a.still=still}};ut('o0',A.dyr,.5,ved(A.dyr,[130,126]));ut('o1',A.p1,1.3,ved(A.p1,[96,112]),'rekke');ut('o2',A.p0,2.6,ved(A.p0,[262,108]),'pakke');
-    if(R.u>5&&(!KJ.ute||R.p<1||R.u>12||!A.p0.vei.length&&!A.p1.vei.length)){R.p=max(0,R.p-dt/4.5);if(R.p<=0)sluttReise()}}
+    if(R.u>5&&(!KJ.inn||R.p<1||R.u>12||!A.p0.vei.length&&!A.p1.vei.length)){R.dør=true;R.p=max(0,R.p-dt/4.5);if(R.p<=0)sluttReise()}}
   R&&(R.hjul+=(R.fart||0)*dt/35)}
 
 // ---- Bobilen i fart: folkene i vinduene og hjul som ruller ----
