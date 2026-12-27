@@ -38,7 +38,7 @@ STEDER.kobenhavn={...STEDER.by,
     // Bak leiren: hus fra Nyhavn, Rundetårn, trærne i Tivoli og husene i handlegaten
     g.save();g.translate(BX,G0);g.scale(K,K);
     for(let i=0;i<46;i++)blob(g,el(rr(446,706),rr(-96,-186),rr(12,26),rr(12,22)),v?['#dfe7ee','#8d9894'][i%2]:mix(...(Å.løv||['#6b5a4c','#8a7664']).slice(0,2),rnd()),.9,2.4);
-    for(const[X,b,n,eh,f,t]of[[22,78,5,56,0,'sal'],[101,84,5,60,1,'sal'],[186,76,6,52,2,'sal'],[263,84,5,57,3,'gavl'],[714,92,5,60,4,'sal'],[807,104,5,64,5,'trapp']])hus(g,D,X,-88,b,{n,eh,farge:KBH.HUS[f],tak:t,mål:.66,nær:1,snø:v,butikk:f===0?['BAGERI','#b8332c']:f===4?['KAFFE','#2f6b62']:null,lys:reg(0)});
+    for(const[X,b,n,eh,f,t]of[[22,78,5,56,0,'sal'],[101,84,5,60,1,'sal'],[186,76,6,52,2,'sal'],[263,84,5,57,3,'gavl'],[714,92,5,60,4,'sal'],[807,104,5,64,5,'trapp']])hus(g,D,X,-88,b,{n,eh,farge:KBH.HUS[f],tak:t,mål:.66,nær:1,snø:v,butikk:f===0?['FLØDEBOLLER','#b8332c']:f===4?['KAFFE','#2f6b62']:null,lys:reg(0)});
     rundetårn(g,reg(0),v);g.restore();return C},
   bakke(g,D,Å,år){const v=Å.snø;STEDER.by.bakke(g,D,Å,år);g.save();g.translate(BX,G0);g.scale(K,K);
     // Sykkelveien foran leiren

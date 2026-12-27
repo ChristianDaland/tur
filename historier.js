@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København og Hongkong), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen' eller 'hongkong'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København, Hongkong og London), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen', 'hongkong' eller 'london'. 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -14,7 +14,7 @@
 // skjer er en hendelse i forteller.js. se er hvem kameraet følger på smale skjermer.
 const HISTORIER={
  kopp:{navn:['Første kopp','First cup'],når:['kaffe'],
-  idé:'Ingen skal snakkes til før første kopp',vending:'Etter kaffen er det den trøtte som er lys våken',poeng:'Den første får sin egen replikk tilbake',
+  idé:'Ingen skal snakkes til før første kopp',vending:'Etter koppen er det den trøtte som er lys våken',poeng:'Den første får sin egen replikk tilbake',
   start:{a:{til:[112,64],dir:1,still:'stå'},b:{til:[226,50],dir:1,still:'sitteKopp'},d:{til:[20,122],dir:1,gjør:'sitte'}},
   steg:[{sek:1},
    {a:{still:'snakke'},si:['a','God morgen! Skal vi gå tur?','Good morning! Shall we go for a walk?']},
@@ -175,11 +175,11 @@ const HISTORIER={
    {b:{dir:-1,still:'snakke'},d:{til:[56,126],dir:-1,gjør:'stå'},si:['b','Hjem. Huset har han med seg.','Home. He carries it with him.'],sek:2.8,se:0},
    {skjer:'vinker',d:{gjør:'sitte'},a:{til:[150,116],dir:-1,still:'jubel'},b:{still:'vente'},sek:3.2,se:0}]},
 
- sugerøret:{navn:['Kaffe på Mars','Coffee on Mars'],når:['kaffe','jobb','tur'],krav:'mars',viser:'sugerør',
-  idé:'Endelig kaffe i solen på Mars',vending:'Koppen stopper i hjelmen, men dyret kommer med et sugerør',poeng:'Beste kaffen på planeten er også den eneste',
+ sugerøret:{navn:['En kopp på Mars','A cup on Mars'],når:['kaffe','jobb','tur'],krav:'mars',viser:'sugerør',
+  idé:'Endelig noe varmt å drikke i solen på Mars',vending:'Koppen stopper i hjelmen, men dyret kommer med et sugerør',poeng:'Beste koppen på planeten er også den eneste',
   start:{a:{til:[226,50],dir:1,still:'sitteKopp'},b:{til:[424,50],dir:-1,still:'sitteLe'},d:{til:[330,126],dir:1,gjør:'ligge'}},
   steg:[{sek:1.2,se:326},
-   {a:{still:'sittePrat'},b:{still:'sitteUndre'},si:['a','Endelig kaffe i solen.','Coffee in the sun, at last.'],sek:2.4,se:326},
+   {a:{still:'sittePrat'},b:{still:'sitteUndre'},si:['a','Endelig en kopp i solen.','A cup in the sun, at last.'],sek:2.4,se:326},
    {a:{still:'sitteDrikk'},sek:.7,se:300},
    {skjer:'klonk',d:{gjør:'sitte'},sek:1.4,se:300},
    {a:{still:'sitteUndre'},si:['a','Koppen stopper i hjelmen.','The cup stops at the helmet.'],sek:2.6,se:326},
@@ -188,7 +188,7 @@ const HISTORIER={
    {skjer:'finnRør',d:{til:[296,126],dir:-1,gjør:'stå'},b:{still:'sitteUndre'},se:326},
    {b:{still:'sittePrat'},si:['b','Se hvem som fant sugerøret!','Look who found the straw!'],sek:2.6,se:326},
    {skjer:'giRør',a:{still:'sitteDrikk'},d:{gjør:'sitte'},b:{still:'sitteUndre'},sek:2.8,se:326},
-   {a:{still:'sittePrat'},si:['a','Beste kaffen på planeten!','Best coffee on the planet!'],sek:2.6,se:326},
+   {a:{still:'sittePrat'},si:['a','Beste koppen på planeten!','Best cup on the planet!'],sek:2.6,se:326},
    {a:{still:'sitteKopp'},b:{still:'sittePrat'},si:['b','Den eneste også.','The only one, too.'],sek:2.6,se:326},
    {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{gjør:'ligge'},sek:2.6,se:326}]},
 
@@ -235,5 +235,20 @@ const HISTORIER={
    {a:{still:'vente'},b:{still:'snakke'},si:['b','Rolig. Den er bare av pels.','Easy. That one is only fur.'],sek:2.8,se:10},
    {skjer:'løveDans',b:{still:'vente'},d:{gjør:'sitte'},sek:2.2,se:-10},
    {a:{still:'jubel'},b:{still:'jubel'},d:{til:[30,128],dir:-1,gjør:'stå',z:24},sek:.7,se:0},
-   {d:{z:0},sek:.6,se:0},{d:{z:24},sek:.6,se:0},{d:{z:0,gjør:'sitte'},sek:2.2,se:0}]}
+   {d:{z:0},sek:.6,se:0},{d:{z:24},sek:.6,se:0},{d:{z:0,gjør:'sitte'},sek:2.2,se:0}]},
+
+ vakten:{navn:['Vakten','The guard'],når:['kaffe','jobb','tur'],krav:'london',
+  idé:'Vakten får ikke røre seg, og de prøver å få frem et smil',vending:'Vakten danser så snart de snur ryggen til',poeng:'Bare dyret så det, og de to deler hemmeligheten',
+  start:{a:{til:[64,112],dir:-1,still:'stå'},b:{til:[196,108],dir:-1,still:'vente'},d:{til:[-24,128],dir:-1,gjør:'sitte'}},
+  steg:[{sek:.8,se:-10},
+   {a:{still:'snakke'},si:['a','Vakten får ikke røre seg.','The guard is not allowed to move.'],sek:2.6,se:-10},
+   {a:{still:'vente'},b:{still:'snakke'},si:['b','Ikke et lite smil engang?','Not even a tiny smile?'],sek:2.4,se:-10},
+   {a:{still:'jubel'},b:{still:'jubel'},sek:2.4,se:-20},
+   {a:{til:[72,112],dir:1,still:'vente'},b:{dir:1,still:'snakke'},si:['b','Nei. Helt umulig.','No. Quite impossible.'],sek:2.2,se:-10},
+   {b:{still:'vente'},skjer:'vaktDans',d:{til:[-46,128],dir:-1,gjør:'stå'},sek:3.6,se:-40},
+   {si:['d'],sek:1.3,se:-40},
+   {skjer:'vaktStille',a:{dir:-1,still:'tenke'},b:{dir:-1,still:'tenke'},sek:1.6,se:-20},
+   {a:{still:'snakke'},si:['a','Hva så du? Alt er jo helt stille.','What did you see? All is still.'],sek:2.8,se:-10},
+   {a:{til:[150,112],dir:1,still:'vente'},b:{til:[270,112],dir:1,still:'stå'},d:{til:[-70,126],dir:-1,gjør:'sitte'},sek:1,se:-30},
+   {skjer:'vaktHilse',sek:3,se:-40}]}
 };

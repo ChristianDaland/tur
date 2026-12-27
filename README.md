@@ -24,6 +24,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/nordpol.js` | Nordpolen: isen, verkstedet, isbjørnen, nordlyset og selve polen |
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
 | `tegn/hongkong.js` | Hongkong: skyskraperne, neonskiltene, trikken, løven og flyet på reisen |
+| `tegn/london.js` | London: broen, klokketårnet, hjulet, bussen, vakten og toget under havet |
 | `reise.js` | reisen: pakke, kjøre, tunnel, ferge, isbryter eller rakett og rigge opp |
 | `last.js` | henter alle filene i rekkefølge, og prøver igjen når en fil ikke kommer fram |
 | `ord.js` | all tekst på norsk og engelsk |
@@ -49,7 +50,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn`, `sydhav`, `mars`, `nordpol`, `manen` eller `hongkong`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn`, `sydhav`, `mars`, `nordpol`, `manen`, `hongkong` eller `london`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
@@ -83,6 +84,7 @@ Nye filer legges inn som `<link rel="preload">` i `index.html`, i den rekkefølg
 - [x] Del 5e: Nordpolen, med isbryter og nordlys
 - [x] Del 5f: Månen, med svart himmel og jorden over leiren
 - [x] Del 5g: Hongkong, med fly dit og en løve som danser
+- [x] Del 5h: London, med tog under havet og en vakt som ikke får røre seg
 
 ## Nytt sted
 
