@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav', 'mars' eller 'nordpol'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol' eller 'manen'. 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -205,5 +205,21 @@ const HISTORIER={
    {b:{still:'tenke'},d:{til:[-30,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-88,46],løp:1,gjør:'stå'},se:-80},{d:{til:[-148,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-70,120],dir:1,løp:1,gjør:'sitte'},se:-80},
    {b:{still:'snakke'},si:['b','Den løp jorden rundt!','It ran around the world!'],sek:2.6,se:-80},
    {b:{still:'stå'},a:{still:'snakke'},si:['a','Og er hjemme til kaffen.','And is back in time for coffee.'],sek:2.8,se:-80},
-   {a:{still:'jubel'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.6,se:-80}]}
+   {a:{still:'jubel'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.6,se:-80}]},
+
+ osten:{navn:['Månen er av ost','The Moon is made of cheese'],når:['kaffe','jobb','tur'],krav:'manen',
+  idé:'De snakker om at månen skal være laget av ost',vending:'Den ene sier det bare er stein, men dyret finner en ost',poeng:'Da er det bare kjeksen som mangler',
+  start:{a:{til:[150,112],dir:-1,still:'stå'},b:{til:[12,112],dir:1,still:'vente'},d:{til:[80,126],dir:-1,gjør:'sitte'}},
+  steg:[{sek:1.2,se:60},
+   {a:{still:'snakke'},si:['a','Noen sier at månen er av ost.','Some say the moon is cheese.'],sek:2.6,se:60},
+   {a:{still:'vente'},b:{still:'snakke'},si:['b','Tull. Det er bare stein.','Nonsense. It is only rock.'],sek:2.6,se:60},
+   {b:{still:'vente'},d:{til:[-118,122],dir:-1,løp:1,gjør:'snuse'},se:0},
+   {a:{still:'tenke'},sek:2,se:-40},
+   {skjer:'finnOst',d:{gjør:'stå'},sek:.9,se:-40},
+   {si:['d'],sek:1.4,se:-40},
+   {d:{til:[96,126],dir:1,løp:1,gjør:'stå'},b:{still:'tenke'},se:60},
+   {skjer:'giOst',a:{still:'vente'},d:{gjør:'sitte'},sek:1.4,se:60},
+   {b:{still:'snakke'},si:['b','Det tar jeg i meg igjen.','I take that back.'],sek:2.6,se:60},
+   {b:{still:'vente'},a:{still:'snakke'},si:['a','Tok vi med kjeks?','Did we bring crackers?'],sek:2.6,se:60},
+   {a:{still:'vente'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.4,se:60}]}
 };

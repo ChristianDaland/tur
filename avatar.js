@@ -12,7 +12,7 @@ const rensNavn=n=>typeof n==='string'?n.replace(/[^\p{L}\p{N} .'-]/gu,'').trim()
 // Bare kjente valg slipper gjennom, også fra lager og fra en innlimt kode
 const rens=(q,i=0)=>{const u={navn:rensNavn(q?.navn)};for(const k in AV)u[k]=AV[k].includes(q?.[k])?q[k]:START[i][k]??STD[k]??AV[k][0];return u};
 // klima 'sol': kortermet skjorte og shorts på sydhavsøya. 'rom': romdrakt og hjelm på Mars
-const KLIMA={sydhav:'sol',mars:'rom'};
+const KLIMA={sydhav:'sol',mars:'rom',manen:'rom'};
 function tolk(a,vinter,klima){const rom=klima==='rom',sol=klima==='sol',barn=a.kjønn==='gutt'||a.kjønn==='jente',dame=a.kjønn==='dame'||a.kjønn==='jente',alder=barn?9:{ung:24,voksen:40,eldre:56}[a.alder];
   return{kjønn:a.kjønn,barn,dame,alder,form:a.form,nese:a.nese,hud:a.hud,øyne:a.øyne,hår:a.hår,frisyre:a.frisyre,skjegg:a.kjønn==='mann'?a.skjegg:'ingen',skjeggfarge:alder>48?rgb2hex(mix(a.hår,'#a8a29a',.55)):rgb2hex(mix(a.hår,'#8a6a50',.15)),bryn:['#ebe8e2','#b9b4ae'].includes(a.hår)?'#8a837c':a.hår,briller:a.briller,fregner:a.kjønn==='dame'&&a.hud===HUDER[1],
     bredde:{slank:.94,vanlig:1.12,kraftig:1.32,stor:1.54}[a.bygning],høyde:{lav:.93,middels:1,høy:1.07}[a.høyde]*(dame&&!barn?.96:1),stoff:{skalljakke:'skall',dunjakke:'dun',genser:'genser',fleece:'fleece',zip:'zip',bluse:'bluse'}[sol?'bluse':a.klær],...(rom?{stoff:'rom'}:{}),sol,rom,tofarge:!sol&&!rom&&a.klær==='skalljakke',jakke:a.jakke,genser:'#d8cdb8',skjerf:!klima&&a.skjerf==='skjerf'?a.skjerffarge:null,tur:!klima&&a.buksetype==='turbukse',bukse:a.bukse,sko:rom?'#a3a9ab':a.sko,plagg:a.plagg==='ingen'&&vinter?'lue':klima&&a.plagg==='lue'?'caps':a.plagg,plaggfarge:a.plaggfarge}}
