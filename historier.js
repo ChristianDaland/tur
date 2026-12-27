@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand' eller 'by'.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo) eller 'oslo'.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -132,5 +132,17 @@ const HISTORIER={
    {b:{still:'snakke'},skjer:'mynt',sek:1.2,se:572},
    {a:{still:'bålLe'},si:['a','Tusen takk!','Thank you so much!'],se:'a'},
    {b:{still:'snakke'},d:{gjør:'stå'},si:['b','Den var til sangeren.','That was for the singer.'],sek:3.2,se:'a'},
-   {a:{still:'gitar'},b:{still:'jubel'},d:{gjør:'sitte'},sek:2.6,se:'a'}]}
+   {a:{still:'gitar'},b:{still:'jubel'},d:{gjør:'sitte'},sek:2.6,se:'a'}]},
+
+ bollen:{navn:['Den siste bollen','The last bun'],når:['kaffe','jobb','tur'],krav:'oslo',viser:'bolle',
+  idé:'Begge er for høflige til å ta den siste bollen',vending:'En måke tar den mens de diskuterer',poeng:'Da slapp de i hvert fall å velge',
+  start:{a:{til:[226,50],dir:1,still:'sitteKaffe'},b:{til:[424,50],dir:-1,still:'sitteKaffe'},d:{til:[150,126],dir:1,gjør:'ligge'}},
+  steg:[{sek:1.2,se:326},
+   {a:{still:'sittePrat'},si:['a','Det er bare én bolle igjen.','There is only one bun left.'],se:326},
+   {a:{still:'sitteKaffe'},b:{still:'sittePrat'},si:['b','Ta den, du.','You have it.'],se:326},
+   {b:{still:'sitteKaffe'},a:{still:'sittePrat'},si:['a','Nei, nei. Ta den, du.','No, no. You have it.'],se:326},
+   {skjer:'måke',a:{still:'sitteKaffe'},b:{still:'sittePrat'},d:{gjør:'sitte'},si:['b','Nei, du skal ha den.','No, you should have it.'],sek:2.9,se:326},
+   {a:{still:'sitteUndre'},b:{still:'sitteUndre'},d:{til:[560,126],dir:1,løp:1,gjør:'stå'},sek:2.4,se:326},
+   {a:{still:'sittePrat'},si:['a','Da var det avgjort.','Well, that settles it.'],se:326},
+   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{til:[330,126],dir:1,gjør:'ligge'},sek:3.4,se:326}]}
 };
