@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol' eller 'manen'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København og Hongkong), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen' eller 'hongkong'. 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -221,5 +221,19 @@ const HISTORIER={
    {skjer:'giOst',a:{still:'vente'},d:{gjør:'sitte'},sek:1.4,se:60},
    {b:{still:'snakke'},si:['b','Det tar jeg i meg igjen.','I take that back.'],sek:2.6,se:60},
    {b:{still:'vente'},a:{still:'snakke'},si:['a','Tok vi med kjeks?','Did we bring crackers?'],sek:2.6,se:60},
-   {a:{still:'vente'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.4,se:60}]}
+   {a:{still:'vente'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.4,se:60}]},
+
+ løven:{navn:['Løvedansen','The lion dance'],når:['kaffe','jobb','tur'],krav:'hongkong',
+  idé:'En løve av papir kommer dansende forbi',vending:'Det er løven som blir redd, og dyret som er skummelt',poeng:'Løven får den samme trøsten tilbake, og så danser de sammen',
+  start:{a:{til:[168,112],dir:-1,still:'stå'},b:{til:[96,108],dir:-1,still:'vente'},d:{til:[60,128],dir:-1,gjør:'sitte'}},
+  steg:[{sek:.8,se:40},
+   {skjer:'løveInn',a:{still:'snakke'},si:['a','Se, der kommer en løve!','Look, here comes a lion!'],sek:3.6,se:20},
+   {a:{still:'vente'},b:{still:'snakke'},si:['b','Rolig. Den er bare av papir.','Easy. It is only made of paper.'],sek:2.8,se:20},
+   {b:{still:'vente'},d:{til:[18,128],dir:-1,gjør:'stå'},se:10},
+   {skjer:'løveRedd',si:['d'],sek:1.8,se:-20},
+   {a:{still:'snakke'},b:{still:'tenke'},si:['a','Nå ble løven redd.','Now the lion is scared.'],sek:2.6,se:10},
+   {a:{still:'vente'},b:{still:'snakke'},si:['b','Rolig. Den er bare av pels.','Easy. That one is only fur.'],sek:2.8,se:10},
+   {skjer:'løveDans',b:{still:'vente'},d:{gjør:'sitte'},sek:2.2,se:-10},
+   {a:{still:'jubel'},b:{still:'jubel'},d:{til:[30,128],dir:-1,gjør:'stå',z:24},sek:.7,se:0},
+   {d:{z:0},sek:.6,se:0},{d:{z:24},sek:.6,se:0},{d:{z:0,gjør:'sitte'},sek:2.2,se:0}]}
 };

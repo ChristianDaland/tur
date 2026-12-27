@@ -23,12 +23,14 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/mars.js` | Mars: fjellene, basen, romdraktene, varmeovnen og raketten |
 | `tegn/nordpol.js` | Nordpolen: isen, verkstedet, isbjørnen, nordlyset og selve polen |
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
+| `tegn/hongkong.js` | Hongkong: skyskraperne, neonskiltene, trikken, løven og flyet på reisen |
 | `reise.js` | reisen: pakke, kjøre, tunnel, ferge, isbryter eller rakett og rigge opp |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
 | `start.js` | setter i gang |
 | `tegn/folk.js` | ansikt med uttrykk, hår, skjegg og briller |
 | `tegn/hender.js` | hender, kopp og sko |
+| `tegn/profil.js` | Hodet rett fra siden, når personene går |
 | `tegn/kropp.js` | personen i løse ledd, og stillingene |
 | `tegn/beagle.js` | beaglen i løse ledd, og hundestillingene |
 | `tegn/dyr.js` | de fire andre dyrene, kattestillingene og hvile |
@@ -46,7 +48,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn`, `sydhav`, `mars`, `nordpol` eller `manen`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn`, `sydhav`, `mars`, `nordpol`, `manen` eller `hongkong`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
@@ -76,6 +78,7 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 - [x] Del 5d: Mars, med rakett, romdrakter og blå solnedgang
 - [x] Del 5e: Nordpolen, med isbryter og nordlys
 - [x] Del 5f: Månen, med svart himmel og jorden over leiren
+- [x] Del 5g: Hongkong, med fly dit og en løve som danser
 
 ## Nytt sted
 
