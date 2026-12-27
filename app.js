@@ -62,7 +62,7 @@ function dyreliv(dt){const a=A.dyr,katt=HUND.katt,M=[A.p0,A.p1].find(p=>p.akt===
   if(a.vei?.length){flytt(a,dt,a.løper?250:katt?62:85);return}a.går=a.løper=false;if(t<a.til)return;
   const r=Math.random(),bål=nå==='bål'||nå==='kveldskode',ro=katt?['sitte','ligge','vaske','ligge']:['sitte','ligge',bål?'ligge':'snuse','stå'];
   if(r<(katt?.55:.42)){a.gjør=ro[floor(Math.random()*4)];a.til=t+rand(6,katt?24:15)}
-  else{const nær=Math.random()<(katt?.35:.6)?A[Math.random()<.5?'p0':'p1']:null,x=bål&&r<.8?rand(400,500):nær&&!nær.borte?nær.x+rand(60,95)*(Math.random()<.5?-1:1):rand(-240,640);a.vei=[[max(-280,min(800,x)),bål&&r<.8?128:rand(96,132)]];a.løper=r>.9;a.sluttdir=0;a.gjør=ro[floor(Math.random()*3)];a.til=0;a.neste=1}
+  else{const nær=Math.random()<(katt?.35:.6)?A[Math.random()<.5?'p0':'p1']:null,x=bål&&r<.8?rand(400,500):nær&&!nær.borte?nær.x+rand(60,95)*(Math.random()<.5?-1:1):rand(-240,640);a.vei=[[max(-280,min(800,x)),bål&&r<.8?128:x>470?rand(122,134):rand(96,132)]];a.løper=r>.9;a.sluttdir=0;a.gjør=ro[floor(Math.random()*3)];a.til=0;a.neste=1}
   if(a.neste&&!a.vei?.length){a.neste=0;a.til=t+rand(6,14)}}
 // ---- Frisbeegolf: sikte, kaste, og treffe eller lete ----
 const HX=48,HY=-124;let kurvRist=0;
