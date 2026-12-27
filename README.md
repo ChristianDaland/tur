@@ -30,7 +30,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`).
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
 
@@ -45,4 +45,6 @@ Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktiv
 - [ ] Del 3: historier med regler og sjekk
 - [ ] Del 4: strand, by, reisen, campingvogn og telt
 
-Repoet er offentlig. Ingen ekte navn, steder, datoer eller reiseplaner skal inn her.
+Bobilen er en sølvgrå kassebil uten merkenavn.
+
+Repoet er offentlig. Ingen bilder av folk og ingen flyttekoder skal inn her. Ingen ekte navn, steder, datoer eller reiseplaner skal inn her.

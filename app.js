@@ -36,7 +36,7 @@ const GLØD={};function lagGlød(){const f=(n,farge,a=1)=>{const q=GLØD[n]=mk(1
 const lk=mk(173,100),lg=lk.getContext('2d');let lysNr='';
 function lyskart(q,E,ild){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.fillStyle=rgb(E.amb);q.fillRect(0,0,173,100);q.globalCompositeOperation='lighter';const S=173/(VX1-VX0);q.setTransform(S,0,0,S,-VX0*S,-VY0*S);
   const lys=(x,y,a,b,f,k)=>{if(k<.02)return;q.save();q.translate(x,y);q.scale(a,b);const r=q.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,rgb(f,k));r.addColorStop(.35,rgb(f,k*.5));r.addColorStop(1,rgb(f,0));q.fillStyle=r;q.fillRect(-1,-1,2,2);q.restore()};
-  const n=E.lampe;if(!E.sent){lys(334,-160,340,270,'#ffc27a',n*.95);lys(316,60,300,80,'#ffb868',n*.6)}else lys(100,-180,120,90,'#ffb060',n*.35);if(ild){lys(615,60,360,260,'#ff9a4c',n);lys(615,85,190,90,'#ffb060',n*.35)}}
+  const n=E.lampe;if(!E.sent){lys(334,-160,340,270,'#ffc27a',n*.95);lys(316,60,300,80,'#ffb868',n*.6)}else lys(332,-190,120,90,'#ffb060',n*.35);if(ild){lys(615,60,360,260,'#ff9a4c',n);lys(615,85,190,90,'#ffb060',n*.35)}}
 function farg(ut,inn,ox,oy,k){const q=ut.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='copy';q.drawImage(inn,0,0);q.globalCompositeOperation='multiply';q.setTransform(k,0,0,k,ox,oy);q.imageSmoothingEnabled=true;q.drawImage(lk,VX0,VY0,VX1-VX0,VY1-VY0);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(inn,0,0);q.globalCompositeOperation='source-over'}
 function fargLag(E,ild){lyskart(lg,E,ild);for(const n of['fjernt','leir','foran']){farg(L.t[n],L[n],-VX0*D,-VY0*D,D);if(n==='fjernt'){const q=L.t[n].getContext('2d');atop(q,()=>{q.fillStyle=rgb(E.bunn,.34);q.fillRect(0,0,L.t[n].width,L.t[n].height)})}}}
 
@@ -132,7 +132,7 @@ function draw(dt){const m=minutt(),E=LYS=finnLys(m);t+=dt;liv(dt,E,m);mal(dt,E);
   lag('leir');
   // Figurer og ting tegnes for seg, og får samme lys som leiren
   if(akt.width!==c.width||akt.height!==c.height)for(const x of[akt,tmp]){x.width=c.width;x.height=c.height}ag.setTransform(1,0,0,1,0,0);ag.clearRect(0,0,akt.width,akt.height);verden(ag);ag.lineCap=ag.lineJoin='round';
-  const dør=!E.sent||HVEM.map(n=>A[n]).some(a=>!a.borte&&abs(a.x-316)<60&&a.y<100);if(dør)TING.dør.sett(ag,0,0);
+  const dør=!E.sent||HVEM.map(n=>A[n]).some(a=>!a.borte&&abs(a.x-316)<60&&a.y<100);if(dør){TING.dør.sett(ag,0,0);TING.markise.sett(ag,0,0)}
   const kø=[[38,()=>ting(ag,TING.stolB,226,50)],[38,()=>ting(ag,TING.stolB,424,50,-1)],[47,()=>{ting(ag,TING.bord,326,47);for(const a of[A.p0,A.p1])if(a.akt==='spill'){const f=fs(47),x=a.nr?296:356,d=a.nr?-1:1;TING.laptop.sett(ag,x,47-62*f,f,d<0);spillskjerm(ag,x,47-62*f,f,d)}}],[57,()=>ting(ag,TING.stolF,226,50)],[57,()=>ting(ag,TING.stolF,424,50,-1)],[70,()=>ting(ag,TING.stokk,497,78)],[85,()=>{ting(ag,TING.bål,615,85)}],
     ...STAFF.map(([x,y],i)=>[y-2,()=>{const M=MALER[i];if(i?!(A.p1.akt==='male'&&A.p1.nr===1):!M.kø&&!AVT.some(a=>a.liker==='male'||a.også==='male'))return;ag.save();ag.translate(x,y);const f=fs(y);ag.scale(f,f);TING.staffeli.sett(ag,0,0);if(M.kø)ag.drawImage(M.c,-29.5,-136,58,60.5);else{ag.fillStyle='#f3eee2';ag.fillRect(-29.5,-136,58,60.5)}ag.restore()}]),[12,()=>FERDIG.forEach((f,i)=>{const x=[-2,44,190][i];ag.save();ag.translate(x,14);ag.transform(1,0,-.08,1,0,0);ag.fillStyle='#8a6238';ag.fillRect(-2,-43,42,43);ag.drawImage(f,0,-41,38,39);ag.restore()})],
     [KURV[1],()=>{if(!AVT.some(a=>a.liker==='frisbee'||a.også==='frisbee'))return;ag.save();ag.translate(...KURV);if(kurvRist>t)ag.rotate(sin(t*34)*.012*(kurvRist-t));const f=fs(KURV[1]);TING.kurv.sett(ag,0,0,f);ag.restore()}],
@@ -147,13 +147,13 @@ function draw(dt){const m=minutt(),E=LYS=finnLys(m);t+=dt;liv(dt,E,m);mal(dt,E);
   lag('foran');
   // lys i mørket
   g.globalCompositeOperation='lighter';const n=E.lampe,fl=.9+.06*sin(t*9)+.05*sin(t*23);if(n>.02){const vindu=(x,y,a,b,f)=>{const r=g.createLinearGradient(x,y,x,y+b);r.addColorStop(0,`rgba(255,206,120,${f})`);r.addColorStop(1,`rgba(214,130,50,${f*.75})`);g.globalAlpha=1;g.fillStyle=r;g.beginPath();g.roundRect(x,y,a,b,6);g.fill()};
-    if(!E.sent){vindu(46,-214,112,62,n*.72);vindu(392,-212,104,58,n*.72);if(dør){glød('varm',316,-150,120,n*.35)}for(const[x,y]of LYSPÆRER){glød('gul',x,y,5,n);glød('varm',x,y,24,n*.6)}}else{vindu(46,-214,112,62,n*.16)}
+    if(!E.sent){if(dør){glød('varm',333,-160,150,n*.4)}else vindu(281,-224,102,68,n*.72);glød('varm',470,-190,60,n*.35);for(const[x,y]of LYSPÆRER){glød('gul',x,y,5,n);glød('varm',x,y,24,n*.6)}}else{if(!dør)vindu(281,-224,102,68,n*.16)}
     for(const a of[A.p0,A.p1])if(!a.går&&!a.borte&&SKJERM.includes(a.akt))glød('blå',a.x+a.dir*50,-60,80,n*.55)}
   else for(const[x,y]of LYSPÆRER)glød('gul',x,y,4,.5*(1-E.sent));
   if(ild){glød('ild',615,55,190*fl,.14+.22*n);glød('varm',615,62,70*fl,.12+.14*n)}g.globalAlpha=1;
   if(E.gl*E.dag>.12&&E.h>0){g.setTransform(dpr,0,0,dpr,0,0);const x=w*(.5+E.H/180*.62),y=hor-(E.h/58)*hor;g.globalAlpha=E.gl*.3;g.drawImage(GLØD.varm,x-w*.8,y-w*.8,w*1.6,w*1.6);g.globalAlpha=1}
   g.globalCompositeOperation='source-over';g.setTransform(dpr,0,0,dpr,0,0);
-  if(nå==='natt'&&A.p0.borte){verden(g);g.font='700 13px system-ui';g.fillStyle='#dfe6ff';for(let i=0;i<3;i++){const f=(t*.22+i/3)%1;g.globalAlpha=sin(f*pi)*.8;g.fillText('z',120+f*24+sin(f*7)*4,-222-f*46)}g.globalAlpha=1;g.setTransform(dpr,0,0,dpr,0,0)}
+  if(nå==='natt'&&A.p0.borte){verden(g);g.font='700 13px system-ui';g.fillStyle='#dfe6ff';for(let i=0;i<3;i++){const f=(t*.22+i/3)%1;g.globalAlpha=sin(f*pi)*.8;g.fillText('z',330+f*24+sin(f*7)*4,-300-f*46)}g.globalAlpha=1;g.setTransform(dpr,0,0,dpr,0,0)}
   sier=sier.filter(q=>q.til>t);g.font='600 16px system-ui,sans-serif';g.textAlign='center';for(const q of sier){const a=A[q.a];if(a.borte)continue;const f=fs(a.y),x=max(60,min(w-60,ox/dpr+a.x*s)),y=oy/dpr+(a.y-(q.a==='dyr'?172*HUND.cm+8:SETE[a.still]&&!a.går?152-(1-a.sk)*90:194*a.sk+4)*f)*s,b=g.measureText(q.tekst).width/2+13;g.globalAlpha=min(1,(q.til-t)*3);g.fillStyle='rgba(255,253,246,.95)';g.beginPath();g.roundRect(x-b,y-24,b*2,32,16);g.moveTo(x-6,y+7);g.lineTo(x,y+15);g.lineTo(x+6,y+7);g.fill();g.fillStyle='#22302f';g.fillText(q.tekst,x,y-2);g.globalAlpha=1}}
 
 // ---- Skjerm, berøring og valg ----
