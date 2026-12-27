@@ -56,7 +56,7 @@ const vei=(x,y,dir=0)=>y<30&&x>100?[[165,22],[165,118]]:y<0?[[-64,-30],[-64,118]
 function send(a,P,straks){a.akt=P[0];a.still=P[1];a.nr=P[5];a.vei=[];a.fr=null;if(straks){a.x=P[2];a.y=P[3];a.dir=P[4];a.borte=P[0]==='inne';return}a.vei=rute(a,P[2],P[3]);a.sluttdir=P[4]}
 function rute(a,X,Y){return abs(X-a.x)<70&&abs(Y-a.y)<30?[[X,Y]]:[...vei(a.x,a.y,a.dir),...(Y<30?vei(X,Y).reverse():[[X,118]]),[X,Y]]}
 function nyPlan(G,straks,m=minutt()){nå=G;const o=oppgaver(G,m);opptatt=o.join();plasser(o).forEach((P,i)=>{const a=A['p'+i];if(straks||a.akt!==P[0]||a.nr!==P[5])send(a,P,straks)});if(straks)A.dyr.borte=G==='natt';A.dyr.til=0;A.dyr.ærend=null}
-function flytt(a,dt,fart){a.går=false;const m=a.vei?.[0];if(!m)return;const dx=m[0]-a.x,dy=m[1]-a.y,d=hypot(dx,dy*1.6),q=fart*dt;a.går=true;a.borte=false;if(abs(dx)>3)a.dir=dx>0?1:-1;if(d<=q){a.x=m[0];a.y=m[1];a.vei.shift();if(!a.vei.length){a.går=false;if(a.sluttdir)a.dir=a.sluttdir}}else{a.x+=dx/d*q;a.y+=dy/d*q}}
+function flytt(a,dt,fart){a.går=false;const m=a.vei?.[0];if(!m)return;const dx=m[0]-a.x,dy=m[1]-a.y,d=hypot(dx,dy*1.6)||.01,uy=dy*1.6/d,q=min(fart*(1-.36*abs(uy)**2)*dt,d);a.går=true;if(a.sk){const løp=fart>140,[S,stå]=STEG(uy,løp);a.uv=[abs(dx/d),uy,løp];a.c=(a.c||0)+q/(fs(a.y)*a.sk)*stå/(2*S)}a.borte=false;if(abs(dx)>3&&(!a.sk||abs(uy)<.96))a.dir=dx>0?1:-1;if(d<=q+.001){a.x=m[0];a.y=m[1];a.vei.shift();if(!a.vei.length){a.går=false;if(a.sluttdir)a.dir=a.sluttdir}}else{a.x+=dx/d*q;a.y+=dy/d*q}}
 function dyreliv(dt){const a=A.dyr,katt=HUND.katt,M=[A.p0,A.p1].find(p=>p.akt==='tur'),tur=M&&!katt;if(a.svar>t){a.går=false;return}
   if(nå==='natt'){if(!a.borte&&!a.vei?.length){if(hypot(a.x-316,a.y-10)<6)a.borte=true;else a.vei=[[165,118],[165,22],[316,10]]}a.gjør='stå';a.løper=false;flytt(a,dt,95);return}
   if(a.borte&&!(tur&&M.borte)){a.borte=false;a.til=0;if(a.x>200&&a.x<400&&a.y<20)a.vei=vei(a.x,a.y)}
@@ -72,7 +72,7 @@ const HX=48,HY=-124;let kurvRist=0;
 const kom=(a,l)=>sier=[...sier.filter(q=>q.a!==a.n),{a:a.n,tekst:l[floor(Math.random()*l.length)],til:t+2}];
 function frisbee(a,dt){const F=a.fr??={fase:'sikte',til:t+1.4+a.i*1.7,utslag:[a.x,a.y]},neste=(n,s)=>{F.fase=n;F.til=t+s},d=F.disk,gå=(x,y)=>{a.vei=[[x,y]];a.sluttdir=0};
   if(d?.t<1){d.t=min(1,d.t+dt/d.tid);if(d.t>=1){if(d.treff){kurvRist=t+1.2;neste('jubel',2);kom(a,O.sier.treff)}else{neste('bom',1.3);if(Math.random()<.6)kom(a,O.sier.bom);const h=A.dyr;if(!HUND.katt&&!h.ærend&&!h.borte&&Math.random()<.5){h.ærend={d,til:a,F};F.fase='venter';F.til=t+25}}}}
-  if(a.vei?.length){flytt(a,dt,84);return}a.går=false;
+  if(a.vei?.length){flytt(a,dt,100);return}a.går=false;
   switch(F.fase){case'sikte':a.dir=a.x>KURV[0]?-1:1;if(t>F.til)neste('svinge',.45);break;
     case'svinge':if(t>F.til){const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f,nær=abs(a.x-KURV[0])<170,treff=Math.random()<(nær?.93:F.bom?.55:.3);F.bom=!treff;F.disk={a:[x,a.y,-HY*f],b:treff?[KURV[0],KURV[1]+1,88*fs(KURV[1])]:[KURV[0]-rand(60,170)*(Math.random()<.2?-.35:1),rand(118,132),1],t:0,treff,bue:nær?16:rand(85,125),sving:nær?0:rand(-8,24)};F.disk.tid=max(.45,abs(x-F.disk.b[0])/460);neste('kaste',.55)}break;
     case'kaste':if(t>F.til)F.fase='ser';break;case'jubel':case'bom':if(t>F.til){gå(d.treff?KURV[0]-58:d.b[0]+30*(a.x>d.b[0]?1:-1),d.treff?114:d.b[1]);F.fase='hent'}break;
@@ -84,7 +84,7 @@ const FRSTILL={sikte:'sikte',svinge:'svinge',kaste:'kaste',jubel:'jubel',bøye:'
 function diskSted(d){const f=d.t,x=lerp(d.a[0],d.b[0],f),y=lerp(d.a[1],d.b[1],f)+sin(f*pi)*d.sving;return[x,y,lerp(d.a[2],d.b[2],f)+sin(f*pi)*d.bue]}
 const rand=(a,b)=>a+(b-a)*Math.random();
 function liv(dt,E,m){if(HIST){fortell(dt);return}kanskjeHistorie();if(HIST)return;const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler,m);else if((G==='jobb'||G==='tur')&&oppgaver(G,m).join()!==opptatt)nyPlan(G,spoler,m);
-  for(const n of['p0','p1']){const a=A[n];if(a.svar>t){a.går=false;if(a.fr?.disk?.t<1)frisbee({...a,vei:[]},dt);continue}if(a.akt==='frisbee'&&(a.fr||!a.vei?.length)){frisbee(a,dt);continue}flytt(a,dt,78);if(!a.vei?.length){if(a.akt==='inne')a.borte=true;if(a.akt==='tur'){if(!a.borte){a.borte=true;a.hjem=t+7}else if(t>a.hjem){a.vei=[[250,118],[-600,118]];a.sluttdir=-1}}}}
+  for(const n of['p0','p1']){const a=A[n];if(a.svar>t){a.går=false;if(a.fr?.disk?.t<1)frisbee({...a,vei:[]},dt);continue}if(a.akt==='frisbee'&&(a.fr||!a.vei?.length)){frisbee(a,dt);continue}flytt(a,dt,98);if(!a.vei?.length){if(a.akt==='inne')a.borte=true;if(a.akt==='tur'){if(!a.borte){a.borte=true;a.hjem=t+7}else if(t>a.hjem){a.vei=[[250,118],[-600,118]];a.sluttdir=-1}}}}
   dyreliv(dt)}
 
 // ---- Maleriet: strøkene henter fargene fra landskapet slik det ser ut nå ----
@@ -111,7 +111,7 @@ function flamme(q,x,y,z){q.save();q.translate(x,y);q.scale(z,z);q.globalComposit
   for(let i=0;i<8;i++){const f=(t*.5+i*.37)%1;q.fillStyle=`rgba(255,190,90,${(1-f)*.9})`;q.beginPath();q.arc(sin(i*9+t)*16*(.4+f),-20-f*100,.55,0,2*pi);q.fill()}q.restore()}
 const damp=(q,x,y,z,k=1)=>{for(let i=0;i<4;i++){const f=(t*.33+i/4)%1,r=(3+f*8)*z;q.globalAlpha=(1-f)*f*1.6*k;q.drawImage(GLØD.røyk,x+sin(t*.9+i*2+f*3)*3*z-r,y-f*26*z-r,r*2,r*2)}q.globalAlpha=1};
 const blend={},skygger=[];
-function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,N=a.går?'gå':a.akt==='frisbee'?FRSTILL[F0]||'stå':STILL[a.still]?a.still:'stå';let P=STILL[N]((t+Å)*(a.går&&HIST&&a.fart?min(2,max(.85,a.fart/82)):1));if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';if(a.svar>t)P=vink(P,t);
+function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,N=a.går?'gå':a.akt==='frisbee'?FRSTILL[F0]||'stå':STILL[a.still]?a.still:'stå';let P=N==='gå'?gange((a.c||0)+a.i*.3,...(a.uv||[])):STILL[N](t+Å);if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';if(a.svar>t)P=vink(P,t);
   if(a.akt==='male'&&MALER[a.nr].vent&&!a.går)P.u='latter';const F=blend[a.n],k=N==='kaste'?.6:a.går?.5:.16;if(F&&F.vis===P.vis&&!!F.sitter===!!P.sitter){for(const q of['h','n','f','fn','ff'])P[q]=P[q].map((v,i)=>lerp(F[q][i],v,k));P.l=lerp(F.l,P.l,k)}blend[a.n]=P;if(!P.u&&(t+Å*.35)%4.3<.13)P.u='blunk';return P}
 const SETE={sitteKopp:50,sitteDrikk:50,sitteLe:50,sittePrat:50,sitteUndre:50,sliten:50,bålPek:46,bålLe:46,kode:50,ipad:50,sitteKaffe:50,sitteBål:46,grave:0};
 function person(q,a,E){if(a.borte)return;const f=fs(a.y),P=stilling(a),z=f*a.sk,løft=P.sitter?(SETE[a.still]||0)*(1-a.sk)*f:0;q.save();q.translate(a.x,a.y-løft);q.scale(z*a.dir,z);skygger.push([a,P.sitter?-10:-34,-9,P.sitter?70:68,18]);tegnPerson(q,PERS[a.n],P);
