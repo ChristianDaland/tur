@@ -13,6 +13,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
 | `historier.js` | historiene, med oppskriften øverst |
 | `forteller.js` | spiller historiene |
+| `reise.js` | reisen: pakke, kjøre, tunnel og rigge opp |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
 | `start.js` | setter i gang |
@@ -25,6 +26,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/strand.js` | stranden: hav, bølger, fyr, klitter og sandslott |
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
+| `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
 Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild og lys som tegnes på nytt.
@@ -38,6 +40,7 @@ Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktiv
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
+    node test/reise.cjs
 
 ## Ny historie
 
@@ -53,11 +56,12 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 - [x] Del 2: avatarer, fem dyr, frisbeegolf, norsk og engelsk
 - [x] Del 3: historier med regler og sjekk
 - [x] Del 4a: stranden
-- [ ] Del 4b: reisen, byen, campingvogn og telt
+- [x] Del 4b: reisen
+- [ ] Del 4c: byen, campingvogn og telt
 
 ## Nytt sted
 
-Et sted er ett oppslag i `STEDER` med lagene `fjernt`, `bakke`, `etter` og `foran`, og eventuelt `vann` og `luft` som tegnes for hvert bilde. Gi det et navn og en beskrivelse i `ord.js` (`steder` og `lerret`).
+Et sted er ett oppslag i `STEDER` med lagene `fjernt`, `bakke`, `etter` og `foran`, og eventuelt `vann` og `luft` som tegnes for hvert bilde. Gi det et navn og en beskrivelse i `ord.js` (`steder`, `lerret` og `reise`), og et landskap langs veien i `lagVei` og `tegnVei` i `reise.js`.
 
 Bobilen er en sølvgrå kassebil uten merkenavn.
 

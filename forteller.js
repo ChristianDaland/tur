@@ -2,7 +2,7 @@
 let HIST=null,nesteHist=null,forrigeHist='';
 const NB=()=>document.documentElement.lang==='nb'?0:1;
 const kanSpille=h=>!h.krav||(h.krav==='strand'?SET.plass==='strand':(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
-function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||!kanSpille(h))return false;if(HIST)ryddHistorie();
+function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h))return false;if(HIST)ryddHistorie();
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),i=l?(k[0]??r[0]??0):floor(Math.random()*2);
   sier=[];HIST={n,h,i:-1,fra:t,tid:0,r:{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr},bilde:null};forrigeHist=n;for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
   if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);KAM.hånd=0;visTittel(h.navn[NB()]);return true}

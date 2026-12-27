@@ -24,14 +24,24 @@ input:not([type]),textarea{font:inherit;font-size:16px;min-height:44px;border:1p
 #panel button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #c9bfa9;border-radius:12px;background:#fff;padding:0 14px}
 #panel button[aria-pressed=true]{background:#2f6b62;border-color:#2f6b62;color:#fff}
 input[type=range]{width:100%;height:44px;accent-color:#2f6b62}input[type=checkbox]{width:26px;height:26px;accent-color:#2f6b62}
+#tunnel{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#15120f,#3a2f24 45%,#4a3b2b 72%,#1c1713);pointer-events:none}.rull{position:absolute;left:0;width:calc(100% + 480px);animation:rull .5s linear infinite;will-change:transform}
+#tlys{height:90px;background:radial-gradient(ellipse 90px 40px at 240px 42px,rgba(255,205,120,.75),transparent) 0 0/480px 90px repeat-x,linear-gradient(90deg,transparent 190px,#ffe7b0 190px,#ffe7b0 290px,transparent 290px) 0 34px/480px 9px repeat-x}
+#tskinn{top:0;height:100%;background:linear-gradient(90deg,transparent 60px,rgba(255,196,110,.17) 240px,transparent 420px) 0 0/480px 100% repeat-x}
+#tvei{position:absolute;left:0;right:0;background:#3b3632;border-top:2px solid #8f8778;border-bottom:3px solid #a89f8c}#tvei .rull{top:30%;height:3px;background:linear-gradient(90deg,#b98f2e 240px,transparent 240px) 0 0/480px 3px repeat-x}
+#tkant{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#2a221b,#100d0b)}#tvogn{position:absolute;animation:hump .43s ease-in-out infinite alternate}#tbil{width:100%;height:100%;display:block}.hjul{position:absolute;animation:snurr .24s linear infinite}
+@keyframes rull{to{transform:translateX(-480px)}}@keyframes snurr{to{transform:rotate(360deg)}}@keyframes hump{to{transform:translateY(1.5px)}}
+#hopp{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;padding:0 20px;border:0;border-radius:22px;background:rgba(20,30,34,.6);color:#fff;font:inherit}
 :focus-visible{outline:3px solid #c98a3a;outline-offset:2px}[hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" role="img"></canvas>
 <div id="tid" aria-live="off"></div><div id="historie" role="status"></div><button id="valg" aria-expanded="false">•••</button>
+<div id="tunnel" hidden aria-hidden="true"><div id="tlys" class="rull"></div><div id="tvei"><div class="rull"></div></div><div id="tkant"></div><div id="tvogn"><canvas id="tbil"></canvas><canvas class="hjul"></canvas><canvas class="hjul"></canvas></div><div id="tskinn" class="rull"></div></div>
+<button id="hopp" hidden data-t="hopp"></button>
 <section id="panel" hidden aria-labelledby="tittel"><div id="hoved"><header><h1 id="tittel" data-t="tittel"></h1><button id="lukk" data-t="ferdig"></button></header>
 <h2 data-t="hvem"></h2><p data-t="velgTo"></p><div id="folk" class="rutenett fire"></div>
 <h2 data-t="dyr"></h2><div id="dyrene" class="rutenett fem"></div>
-<h2 data-t="plass"></h2><div id="stedene" class="rutenett to"></div>
+<h2 data-t="plass"></h2><p data-t="plassHjelp"></p><div id="stedene" class="rutenett to"></div>
+<div class="rad"><label for="videre" data-t="videre"></label><input type="checkbox" id="videre"></div>
 <h2 data-t="historier"></h2><p data-t="historieHjelp"></p><div id="historiene" class="rutenett to"></div>
 <div class="rad"><label for="autohist" data-t="autohist"></label><input type="checkbox" id="autohist"></div>
 <div class="rad"><label for="gjør" data-t="gjør"></label><select id="gjør"></select></div>
@@ -42,8 +52,8 @@ input[type=range]{width:100%;height:44px;accent-color:#2f6b62}input[type=checkbo
 <div class="rad"><label for="t" data-t="tid"></label><span id="tv"></span></div><input type="range" id="t" min="0" max="1439" step="1">
 <div class="rad"><button id="nå" data-t="nå"></button><button id="spol" aria-pressed="false" data-t="spol"></button></div>
 <details><summary data-t="flytt"></summary><p data-t="flyttHjelp"></p><button id="kopier" data-t="kopier"></button><label for="kode" data-t="lim"></label><textarea id="kode" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button id="bruk" data-t="bruk"></button><p id="kodesvar" role="status"></p></details>
-<p data-t="privat"></p><p><span data-t="versjon"></span> <span id="versjon">9</span></p></div>
+<p data-t="privat"></p><p><span data-t="versjon"></span> <span id="versjon">10</span></p></div>
 <div id="rediger" hidden><header><button id="tilbake" data-t="tilbake"></button><button id="overrask" data-t="overrask"></button></header><canvas id="prøve" width="600" height="400" role="img"></canvas><div id="felt"></div></div></section>
 <div id="vent" role="status" data-t="vent"></div>
-<script src="tegn/verk.js?v=9"></script><script src="tegn/folk.js?v=9"></script><script src="tegn/hender.js?v=9"></script><script src="tegn/kropp.js?v=9"></script><script src="tegn/beagle.js?v=9"></script><script src="tegn/dyr.js?v=9"></script><script src="tegn/skog.js?v=9"></script><script src="tegn/strand.js?v=9"></script><script src="avatar.js?v=9"></script><script src="ord.js?v=9"></script><script src="historier.js?v=9"></script><script src="app.js?v=9"></script><script src="forteller.js?v=9"></script><script src="meny.js?v=9"></script><script src="start.js?v=9"></script>
+<script src="tegn/verk.js?v=10"></script><script src="tegn/folk.js?v=10"></script><script src="tegn/hender.js?v=10"></script><script src="tegn/kropp.js?v=10"></script><script src="tegn/beagle.js?v=10"></script><script src="tegn/dyr.js?v=10"></script><script src="tegn/skog.js?v=10"></script><script src="tegn/strand.js?v=10"></script><script src="avatar.js?v=10"></script><script src="ord.js?v=10"></script><script src="historier.js?v=10"></script><script src="app.js?v=10"></script><script src="forteller.js?v=10"></script><script src="reise.js?v=10"></script><script src="meny.js?v=10"></script><script src="start.js?v=10"></script>
 </body></html>
