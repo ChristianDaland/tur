@@ -60,5 +60,5 @@ const HUNDSTILL={
   løpe:t=>{const p=t*15,m=(q,a)=>[cos(q)*a,-max(0,-sin(q))*17];const a=m(p,30),b=m(p+.6,30),c=m(p+pi*.9,30),d=m(p+pi*.9+.6,30);return{x:0,y:-6-sin(p)*6,v:sin(p+1)*.09,fn:[48+a[0],a[1]],ff:[46+b[0],b[1]],bn:[-44+c[0],c[1],.3],bf:[-42+d[0],d[1],.3],hode:.1,hale:-.5+sin(t*9)*.1,øre:.35+sin(p)*.3}},
   snuse:t=>({x:0,y:4,v:.13,fn:[50,0],ff:[36,0],bn:[-48,0],bf:[-36,0],hode:.86+sin(t*9)*.04,hale:sin(t*10)*.24,øre:sin(t*9)*.05}),
   sitte:t=>({x:-4,y:21,v:-.52,fn:[34,0],ff:[26,0],bn:[-14,0,1.25],bf:[-8,0,1.25],hode:.46+sin(t*.8)*.05,hale:-.75+sin(t*6)*.1,øre:0,u:t%4.6<.14?'blunk':''}),
-  ligge:t=>({x:0,y:43+sin(t*1.6)*.5,v:.02,fn:[104,0],ff:[96,0],bn:[-2,0,1.4],bf:[6,0,1.4],hode:.62,hale:-1.1,øre:.1,u:'blunk'}),
+  ligge:t=>({x:0,y:42+sin(t*1.6)*.5,v:.1,fn:[107,1],ff:[101,-1],bn:[-6,0,1.5],bf:[2,0,1.5],hode:.42,hale:-1.35,øre:.1,u:'blunk'}),
 };

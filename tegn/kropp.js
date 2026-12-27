@@ -38,7 +38,7 @@ const sett=(g,c,x,y,a=0,fx=1,s=1)=>{g.save();g.translate(x,y);if(a)g.rotate(a);c
 function tegnPerson(g,D,P){
   const{b}=D,s=P.vis==='side',H=P.h,vri=(x,y)=>{y+=90;return[H[0]+x*cos(P.l)-y*sin(P.l),H[1]+x*sin(P.l)+y*cos(P.l)]};
   const lem=(A,M,l1,l2,d,p1,p2)=>{const[K,E]=ledd(A,M,l1,l2,d);sett(g,p1,A[0],A[1],atan2(K[1]-A[1],K[0]-A[0])-pi/2);const v=atan2(E[1]-K[1],E[0]-K[0])-pi/2;sett(g,p2,K[0],K[1],v);return[E,v]};
-  const arm=nær=>{const best=K=>K[1]+(s?-.8:nær?-.6:.6)*K[0];const A=vri((s?(nær?-5:9):(nær?-15.4:15.4))*b,-136+(D.dame?1:0)),M=nær?P.n:P.f,ting=nær?P.hn:P.hf,[K,E]=[1,-1].map(q=>ledd(A,M,OVER,UNDER,q)).sort((p,q)=>best(q[0])-best(p[0]))[0],v=atan2(E[1]-K[1],E[0]-K[0])-pi/2,foran=s?nær:P[nær?'nf':'ff_'];
+  const arm=nær=>{const best=K=>K[1]+(s?-.35:nær?-.6:.6)*K[0];const A=vri((s?(nær?-5:9):(nær?-15.4:15.4))*b,-136+(D.dame?1:0)),M=nær?P.n:P.f,ting=nær?P.hn:P.hf,[K,E]=[1,-1].map(q=>ledd(A,M,OVER,UNDER,q)).sort((p,q)=>best(q[0])-best(p[0]))[0],v=atan2(E[1]-K[1],E[0]-K[0])-pi/2,foran=s?nær:P[nær?'nf':'ff_'];
     if(!ting)sett(g,D.løs,E[0],E[1],v,s?1:nær?1:-1);sett(g,foran?D.overMyk:D.over,A[0],A[1],atan2(K[1]-A[1],K[0]-A[0])-pi/2);
     if(ting==='kopp')REDSKAP.kopp.sett(g,E[0]+(s?8:nær?6:-6),E[1]-3,1,!s&&!nær);if(ting==='pensel')sett(g,REDSKAP.pensel,E[0]+6,E[1]-2,P.pa??.9);if(ting==='palett')sett(g,REDSKAP.palett,E[0]+9,E[1]-3,-.15);if(ting==='pinne')sett(g,REDSKAP.pinne,E[0]+4,E[1],-.95);
     if(ting)sett(g,D.grep,E[0],E[1],v);sett(g,D.under,K[0],K[1],v)};
@@ -52,8 +52,8 @@ function tegnPerson(g,D,P){
 const STILL={
   stå:t=>({vis:'front',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-20,-88],f:[20,-88],fn:[-9.5,-9],ff:[9.5,-9]}),
   gå:(t,D,fart=1)=>{const p=t*6.2*fart,f=q=>{const c=cos(q),s=sin(q);return[c*21,-9-max(0,-s)*9]},v=q=>(-sin(q)>0?-.34*cos(q-.5):cos(q)>.6?-.22:cos(q)<-.6?.3:0);return{vis:'side',h:[0,-88.5+abs(sin(p))*-1.8+1],l:.05,n:[-4-cos(p)*17,-88-abs(cos(p))*3],f:[9+cos(p)*17,-88-abs(cos(p))*3],fn:f(p),ff:f(p+pi),tå:[v(p),v(p+pi)]}},
-  kaffe:(t,D)=>{const q=kl(0,.8,t%9)*(1-kl(1.8,2.8,t%9));return{vis:'side',h:[0,-90+sin(t*1.5)*.3],l:q*-.04,n:[21-q*14,-112-q*30],f:[13,-88],fn:[-5,-9],ff:[8,-9],hn:'kopp',u:q>.6?'blunk':''}},
-  sitteKaffe:(t,D)=>{const q=kl(0,.8,(t+3)%11)*(1-kl(1.8,2.8,(t+3)%11));return{vis:'side',sitter:1,h:[-6,-50],l:-.07+sin(t*1.4)*.006,n:[11-q*12,-78-q*31],f:[24,-62],fn:[36,-9],ff:[43,-9],hn:'kopp',u:q>.6?'blunk':''}},
+  kaffe:(t,D)=>{const q=kl(0,.8,t%9)*(1-kl(1.8,2.8,t%9));return{vis:'side',h:[0,-90+sin(t*1.5)*.3],l:q*-.04,n:[21-q*20,-112-q*29],f:[13,-88],fn:[-5,-9],ff:[8,-9],hn:'kopp',u:q>.6?'blunk':''}},
+  sitteKaffe:(t,D)=>{const q=kl(0,.8,(t+3)%11)*(1-kl(1.8,2.8,(t+3)%11));return{vis:'side',sitter:1,h:[-6,-50],l:-.07+sin(t*1.4)*.006,n:[11-q*17,-78-q*30],f:[24,-62],fn:[36,-9],ff:[43,-9],hn:'kopp',u:q>.6?'blunk':''}},
   kode:(t,D)=>{const tenk=t%17>13;return{vis:'side',sitter:1,h:[-6,-50],l:tenk?-.05:.07,n:tenk?[14,-108]:[31+sin(t*17)*1.1,-70+abs(sin(t*23))*-1.4],f:[36+sin(t*15+2)*1.1,-70+abs(sin(t*19+1))*-1.4],fn:[34,-9],ff:[42,-9],u:t%31>28?'latter':tenk?'undring':'ned'}},
   male:(t,D)=>{const s=t%14>11.6;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:s?-.07:.03,n:s?[20,-100]:[39+sin(t*1.9)*4,-122+sin(t*1.3+1)*9],f:[22,-98],fn:[-6,-9],ff:[9,-9],hn:'pensel',hf:'palett',pa:s?.3:1.1+sin(t*1.9)*.12,u:s?'undring':'',hr:s?-.05:0}},
   rake:(t,D)=>{const a=t%12<4;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:a?.12:.04,n:a?[30+sin(t*4)*4,-90]:[24,-92],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}},

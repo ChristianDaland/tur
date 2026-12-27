@@ -63,7 +63,7 @@ function liv(dt,E,m){const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler);
 const MAL={c:mk(122,122),p:0,ferdig:[],kø:null};
 function motiv(E){const q=mk(122,122),x=q.getContext('2d'),k=122/270;himmel(x,122,122,E,122*.62,true);x.setTransform(k,0,0,k,470*k,262*k);x.fillStyle=rgb(mix(E.bunn,'#4f8a92',.55));x.fillRect(-480,-118,300,66);for(const n of['fjernt','leir']){x.drawImage(L.t[n],VX0,VY0,VX1-VX0,VY1-VY0)}
   const d=x.getImageData(0,0,122,122).data,l=[];for(let i=0;i<1500;i++){const f=i/1500,X=Math.random()*122,Y=Math.random()*122,j=(floor(Y)*122+floor(X))*4;l.push([X,Y,lerp(11,1.6,f**.5),[d[j],d[j+1],d[j+2]].map((v,q,l)=>v*(q?l.f:l.f=rand(.86,1.16))),rand(-.5,.5)])}return l}
-function mal(dt,E){if(A.dame.plass!=='male'||A.dame.går||A.dame.vei?.length||E.dag<.12)return;const x=MAL.c.getContext('2d');if(!MAL.kø){MAL.kø=motiv(E);MAL.p=0;x.fillStyle='#f3eee2';x.fillRect(0,0,122,122);x.strokeStyle='rgba(70,64,60,.5)';x.lineWidth=.8;for(const y of[52,58,76]){x.beginPath();for(let i=0;i<=122;i+=6)x.lineTo(i,y+sin(i*.13+y)*5);x.stroke()}}
+function mal(dt,E){if(!lysNr||A.dame.plass!=='male'||A.dame.går||A.dame.vei?.length||E.dag<.12)return;const x=MAL.c.getContext('2d');if(!MAL.kø){MAL.kø=motiv(E);MAL.p=0;x.fillStyle='#f3eee2';x.fillRect(0,0,122,122);x.strokeStyle='rgba(70,64,60,.5)';x.lineWidth=.8;for(const y of[52,58,76]){x.beginPath();for(let i=0;i<=122;i+=6)x.lineTo(i,y+sin(i*.13+y)*5);x.stroke()}}
   const før=floor(MAL.p*1500);MAL.p=min(1,MAL.p+dt/150);x.lineCap='round';for(let i=før;i<floor(MAL.p*1500);i++){const[X,Y,b,f,v]=MAL.kø[i];x.strokeStyle=rgb(f,.88);x.lineWidth=b;x.beginPath();x.moveTo(X-cos(v)*b,Y-sin(v)*b);x.lineTo(X+cos(v)*b,Y+sin(v)*b);x.stroke()}
   if(MAL.p>=1){MAL.vent=(MAL.vent||0)+dt;if(MAL.vent>12){const f=mk(122,122);f.getContext('2d').drawImage(MAL.c,0,0);MAL.ferdig=[f,...MAL.ferdig].slice(0,3);MAL.vent=0;MAL.kø=null}}}
 
@@ -121,7 +121,8 @@ function draw(dt){const m=minutt(),E=LYS=finnLys(m);t+=dt;liv(dt,E,m);mal(dt,E);
   sier=sier.filter(q=>q.til>t);g.font='600 16px system-ui,sans-serif';g.textAlign='center';for(const q of sier){const a=A[q.a];if(a.borte)continue;const f=fs(a.y),x=max(60,min(w-60,ox/dpr+a.x*s)),y=oy/dpr+(a.y-(q.a==='hund'?72:(PLASS[a.plass]?.[0]||'').startsWith('sitte')||a.plass==='kode'?152:194)*f)*s,b=g.measureText(q.tekst).width/2+13;g.globalAlpha=min(1,(q.til-t)*3);g.fillStyle='rgba(255,253,246,.95)';g.beginPath();g.roundRect(x-b,y-24,b*2,32,16);g.moveTo(x-6,y+7);g.lineTo(x,y+15);g.lineTo(x+6,y+7);g.fill();g.fillStyle='#22302f';g.fillText(q.tekst,x,y-2);g.globalAlpha=1}}
 
 // ---- Skjerm, berøring og valg ----
-function mål(){dpr=min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;s=max(h/800,w/(VX1-VX0));c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);return s*dpr}
+let maksTetthet=2,treg=0,antall=0; // blir bildene for trege, tegnes de litt grovere
+function mål(){dpr=min(devicePixelRatio||1,maksTetthet);w=innerWidth;h=innerHeight;s=max(h/800,w/(VX1-VX0));c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);return s*dpr}
 let bygdFor=0,vent;addEventListener('resize',()=>{const q=mål();clearTimeout(vent);vent=setTimeout(()=>{if(q>bygdFor*1.25||q<bygdFor*.6){bygdFor=q;bygg()}},300)});
 let ned=null;c.addEventListener('pointerdown',e=>{ned={x:e.clientX,k:KAM.x,flyttet:false};c.setPointerCapture(e.pointerId)});
 c.addEventListener('pointermove',e=>{if(!ned)return;const d=e.clientX-ned.x;if(abs(d)>8)ned.flyttet=true;if(ned.flyttet){const W=w/s;if(W<VX1-VX0)KAM.x=max(VX0+W/2,min(VX1-W/2,ned.k-d/s));KAM.hånd=t+20}});
@@ -132,7 +133,7 @@ fyll('gjør',[['auto','Følg døgnet'],...Object.entries(GJØR).map(([k,v])=>[k,
 $('klokke').checked=SET.klokke;$('klokke').onchange=()=>{SET.klokke=$('klokke').checked;husk()};
 const vis=på=>{$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);(på?$('lukk'):$('valg')).focus()};$('valg').onclick=()=>vis($('panel').hidden);$('lukk').onclick=()=>vis(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)vis(false)});
 const spol=på=>{spoler=på;if(på&&offset===null)offset=minutt();$('spol').setAttribute('aria-pressed',på)};$('t').oninput=()=>{spol(false);offset=+$('t').value};$('nå').onclick=()=>{spol(false);offset=null};$('spol').onclick=()=>spol(!spoler);
-let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå)return;if(spoler)offset=(offset+dt*24)%1440;if(L.år!==årstid()){bygg();return}draw(dt);
+let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå){treg=antall=0;return}treg+=dt;if(++antall===90){if(treg/90>.036&&dpr>1){maksTetthet=max(1,dpr-.5);mål()}treg=antall=0}if(spoler)offset=(offset+dt*24)%1440;if(L.år!==årstid()){bygg();return}draw(dt);
   const m=floor(minutt()),x=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(x!==tekst){tekst=x;$('tid').textContent=x;$('tv').textContent=x;$('t').value=m}$('tid').hidden=!SET.klokke}
 let lås=null;const våken=async()=>{try{if(document.visibilityState==='visible'&&(!lås||lås.released))lås=await navigator.wakeLock.request('screen')}catch{}};document.addEventListener('visibilitychange',våken);c.addEventListener('pointerup',våken);
 bygdFor=mål();bygg();requestAnimationFrame(løkke);
