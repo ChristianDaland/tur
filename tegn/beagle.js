@@ -46,19 +46,10 @@ function lagHund(k,q=.4){const D={},S=(n,w,h,ox,oy,f)=>D[n]=sprite(w,h,k,ox,oy,f
   const Ø=vol(g,l=>{l.fillStyle='#8f5023';l.fill(sm([[58,-148],[66,-150],[73,-145],[78,-130],[80,-114],[75,-104],[66,-103],[58,-112],[54,-128],[54,-141]]));atop(l,()=>{fold(l,[[70,-140],[73,-122],[70,-109]],4,'#ffce94',.22,3.5);fold(l,[[61,-142],[61,-122],[66,-108]],4,'#2a120a',.3,3.4)})},{r:6,d:.5,l:.3,drop:2.4});
   pels(Ø,[50,-152,84,-100],9000*q,2.3,.35,()=>pi*.47);g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Ø,0,0);g.restore();  });
   return D}
-// P: y og v (kroppen løftes og vris), poter fn ff bn bf, hode (vri), hale, øre, u
-function tegnHund(g,D,P){
-  const vri=(x,y)=>[x*cos(P.v)-(y+76)*sin(P.v)+P.x,-76+P.y+x*sin(P.v)+(y+76)*cos(P.v)],inni=(c,x,y,a)=>{const p=vri(x,y);sett(g,c,p[0],p[1],P.v+a)};
-  const del=(c,A,B)=>sett(g,c,A[0],A[1],atan2(B[1]-A[1],B[0]-A[0])-pi/2);
-  const fram=(M,e)=>{const S=vri(43,-68),[K,E]=ledd(S,M,36,30,-1);del(D['f2'+e],K,E);del(D['f1'+e],S,K)};
-  const bak=(M,e)=>{const S=vri(-37,-76),c=M[2]??.28,hk=[M[0]-sin(c)*23,M[1]-cos(c)*23],[K]=ledd(S,hk,30,27,-1);sett(g,D['b3'+e],hk[0],hk[1],-c*(M[2]===undefined||M[2]<1?1:1));del(D['b2'+e],K,hk);del(D['b1'+e],S,K)};
-  g.save();g.scale(HUND_CM,HUND_CM);fram(P.ff,'F');bak(P.bf,'F');inni(D.hale,-50,-90,P.hale);const kr=vri(0,-76);g.save();g.translate(kr[0],kr[1]);g.rotate(P.v);D.kropp.sett(g,0,76);g.restore();bak(P.bn,'');fram(P.fn,'');
-  const n=vri(62,-125),a=P.v+P.hode;g.save();g.translate(n[0],n[1]);g.rotate(a);D['hode'+(P.u||'')].sett(g,0,0);g.translate(3,-23);g.rotate(P.øre-a*.7);D.øre.sett(g,0,0);g.restore();g.restore()}
 const HUNDSTILL={
   stå:t=>({x:0,y:sin(t*2.4)*.4,v:0,fn:[46,0],ff:[36,0],bn:[-46,0],bf:[-36,0],hode:sin(t*.7)*.06,hale:sin(t*7)*.16,øre:0}),
   gå:(t,f=1)=>{const p=t*8*f,m=q=>[cos(q)*17,-max(0,-sin(q))*10];const a=m(p),b=m(p+pi),c=m(p+pi*.55),d=m(p+pi*1.55);return{x:0,y:abs(sin(p))*-1.6,v:sin(p*2)*.012,fn:[42+a[0],a[1]],ff:[40+b[0],b[1]],bn:[-44+c[0],c[1],.28+cos(p+pi*.55)*-.2],bf:[-42+d[0],d[1],.28+cos(p+pi*1.55)*-.2],hode:sin(p*2)*.03,hale:sin(t*8)*.2,øre:sin(p*2)*.08}},
   løpe:t=>{const p=t*15,m=(q,a)=>[cos(q)*a,-max(0,-sin(q))*17];const a=m(p,30),b=m(p+.6,30),c=m(p+pi*.9,30),d=m(p+pi*.9+.6,30);return{x:0,y:-6-sin(p)*6,v:sin(p+1)*.09,fn:[48+a[0],a[1]],ff:[46+b[0],b[1]],bn:[-44+c[0],c[1],.3],bf:[-42+d[0],d[1],.3],hode:.1,hale:-.5+sin(t*9)*.1,øre:.35+sin(p)*.3}},
   snuse:t=>({x:0,y:4,v:.13,fn:[50,0],ff:[36,0],bn:[-48,0],bf:[-36,0],hode:.86+sin(t*9)*.04,hale:sin(t*10)*.24,øre:sin(t*9)*.05}),
   sitte:t=>({x:-4,y:21,v:-.52,fn:[34,0],ff:[26,0],bn:[-14,0,1.25],bf:[-8,0,1.25],hode:.46+sin(t*.8)*.05,hale:-.75+sin(t*6)*.1,øre:0,u:t%4.6<.14?'blunk':''}),
-  ligge:t=>({x:0,y:42+sin(t*1.6)*.5,v:.1,fn:[107,1],ff:[101,-1],bn:[-6,0,1.5],bf:[2,0,1.5],hode:.42,hale:-1.35,øre:.1,u:'blunk'}),
 };

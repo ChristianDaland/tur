@@ -1,7 +1,7 @@
 # Tur
 
-En leir med bobil i skogen, der to personer og en beagle lever sitt eget liv. Lyset følger klokken, solen og årstiden.
-Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hentes fra eller sendes til andre nettsteder, og valgene lagres bare på enheten.
+En leir med bobil i skogen, der to personer og et kjæledyr lever sitt eget liv. Lyset følger klokken, solen og årstiden.
+Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hentes fra eller sendes til andre nettsteder. Valg, navn og utseende lagres bare på enheten.
 
 ## Filer
 
@@ -10,10 +10,17 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `index.html` | siden og valgene |
 | `app.js` | lys, døgn, hva de gjør, kamera, maleriet og berøring |
 | `tegn/verk.js` | tegneverktøy: myke former, volum, pels og hår |
-| `tegn/folk.js` | ansikt med uttrykk, hender og sko |
+| `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
+| `ord.js` | all tekst på norsk og engelsk |
+| `meny.js` | menyen og avatar-generatoren |
+| `start.js` | setter i gang |
+| `tegn/folk.js` | ansikt med uttrykk, hår, skjegg og briller |
+| `tegn/hender.js` | hender, kopp og sko |
 | `tegn/kropp.js` | personen i løse ledd, og stillingene |
-| `tegn/beagle.js` | hunden i løse ledd, og stillingene |
+| `tegn/beagle.js` | beaglen i løse ledd, og hundestillingene |
+| `tegn/dyr.js` | de fire andre dyrene, kattestillingene og hvile |
 | `tegn/skog.js` | skogen, bobilen og tingene i leiren |
+| `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
 Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild og lys som tegnes på nytt.
@@ -23,12 +30,14 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk) og sekunder som spilles først.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`).
+
+    UT=/tmp node test/app.cjs
 
 ## Plan
 
 - [x] Del 1: leiren lever
-- [ ] Del 2: avatarer, fem dyr, frisbeegolf, norsk og engelsk
+- [x] Del 2: avatarer, fem dyr, frisbeegolf, norsk og engelsk
 - [ ] Del 3: historier med regler og sjekk
 - [ ] Del 4: strand, by, reisen, campingvogn og telt
 
