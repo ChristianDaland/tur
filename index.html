@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Sperre: siden kan ikke hente fra eller sende til andre nettsteder -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';img-src 'self' data:;form-action 'none';base-uri 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#20303a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tur">
+<title>Tur</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#20303a;color:#22302f;font:500 17px/1.4 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#tid{position:fixed;left:calc(18px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));color:#fff;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(0,0,0,.55);pointer-events:none}
+#valg{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:22px;background:rgba(20,30,34,.34);color:#fff;font-size:20px;letter-spacing:1px}
+#vent{position:fixed;inset:0;display:grid;place-items:center;background:#20303a;color:#e9e2d0;font-size:19px;transition:opacity .8s}
+#panel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:78%;overflow:auto;background:#f6f2e8;border-radius:20px 20px 0 0;padding:16px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.35)}
+#panel header{display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0}
+.rad{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;border-top:1px solid #ddd5c3}header+.rad{border:0}
+#panel button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #c9bfa9;border-radius:12px;background:#fff;padding:0 14px}
+#panel button[aria-pressed=true]{background:#2f6b62;border-color:#2f6b62;color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:#2f6b62}input[type=checkbox]{width:26px;height:26px;accent-color:#2f6b62}
+:focus-visible{outline:3px solid #c98a3a;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" role="img" aria-label="En leir med bobil i skogen, to personer og en beagle"></canvas>
+<div id="tid" aria-live="off"></div><button id="valg" aria-label="Åpne valg" aria-expanded="false">•••</button>
+<section id="panel" hidden aria-label="Valg"><header><h1>Tur</h1><button id="lukk">Ferdig</button></header>
+<div class="rad"><label for="gjør">Hva skal skje?</label><select id="gjør"></select></div>
+<div class="rad"><label for="år">Årstid</label><select id="år"></select></div>
+<div class="rad"><label for="sted">Soltider fra</label><select id="sted"></select></div>
+<div class="rad"><label for="klokke">Vis klokken</label><input type="checkbox" id="klokke"></div>
+<div class="rad"><label for="t">Se et annet tidspunkt</label><span id="tv"></span></div><input type="range" id="t" min="0" max="1439" step="1">
+<div class="rad"><button id="nå">Tilbake til nå</button><button id="spol" aria-pressed="false">Spill av døgnet</button></div></section>
+<div id="vent" role="status">Setter opp leiren …</div>
+<script src="tegn/verk.js"></script><script src="tegn/folk.js"></script><script src="tegn/kropp.js"></script><script src="tegn/beagle.js"></script><script src="tegn/skog.js"></script><script src="app.js"></script>
+</body></html>
