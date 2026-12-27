@@ -11,6 +11,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `app.js` | lys, døgn, hva de gjør, kamera, maleriet og berøring |
 | `tegn/verk.js` | tegneverktøy: myke former, volum, pels og hår |
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
+| `historier.js` | historiene, med oppskriften øverst |
+| `forteller.js` | spiller historiene |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
 | `start.js` | setter i gang |
@@ -21,6 +23,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/dyr.js` | de fire andre dyrene, kattestillingene og hvile |
 | `tegn/skog.js` | skogen, bobilen og tingene i leiren |
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
+| `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
 Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild og lys som tegnes på nytt.
@@ -33,6 +36,11 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
 Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
+    node test/historier.cjs
+
+## Ny historie
+
+Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. Med `UT=/tmp node test/historier.cjs bilder kopp` lages også en bildestripe av historien `kopp`. En historie som ikke består, skal ikke legges ut.
 
 ## Ny utgave
 
@@ -42,7 +50,7 @@ Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktiv
 
 - [x] Del 1: leiren lever
 - [x] Del 2: avatarer, fem dyr, frisbeegolf, norsk og engelsk
-- [ ] Del 3: historier med regler og sjekk
+- [x] Del 3: historier med regler og sjekk
 - [ ] Del 4: strand, by, reisen, campingvogn og telt
 
 Bobilen er en sølvgrå kassebil uten merkenavn.

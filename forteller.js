@@ -1,0 +1,36 @@
+// Spiller historiene: figurene går på plass, stegene spilles ett og ett, og så går alle tilbake til sitt
+let HIST=null,nesteHist=null,forrigeHist='';
+const NB=()=>document.documentElement.lang==='nb'?0:1;
+const kanSpille=h=>!h.krav||(h.krav==='katt')===(STIL[SET.dyr]?.katt===1);
+function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||!kanSpille(h))return false;if(HIST)ryddHistorie();
+  const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),i=l?(k[0]??r[0]??0):floor(Math.random()*2);
+  sier=[];HIST={n,h,i:-1,fra:t,tid:0,r:{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr},bilde:null};forrigeHist=n;for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
+  if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);KAM.hånd=0;visTittel(h.navn[NB()]);return true}
+let tittelNr=0;function visTittel(s){const e=$('historie'),n=++tittelNr;e.textContent=s;e.style.opacity=1;setTimeout(()=>{if(n===tittelNr)e.style.opacity=0},4200)}
+function ryddHistorie(){for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';a.løper=false}HIST=null;sier=[];$('historie').style.opacity=0;nesteHist=t+rand(240,480)}
+function stoppHistorie(){if(!HIST)return;ryddHistorie();nyPlan(planlagt(minutt(),LYS),false)}
+function rolleSteg(S,start){for(const k of['a','b','d']){const o=S[k],a=HIST.r[k];if(!o)continue;for(const q of['still','har','gjør','bærer'])if(q in o)a[q]=o[q];if(o.til||'z'in o)a.zm=o.z||0;if(k==='d')a.løper=!!o.løp;
+    if(o.til){const[X,Y]=o.til==='disk'?[HIST.disk.b[0]-52*HUND.cm/.4,HIST.disk.b[1]]:o.til;a.sluttdir=o.dir||0;a.fart=o.fart||(k==='d'?(o.løp?270:110):start?120:92);if(hypot(a.x-X,a.y-Y)<3&&!a.borte){a.x=X;a.y=Y;if(o.dir)a.dir=o.dir;a.vei=[]}else a.vei=k==='d'&&!a.borte&&a.y>40?[[X,Y]]:rute(a,X,Y)}else if(o.dir)a.dir=o.dir}}
+function nesteSteg(){const s=HIST.h.steg[++HIST.i];if(!s){stoppHistorie();return}if(s.skjer)HENDER[s.skjer]();rolleSteg(s);HIST.se=s.se??s.si?.[0]??HIST.se;let sek=s.sek||0;
+  if(s.si){const[k,...l]=s.si,a=HIST.r[k],T=k==='d'?HUND.katt?O.sier.katt[0]:O.sier.hund[0]:l[NB()];sek=max(sek,1.5+T.length*.055);if(k==='d')a.svar=t+min(sek,1.5);sier=[{a:a.n,tekst:T,til:t+sek}]}HIST.til=t+sek}
+function fortell(dt){for(const k of['a','b','d']){const a=HIST.r[k];if(!(a.svar>t))flytt(a,dt,a.fart||90);a.z=(a.z||0)+((a.zm||0)-(a.z||0))*min(1,dt*7)}const d=HIST.disk;if(d&&d.t<1){d.t=min(1,d.t+dt/d.tid);if(d.t>=1&&d.treff)kurvRist=t+1.2}
+  if(HIST.i<0&&HIST.r.d.vei.length===0&&!HIST.r.a.vei.length&&!HIST.r.b.vei.length){HIST.spilt=t;nesteSteg();return}
+  if(HIST.i>=0&&t>=HIST.til&&!['a','b','d'].some(k=>HIST.r[k].vei.length)&&!(d&&d.t<1))nesteSteg()}
+// Av seg selv: noen minutter mellom hver, bare når alle er ute og menyen er lukket
+function kanskjeHistorie(){nesteHist??=t+rand(100,170);if(SET.historier===false||spoler||t<nesteHist||!$('panel').hidden)return;if([A.p0,A.p1,A.dyr].some(a=>a.borte||a.vei?.length)||A.dyr.ærend||KAM.hånd>t){nesteHist=t+5;return}
+  const l=Object.keys(HISTORIER).filter(n=>HISTORIER[n].når.includes(nå)&&kanSpille(HISTORIER[n])),m=l.length>1?l.filter(n=>n!==forrigeHist):l;if(m.length&&nå!=='natt')startHistorie(m[floor(Math.random()*m.length)]);else nesteHist=t+60}
+const slipp=(a,b,treff,bue)=>{const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f;HIST.disk={a:[x,a.y,-HY*f],b,t:0,treff,bue,sving:8,tid:max(.45,abs(x-b[0])/460)}};
+const HENDER={snapp(){HIST.r.a.har=null;HIST.r.d.bærer='pølse'},
+  bom1(){slipp(HIST.r.a,[640,128,1],false,105)},bom2(){slipp(HIST.r.a,[500,126,1],false,120)},treff(){slipp(HIST.r.b,[KURV[0],KURV[1]+1,88*fs(KURV[1])],true,95)},
+  henter(){HIST.disk=null;HIST.r.d.bærer='disk'},giA(){HIST.r.d.bærer=null},giB(){HIST.r.d.bærer=null},
+  feil(){HIST.feil=true},virker(){HIST.feil=false},visBilde(){HIST.visFra=t},
+  portrett(){HIST.bilde=portrettHest(PERS[HIST.r.b.n].A);HIST.malt=t}};
+// Portrettet: modellens hår og klær, men fasongen er det litt så som så med
+function portrettHest(M){const c=mk(244,244),x=c.getContext('2d');seed=17;x.scale(2,2);const strøk=(p,f,n)=>{x.fillStyle=rgb(f);x.fill(p);x.save();x.clip(p);x.lineCap='round';for(let i=0;i<n;i++){const X=rr(0,122),Y=rr(0,122),v=rr(-1,1);x.strokeStyle=rgb(rnd()<.5?tone(f,rr(.7,1)):mix(f,'#ffffff',rr(.05,.3)),.6);x.lineWidth=rr(1.5,4);x.beginPath();x.moveTo(X,Y);x.lineTo(X+cos(v)*7,Y+sin(v)*7);x.stroke()}x.restore()};
+  strøk(rect(0,0,122,122),'#9cc3c4',500);strøk(poly([[0,86],[122,78],[122,122],[0,122]]),'#6f9a5c',240);strøk(sm([[60,122],[56,92],[66,66],[92,62],[112,92],[118,122]]),M.jakke||'#2f5877',260);
+  strøk(sm([[84,22],[104,34],[112,66],[108,92],[92,84],[90,52]]),M.hår,170);strøk(sm([[56,30],[72,20],[92,30],[96,60],[84,84],[66,74],[52,84],[30,96],[16,90],[14,76],[30,58]]),M.hud,220);
+  strøk(sm([[70,24],[70,4],[82,22]]),M.hud,40);strøk(sm([[82,24],[88,6],[94,28]]),M.hud,40);strøk(sm([[64,30],[74,14],[92,24],[82,34],[70,42],[60,40]]),M.hår,120);
+  x.fillStyle='#fff';x.fill(el(58,48,7,6));x.fillStyle=rgb(M.øyne);x.fill(el(56,49,4.4,4.6));x.fillStyle='#14100e';x.fill(el(55,49,2.2,2.6));x.strokeStyle='#4a2f22';x.lineWidth=2;x.stroke(ln([[48,40],[57,37],[66,42]]));x.fillStyle='#5a3028';x.fill(el(22,78,2.4,3.4,.4));x.lineWidth=2.4;x.strokeStyle='#8a3a34';x.stroke(ln([[20,90],[34,88],[46,78]]));return c}
+function tegnPølse(q,x,y,v=0){q.save();q.translate(x,y);q.rotate(v);q.lineCap='round';q.strokeStyle='#6e2c1c';q.lineWidth=7.6;q.stroke(ln([[-9,-1],[0,1.4],[9,-1]]));q.strokeStyle='#b5532f';q.lineWidth=5.6;q.stroke(ln([[-9,-1.4],[0,1],[9,-1.4]]));q.strokeStyle='rgba(255,220,180,.6)';q.lineWidth=1.2;q.stroke(ln([[-8,-3],[0,-.8],[7,-3]]));q.strokeStyle='#5a2214';q.lineWidth=1;for(const i of[-5,0,5])q.stroke(poly([[i-1,-2.4],[i+1,2]],false));q.restore()}
+// Bildet vises stort en liten stund, så alle ser det
+function visBildet(q,px,py){if(!HIST?.visFra)return;const u=t-HIST.visFra,a=kl(1.2,1.8,u)*(1-kl(12.5,13.2,u));if(a<=0)return;const S=min(210,h*.25,w*.46),x=max(12,min(w-S-12,px-S/2)),y=max(24,min(64,py-S*1.6));q.save();q.globalAlpha=a;q.shadowColor='rgba(0,0,0,.4)';q.shadowBlur=18;q.shadowOffsetY=6;q.fillStyle='#8a6238';q.fillRect(x-9,y-9,S+18,S+18);q.shadowColor='transparent';q.fillStyle='#d8b98a';q.fillRect(x-4,y-4,S+8,S+8);q.drawImage(HIST.bilde,x,y,S,S);q.restore()}
