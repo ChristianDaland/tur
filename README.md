@@ -25,6 +25,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
 | `tegn/hongkong.js` | Hongkong: skyskraperne, neonskiltene, trikken, løven og flyet på reisen |
 | `reise.js` | reisen: pakke, kjøre, tunnel, ferge, isbryter eller rakett og rigge opp |
+| `last.js` | henter alle filene i rekkefølge, og prøver igjen når en fil ikke kommer fram |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
 | `start.js` | setter i gang |
@@ -53,6 +54,7 @@ Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktiv
     UT=/tmp node test/app.cjs
     node test/historier.cjs
     node test/reise.cjs
+    node test/henting.cjs
 
 ## Ny historie
 
@@ -60,7 +62,9 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 
 ## Ny utgave
 
-Øk tallet `?v=` på alle filene i `index.html`, og tallet i `#versjon`, hver gang noe legges ut. Ellers kan nettleseren vise gamle filer. Testen sier fra hvis de er ulike.
+Nye filer legges inn som `<link rel="preload">` i `index.html`, i den rekkefølgen de skal kjøres. `last.js` henter dem derfra.
+
+Øk tallet `v=` på alle filene i `index.html`, og tallet i `#versjon`, hver gang noe legges ut. Ellers kan nettleseren vise gamle filer. Testen sier fra hvis de er ulike.
 
 ## Plan
 
