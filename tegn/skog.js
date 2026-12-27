@@ -85,9 +85,9 @@ STEDER.skog.bakke=(g,D,Å)=>{const v=Å.snø,X0=V.x0,W=V.x1,H=V.y1,G=Å.gress
 // Leiren: bakken for seg, og bobilen og utstyret i egne lag, så de kan pakkes og kjøre
 function lagLeir(D,Å,sted,år){const[C,g]=lagFlate(D),S=STEDER[sted];S.bakke(g,D,Å,år);S.etter(g,D,Å,år);return C}
 const bit=(D,[x,y,b,h])=>{const c=mk(Math.ceil(b*D),Math.ceil(h*D)),g=c.getContext('2d');g.setTransform(D/K,0,0,D/K,-(BX+x*K)*D/K,-(G0+y*K)*D/K);g.lineCap=g.lineJoin='round';return[c,g]};
-function lagBil(D,Å,sted){const[C,g]=bit(D,BILB),v=Å.snø;speil=sted;
+function lagBil(D,Å,sted){const[C,g]=bit(D,KJ.boks),v=Å.snø;speil=sted;
   
-  g.save();g.translate(BX,G0);g.scale(K,K);sprite(790,320,D,50,305,l=>{bobil(l);if(v)vol(l,q=>{q.fillStyle='#f4f8fd';q.fill(sm([[14,-282],[22,-294],[60,-303],[240,-304],[440,-303],[500,-290],[548,-258],[500,-277],[440,-290],[240,-290],[50,-288]]))},{r:4,d:.3,l:.4,dark:'#5a74a0'})}).sett(g,0,0);g.restore();return C}
+  g.save();g.translate(BX,G0);g.scale(K,K);sprite(KJ.boks[2],325,D,-KJ.boks[0],305,l=>KJ.tegn(l,v)).sett(g,0,0);g.restore();return C}
 function lagUte(D){const[C,g]=bit(D,UTEB);
   
   const tp=poly([[985,1112],[1640,1112],[1730,1206],[925,1206]]);g.fillStyle='#7d3b34';g.fill(tp);g.save();g.clip(tp);for(let i=0;i<9;i++){const f=i/8,y=1112+94*f**1.25;g.strokeStyle=['#d8bf92','#2f4a55','#c98a3a'][i%3];g.lineWidth=2+4*f;g.stroke(poly([[900,y],[1760,y]],false))}g.restore()
@@ -95,7 +95,7 @@ function lagUte(D){const[C,g]=bit(D,UTEB);
   g.strokeStyle='#cfcfca';g.lineWidth=6;for(const x of[70,490]){g.stroke(poly([[BX+x*K,G0-264*K],[BX+x*K,G0+118]],false));}
   return C}
 // Skyggene ligger for seg, uten lys på, så de ikke får lyse kanter når det mørkner
-function lagSkygger(D,Å){const v=Å.snø,l=[bit(D/2,BILB),bit(D/2,UTEB)];let g=l[0][1];blob(g,poly([[BX+10,G0-4],[BX+1430,G0-4],[BX+1500,G0+46],[BX+90,G0+46]]),'#120e18',v?.55:.75,14);
+function lagSkygger(D,Å){const v=Å.snø,l=[bit(D/2,KJ.boks),bit(D/2,UTEB)];let g=l[0][1];for(const[a,b]of KJ.skygger)blob(g,poly([[BX+a*K-10,G0-4],[BX+b*K+6,G0-4],[BX+b*K+76,G0+46],[BX+a*K+70,G0+46]]),'#120e18',v?.55:.75,14);
   g=l[1][1];blob(g,poly([[900,1100],[1700,1100],[1810,1215],[840,1215]]),'#1a1420',.3,16);for(const x of[70,490])blob(g,el(BX+x*K+6,G0+118,16,4),'#100c16',.6,3);g.scale(K,K);g.translate(BX/K,G0/K);blob(g,poly([[90,-262],[470,-262],[470,-232],[90,-232]]),'#1a2028',.34,9);return l.map(q=>q[0])}
 // Foran: stammer, lyng og høyt gress nederst
 function skogForan(D,Å){const[C,g]=lagFlate(D),v=Å.snø;for(const[x,y,w]of[[2330,1440,48],[-110,1380,38]]){const c=sprite(140,800,D,70,790,l=>{l.scale(1/K,1/K);furustamme(l,0,0,w,1500)});g.save();g.translate(x,y);g.scale(K,K);c.sett(g,0,0);g.restore()}
@@ -104,7 +104,7 @@ function skogForan(D,Å){const[C,g]=lagFlate(D),v=Å.snø;for(const[x,y,w]of[[23
   return C}
 // Løse ting i leiren, i cm
 const TING={}
-function lagTing(D,sted){const k=D*1.35,st=sted==='strand';if(st)lagSlott(k);lagGitar(k);TING.stolB=sprite(70,120,k,30,112,g=>stol(g,0,0,'#31584f','bak'));TING.stolF=sprite(70,80,k,30,74,g=>stol(g,0,0,'#31584f','foran'));TING.bord=sprite(110,104,k,55,98,g=>bord(g,0,0));TING.felg=sprite(52,52,k,26,26,g=>eker(g,0,0,35));TING.dør=sprite(290,250,D,-120,270,g=>åpenDør(g))
+function lagTing(D,sted){const k=D*1.35,st=sted==='strand';if(st)lagSlott(k);lagGitar(k);TING.stolB=sprite(70,120,k,30,112,g=>stol(g,0,0,'#31584f','bak'));TING.stolF=sprite(70,80,k,30,74,g=>stol(g,0,0,'#31584f','foran'));TING.bord=sprite(110,104,k,55,98,g=>bord(g,0,0));TING.felg=sprite(52,52,k,26,26,g=>eker(g,0,0,35));TING.dør=sprite(300,290,D,-120,270,KJ.dør)
   TING.markise=sprite(500,100,D,-15,312,markise);
   TING.stokk=sprite(120,50,k,60,44,g=>{vol(g,l=>{const p=tube([[-46,-20,16],[0,-21,16.5],[44,-20,15.5]]);l.fillStyle=st?'#a39a8c':'#5b4334';l.fill(p);atop(l,()=>{for(let i=0;i<260;i++){l.strokeStyle=rnd()<.6?'rgba(24,14,14,.5)':'rgba(255,214,170,.25)';l.lineWidth=rr(.4,1.2);const x=rr(-60,60),y=rr(-40,0);l.stroke(ln([[x,y],[x+rr(4,14),y+rr(-1,1)]]))}})},{r:8,d:.55,l:.3});vol(g,l=>{l.fillStyle=st?'#c9bda6':'#c79a64';l.fill(el(45,-20,7,14.5));l.strokeStyle='rgba(90,50,24,.6)';l.lineWidth=.7;for(const q of[.3,.55,.8])l.stroke(el(45,-20,7*q,14.5*q))},{r:3,d:.3,l:.3})})
   TING.bål=sprite(130,60,k,65,42,g=>{blob(g,el(0,0,46,14),'#140c0e',.85,6);const S=[];for(let i=0;i<14;i++)S.push([cos(i/14*2*pi)*46,sin(i/14*2*pi)*15,rr(8,11),rr(7,10),rnd()]);S.sort((a,b)=>a[1]-b[1]);const st=l=>l.forEach(([x,y,w,h,c])=>vol(g,q=>{const p=sm([[x-w,y],[x-w*.7,y-h],[x+w*.1,y-h*1.25],[x+w*.8,y-h*.8],[x+w,y+1],[x,y+h*.4]]);q.fillStyle=rgb(mix('#8a8680','#5e5a58',c));q.fill(p);atop(q,()=>korn(q,p,.25,.5))},{r:3.4,d:.55,l:.35}));st(S.slice(0,7));for(const[a,b]of[[[-26,2],[22,-10]],[[-20,-12],[24,4]],[[0,6],[3,-18]]])vol(g,l=>{l.fillStyle='#4a3226';l.fill(tube([[...a,4.6],[...b,4]]));l.fillStyle='#c79a64';l.fill(el(a[0],a[1],3,4))},{r:2.4,d:.5,l:.3});st(S.slice(7))})
