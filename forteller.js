@@ -2,12 +2,14 @@
 let HIST=null,nesteHist=null,forrigeHist='';
 const NB=()=>document.documentElement.lang==='nb'?0:1;
 const kanSpille=h=>!h.krav||(STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
-function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h))return false;if(HIST)ryddHistorie();
+function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h))return false;
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),i=l?(k[0]??r[0]??0):floor(Math.random()*2);
-  sier=[];HIST={n,h,i:-1,fra:t,tid:0,r:{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr},bilde:null};forrigeHist=n;for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
-  if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);KAM.hånd=0;visTittel(h.navn[NB()]);return true}
+  begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr});forrigeHist=n;visTittel(h.navn[NB()]);return true}
+// Setter i gang en historie, eller et av øyeblikkene i kjaere.js
+function begynn(n,h,r){if(HIST)ryddHistorie();sier=[];HIST={n,h,i:-1,fra:t,tid:0,r,bilde:null};for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
+  if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);if(n)KAM.hånd=0}
 let tittelNr=0;function visTittel(s){const e=$('historie'),n=++tittelNr;e.textContent=s;e.style.opacity=1;setTimeout(()=>{if(n===tittelNr)e.style.opacity=0},4200)}
-function ryddHistorie(){if(SLOTT.flat)SLOTT.p=SLOTT.flat=0;for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';a.løper=false}HIST=null;sier=[];$('historie').style.opacity=0;nesteHist=t+rand(240,480)}
+function ryddHistorie(){if(SLOTT.flat)SLOTT.p=SLOTT.flat=0;for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';a.løper=false}if(HIST.kjær){nesteKjær=t+rand(180,360);nesteHist=max(nesteHist??0,t+30)}else{nesteHist=t+rand(240,480);nesteKjær=max(nesteKjær??0,t+40)}HIST=null;sier=[];$('historie').style.opacity=0}
 function stoppHistorie(){if(!HIST)return;ryddHistorie();nyPlan(planlagt(minutt(),LYS),false)}
 function rolleSteg(S,start){for(const k of['a','b','d']){const o=S[k],a=HIST.r[k];if(!o)continue;for(const q of['still','har','gjør','bærer'])if(q in o)a[q]=o[q];if(o.til||'z'in o)a.zm=o.z||0;if(k==='d')a.løper=!!o.løp;
     if(o.til){const[X,Y]=o.til==='disk'?[HIST.disk.b[0]-52*HUND.cm/.4,HIST.disk.b[1]]:o.til;a.sluttdir=o.dir||0;a.fart=o.fart||(k==='d'?(o.løp?270:110):start?118:104);if(hypot(a.x-X,a.y-Y)<3&&!a.borte){a.x=X;a.y=Y;if(o.dir)a.dir=o.dir;a.vei=[]}else a.vei=k==='d'&&!a.borte&&a.y>40?[[X,Y]]:rute(a,X,Y)}else if(o.dir)a.dir=o.dir}}
@@ -16,12 +18,14 @@ function nesteSteg(){const s=HIST.h.steg[++HIST.i];if(!s){stoppHistorie();return
 function fortell(dt){for(const k of['a','b','d']){const a=HIST.r[k];if(!(a.svar>t))flytt(a,dt,a.fart||90);a.z=(a.z||0)+((a.zm||0)-(a.z||0))*min(1,dt*7)}const d=HIST.disk;if(d&&d.t<1){d.t=min(1,d.t+dt/d.tid);if(d.t>=1&&d.treff)kurvRist=t+1.2}
   if(HIST.i<0&&HIST.r.d.vei.length===0&&!HIST.r.a.vei.length&&!HIST.r.b.vei.length){HIST.spilt=t;nesteSteg();return}
   if(HIST.i>=0&&t>=HIST.til&&!['a','b','d'].some(k=>HIST.r[k].vei.length)&&!(d&&d.t<1))nesteSteg()}
+// Er noen borte eller på vei et sted, venter vi litt
+const opptatteNå=()=>[A.p0,A.p1,A.dyr].some(a=>a.borte||a.vei?.length)||A.dyr.ærend||KAM.hånd>t;
 // Av seg selv: noen minutter mellom hver, bare når alle er ute og menyen er lukket
-function kanskjeHistorie(){nesteHist??=t+rand(100,170);if(SET.historier===false||spoler||t<nesteHist||!$('panel').hidden)return;if([A.p0,A.p1,A.dyr].some(a=>a.borte||a.vei?.length)||A.dyr.ærend||KAM.hånd>t){nesteHist=t+5;return}
+function kanskjeHistorie(){nesteHist??=t+rand(100,170);if(SET.historier===false||spoler||t<nesteHist||!$('panel').hidden)return;if(opptatteNå()){nesteHist=t+5;return}
   const l=Object.keys(HISTORIER).filter(n=>HISTORIER[n].når.includes(nå)&&kanSpille(HISTORIER[n])),m=l.length>1?l.filter(n=>n!==forrigeHist):l;if(m.length&&nå!=='natt')startHistorie(m[floor(Math.random()*m.length)]);else nesteHist=t+60}
 const slipp=(a,b,treff,bue)=>{const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f;HIST.disk={a:[x,a.y,-HY*f],b,t:0,treff,bue,sving:8,tid:max(.45,abs(x-b[0])/460)}};
 const ring=(...l)=>(HIST.sykler??=[]).push(...l.map(([om,nr])=>[t+om,nr,om===0]));
-const HENDER={vaktDans(){HIST.vakt={hva:'dans',fra:t}},vaktStille(){HIST.vakt=null},vaktHilse(){HIST.vakt={hva:'hilse',fra:t}},løveInn(){HIST.løve={fra:t}},løveRedd(){HIST.løve.redd=t},løveDans(){HIST.løve.dans=t},finnOst(){HIST.r.d.bærer='ost'},giOst(){HIST.r.d.bærer=null;HIST.r.a.har='ost'},klonk(){HIST.klonk=t},finnRør(){HIST.r.d.bærer='rør'},giRør(){HIST.r.d.bærer=null;HIST.rør=true},kreps(){HIST.skjell={fra:t,til:-60}},vinker(){HIST.skjell.vink=t},ring1(){ring([0,1])},ring3(){ring([0,0],[.95,2],[1.9,1])},ringKasse(){ring([0,3])},måke(){HIST.måke=t},mynt(){HIST.mynt=t},slott(){SLOTT.p=1;SLOTT.flat=0},flat(){SLOTT.flat=1},snapp(){HIST.r.a.har=null;HIST.r.d.bærer='pølse'},
+const HENDER={kyss(){HIST.kyss=t},vaktDans(){HIST.vakt={hva:'dans',fra:t}},vaktStille(){HIST.vakt=null},vaktHilse(){HIST.vakt={hva:'hilse',fra:t}},løveInn(){HIST.løve={fra:t}},løveRedd(){HIST.løve.redd=t},løveDans(){HIST.løve.dans=t},finnOst(){HIST.r.d.bærer='ost'},giOst(){HIST.r.d.bærer=null;HIST.r.a.har='ost'},klonk(){HIST.klonk=t},finnRør(){HIST.r.d.bærer='rør'},giRør(){HIST.r.d.bærer=null;HIST.rør=true},kreps(){HIST.skjell={fra:t,til:-60}},vinker(){HIST.skjell.vink=t},ring1(){ring([0,1])},ring3(){ring([0,0],[.95,2],[1.9,1])},ringKasse(){ring([0,3])},måke(){HIST.måke=t},mynt(){HIST.mynt=t},slott(){SLOTT.p=1;SLOTT.flat=0},flat(){SLOTT.flat=1},snapp(){HIST.r.a.har=null;HIST.r.d.bærer='pølse'},
   bom1(){slipp(HIST.r.a,[640,128,1],false,105)},bom2(){slipp(HIST.r.a,[500,126,1],false,120)},treff(){slipp(HIST.r.b,[KURV[0],KURV[1]+1,88*fs(KURV[1])],true,95)},
   henter(){HIST.disk=null;HIST.r.d.bærer='disk'},giA(){HIST.r.d.bærer=null},giB(){HIST.r.d.bærer=null},
   feil(){HIST.feil=true},virker(){HIST.feil=false},visBilde(){HIST.visFra=t},

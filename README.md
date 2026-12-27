@@ -20,6 +20,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
 | `historier.js` | historiene, med oppskriften øverst |
 | `forteller.js` | spiller historiene |
+| `kjaere.js` | mannen og damen kysser og går hånd i hånd innimellom |
 | `tegn/mars.js` | Mars: fjellene, basen, romdraktene, varmeovnen og raketten |
 | `tegn/nordpol.js` | Nordpolen: isen, verkstedet, isbjørnen, nordlyset og selve polen |
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
