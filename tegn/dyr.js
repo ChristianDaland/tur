@@ -64,7 +64,7 @@ function lagDyr(slag,k,q=.45){
 const HODEFESTE={rottweiler:[63,-128],bichon:[60,-122],dachs:[70,-92],grå:[63,-120]};
 // P: y og v (kroppen løftes og vris), poter fn ff bn bf, hode (vri), hale, øre, u. Kattens hale er P.kjede: startvinkel og krumning
 function tegnDyr(g,D,P){const G=D.ledd||LEDD,m=G.midt,hv=P.v,hf=HODEFESTE[D.slag]||[62,-125];
-  const hode=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);D['hode'+(P.u||'')].sett(g,0,0);g.translate(...(D.slag==='bichon'?[0,-20]:D.katt?[2,-25]:[3,-23]));g.rotate(D.katt?P.øre*.4:P.øre-a*.7);D.øre.sett(g,0,0);g.restore()};
+  const hode=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);D['hode'+(P.u||'')].sett(g,0,0);g.translate(...(D.slag==='bichon'?[0,-20]:D.katt?[2,-25]:[3,-23]));g.rotate(D.katt?P.øre*.4:P.øre-a*.7);D.øre.sett(g,0,0);g.restore();if(D.rom){g.save();g.translate(x,y);g.rotate(a);dyrehjelm(g,D);g.restore()}};
   const kjede=(x,y,v,b,n=17)=>{n*=3;for(let i=0;i<n;i++){const f=i/n;D.kule.sett(g,x,y,1.05-f*.36);x+=cos(v)*1.87;y=min(-4,y+sin(v)*1.87);v+=b/3}};
   g.save();g.scale(D.cm,D.cm);
   if(P.ligg){const p=1+sin(P.ligg*1.6)*.018;if(D.katt)g.translate(0,0);else D.ligghale.sett(g,-52,0);g.save();g.scale(1,p);D.ligg.sett(g,0,0);g.restore();if(D.katt)kjede(-54,-9,.55,-.045,18);hode(D.katt?54:D.slag==='bichon'?52:54,(D.katt?-22:D.slag==='bichon'?-30:-27)*p,.06);g.restore();return}

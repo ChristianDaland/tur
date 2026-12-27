@@ -2,7 +2,7 @@
 const SYD={sand:['#f3e8d0','#dcc7a0','#fffaf0','#6f9a4c'],blad:['#1c4a2a','#4f8f3a','#b9d267'],fakkel:[[-302,-22],[812,-20]],hytter:[[392,884,.82],[498,880,.74],[588,876,.66]]};
 const HAV=p=>p==='strand'||p==='sydhav',sandF=(p,år)=>p==='sydhav'?SYD.sand:SAND[år];
 // Tegner i et lite bilde først. Volumlyset koster like mye som bildet er stort
-const småbilde=(g,x,y,v,o,b,n,f)=>sprite(v+b,o+n,kk(g),v,o,f).sett(g,x,y);
+const småbilde=(g,x,y,v,o,b,n,f)=>(v+b)*kk(g)<3||(o+n)*kk(g)<3||sprite(v+b,o+n,kk(g),v,o,f).sett(g,x,y);
 // Et palmeblad: ribben buer ned, og smale blad henger fra begge sider
 function palmeblad(g,X,Y,a,m,fall,mørk,lys){const P=s=>[X+cos(a)*m*s,Y+sin(a)*m*s+fall*m*s*s],n=Math.round(20+m*.09);g.lineCap='round';
   for(let i=1;i<=n;i++){const s=i/n,[x,y]=P(s),[x2,y2]=P(s+.03),v=atan2(y2-y,x2-x),b=m*.27*sin((s*.84+.1)*pi)**.6*rr(.86,1.1);for(const d of[-1,1]){const u=v+d*lerp(1.15,.5,s),ex=x+cos(u)*b,ey=y+sin(u)*b+b*.42;g.strokeStyle=rgb(mix(mørk,lys,max(0,min(1,(d*cos(v)<0?.62:.24)+rr(-.2,.24)))),.96);g.lineWidth=max(.7,m*.017*(1-s*.45));g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+cos(u)*b*.55,y+sin(u)*b*.55-b*.03,ex,ey);g.stroke()}}

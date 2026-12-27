@@ -20,7 +20,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
 | `historier.js` | historiene, med oppskriften øverst |
 | `forteller.js` | spiller historiene |
-| `reise.js` | reisen: pakke, kjøre, tunnel eller ferge og rigge opp |
+| `tegn/mars.js` | Mars: fjellene, basen, romdraktene, varmeovnen og raketten |
+| `reise.js` | reisen: pakke, kjøre, tunnel, ferge eller rakett og rigge opp |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
 | `start.js` | setter i gang |
@@ -43,7 +44,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn` eller `sydhav`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand`, `by`, `oslo`, `kobenhavn`, `sydhav` eller `mars`) og kjøretøy (`bobil`, `vogn` eller `telt`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
@@ -70,6 +71,7 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 - [x] Del 5a: Oslo
 - [x] Del 5b: København
 - [x] Del 5c: Sydhavsøya, med ferge og sommer hele året
+- [x] Del 5d: Mars, med rakett, romdrakter og blå solnedgang
 
 ## Nytt sted
 

@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn' eller 'sydhav'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav' eller 'mars'. 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -173,5 +173,22 @@ const HISTORIER={
    {si:['d'],sek:1.6,se:110},
    {a:{still:'snakke'},si:['a','Hallo! Hvor skal du?','Hello! Where are you off to?'],sek:2.4,se:60},
    {b:{dir:-1,still:'snakke'},d:{til:[56,126],dir:-1,gjør:'stå'},si:['b','Hjem. Huset har han med seg.','Home. He carries it with him.'],sek:2.8,se:0},
-   {skjer:'vinker',d:{gjør:'sitte'},a:{til:[150,116],dir:-1,still:'jubel'},b:{still:'vente'},sek:3.2,se:0}]}
+   {skjer:'vinker',d:{gjør:'sitte'},a:{til:[150,116],dir:-1,still:'jubel'},b:{still:'vente'},sek:3.2,se:0}]},
+
+ sugerøret:{navn:['Kaffe på Mars','Coffee on Mars'],når:['kaffe','jobb','tur'],krav:'mars',viser:'sugerør',
+  idé:'Endelig kaffe i solen på Mars',vending:'Koppen stopper i hjelmen, men dyret kommer med et sugerør',poeng:'Beste kaffen på planeten er også den eneste',
+  start:{a:{til:[226,50],dir:1,still:'sitteKopp'},b:{til:[424,50],dir:-1,still:'sitteLe'},d:{til:[330,126],dir:1,gjør:'ligge'}},
+  steg:[{sek:1.2,se:326},
+   {a:{still:'sittePrat'},b:{still:'sitteUndre'},si:['a','Endelig kaffe i solen.','Coffee in the sun, at last.'],sek:2.4,se:326},
+   {a:{still:'sitteDrikk'},sek:.7,se:300},
+   {skjer:'klonk',d:{gjør:'sitte'},sek:1.4,se:300},
+   {a:{still:'sitteUndre'},si:['a','Koppen stopper i hjelmen.','The cup stops at the helmet.'],sek:2.6,se:326},
+   {a:{still:'sitteDrikk'},sek:.6,se:300},{skjer:'klonk',b:{still:'sitteLe'},d:{gjør:'stå'},sek:1.5,se:300},
+   {a:{still:'sitteKopp'},d:{til:[560,126],dir:1,løp:1,gjør:'snuse'},sek:1.8,se:440},
+   {skjer:'finnRør',d:{til:[296,126],dir:-1,gjør:'stå'},b:{still:'sitteUndre'},se:326},
+   {b:{still:'sittePrat'},si:['b','Se hvem som fant sugerøret!','Look who found the straw!'],sek:2.6,se:326},
+   {skjer:'giRør',a:{still:'sitteDrikk'},d:{gjør:'sitte'},b:{still:'sitteUndre'},sek:2.8,se:326},
+   {a:{still:'sittePrat'},si:['a','Beste kaffen på planeten!','Best coffee on the planet!'],sek:2.6,se:326},
+   {a:{still:'sitteKopp'},b:{still:'sittePrat'},si:['b','Den eneste også.','The only one, too.'],sek:2.6,se:326},
+   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{gjør:'ligge'},sek:2.6,se:326}]}
 };
