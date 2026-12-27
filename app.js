@@ -42,8 +42,8 @@ function fargLag(E,ild){lyskart(lg,E,ild);for(const n of['fjernt','leir','foran'
 
 // ---- Hva de gjør ----
 // Hver aktivitet har to plasser: stilling, x, y og retning
-const PL={kaffe:[['kaffe',112,64,1],['sitteKaffe',226,50,1]],spill:[['kode',424,50,-1],['kode',226,50,1]],ipad:[['ipad',226,50,1],['ipad',424,50,-1]],male:[['male',-150,76,-1],['male',-318,104,-1]],fiske:[['fiske',-64,-30,-1],['fiske',-200,-34,-1]],foto:[['foto',700,116,-1],['foto',-60,120,-1]],frisbee:[['frisbee',90,110,-1],['frisbee',10,88,-1]],bål:[['rake',738,90,-1],['sitteBål',500,84,1]],inne:[['inne',316,8,1],['inne',316,8,1]],tur:[['tur',-600,112,-1],['tur',-600,112,-1]]};
-const STAFF=[[-222,70],[-390,98]],KURV=[-322,44],SKJERM=['spill','ipad'],PLANER=['kaffe','tur','jobb','bål','kveldskode','natt'];
+const PL={kaffe:[['kaffe',112,64,1],['sitteKaffe',226,50,1]],spill:[['kode',424,50,-1],['kode',226,50,1]],ipad:[['ipad',226,50,1],['ipad',424,50,-1]],male:[['male',-150,76,-1],['male',-318,104,-1]],fiske:[['fiske',-64,-30,-1],['fiske',-200,-34,-1]],foto:[['foto',-40,122,-1],['foto',50,130,-1]],frisbee:[['frisbee',130,124,1],['frisbee',30,128,1]],bål:[['rake',712,90,-1],['sitteBål',500,84,1]],inne:[['inne',316,8,1],['inne',316,8,1]],tur:[['tur',-600,112,-1],['tur',-600,112,-1]]};
+const STAFF=[[-222,70],[-390,98]],KURV=[775,84],SKJERM=['spill','ipad'],PLANER=['kaffe','tur','jobb','bål','kveldskode','natt'];
 function planlagt(m,E){if(PLANER.includes(SET.gjør))return SET.gjør;if(m>=1380||m<420)return'natt';if(m<540)return'kaffe';if(m<600)return'tur';const mørkt=E.dag<.3;if(m>=1200&&m<1260)return'kveldskode';if(mørkt||m>=1080)return'bål';if(m>=720&&m<780)return'kaffe';return m>=990?'tur':'jobb'}
 // Hver tredje bolk på 40 minutter gjør de det de også er med på
 const lyst=(i,m)=>{const a=AVT[i];return a.også!=='ingen'&&floor(m/40)%3===(i?0:2)?a.også:a.liker};
@@ -51,12 +51,14 @@ const barnet=i=>['gutt','jente'].includes(AVT[i].kjønn);
 function oppgaver(G,m){if(G==='natt')return['inne','inne'];if(G==='kaffe'||G==='bål')return[G,G];if(G==='jobb')return[lyst(0,m),lyst(1,m)];if(G==='kveldskode')return[0,1].map(i=>SKJERM.includes(AVT[i].liker)?AVT[i].liker:'bål');const g=m>=720?1:0,u=['tur','tur'];u[1-g]=m<720?'kaffe':lyst(1-g,m);return u}
 function plasser(o){const u=[0,1].map(i=>o[i]===o[1-i]?i:0);if(o[0]===o[1]&&['kaffe','bål'].includes(o[0])&&barnet(0)&&!barnet(1))u.reverse();else if(o[0]!==o[1])for(const i of[0,1])if(o[i]==='kaffe'||o[i]==='bål')u[i]=1;return o.map((n,i)=>[n,...PL[n][u[i]],u[i]])}
 const fs=y=>1.12+.0033*y,A={p0:{n:'p0',i:0,x:112,y:64,dir:1,sk:1},p1:{n:'p1',i:1,x:226,y:50,dir:1,sk:1},dyr:{n:'dyr',x:20,y:104,dir:1,gjør:'sitte',til:0}};let nå='',opptatt='',t=0,sier=[];
-function send(a,P,straks){a.akt=P[0];a.still=P[1];a.nr=P[5];a.vei=[];a.fr=null;if(straks){a.x=P[2];a.y=P[3];a.dir=P[4];a.borte=P[0]==='inne';return}const X=P[2],Y=P[3],f=a.y<100?[[a.x+14*a.dir,118]]:[];if(abs(X-a.x)<70&&abs(Y-a.y)<30)a.vei=[[X,Y]];else a.vei=[...f,[X,118],[X,Y]];a.sluttdir=P[4]}
+// Gangveier: ut og inn av døra går de rundt bordet, og til vannet går de mellom staffeliet og bobilen
+const vei=(x,y,dir=0)=>y<30&&x>100?[[165,22],[165,118]]:y<0?[[-64,-30],[-64,118]]:y<100?[[x-14*dir,118]]:[];
+function send(a,P,straks){a.akt=P[0];a.still=P[1];a.nr=P[5];a.vei=[];a.fr=null;if(straks){a.x=P[2];a.y=P[3];a.dir=P[4];a.borte=P[0]==='inne';return}const X=P[2],Y=P[3],f=vei(a.x,a.y,a.dir);if(abs(X-a.x)<70&&abs(Y-a.y)<30)a.vei=[[X,Y]];else a.vei=[...f,...(Y<30?vei(X,Y).reverse():[[X,118]]),[X,Y]];a.sluttdir=P[4]}
 function nyPlan(G,straks,m=minutt()){nå=G;const o=oppgaver(G,m);opptatt=o.join();plasser(o).forEach((P,i)=>{const a=A['p'+i];if(straks||a.akt!==P[0]||a.nr!==P[5])send(a,P,straks)});if(straks)A.dyr.borte=G==='natt';A.dyr.til=0;A.dyr.ærend=null}
 function flytt(a,dt,fart){a.går=false;const m=a.vei?.[0];if(!m)return;const dx=m[0]-a.x,dy=m[1]-a.y,d=hypot(dx,dy*1.6),q=fart*dt;a.går=true;a.borte=false;if(abs(dx)>3)a.dir=dx>0?1:-1;if(d<=q){a.x=m[0];a.y=m[1];a.vei.shift();if(!a.vei.length){a.går=false;if(a.sluttdir)a.dir=a.sluttdir}}else{a.x+=dx/d*q;a.y+=dy/d*q}}
 function dyreliv(dt){const a=A.dyr,katt=HUND.katt,M=[A.p0,A.p1].find(p=>p.akt==='tur'),tur=M&&!katt;if(a.svar>t){a.går=false;return}
-  if(nå==='natt'){if(!a.borte&&!a.vei?.length){if(hypot(a.x-316,a.y-10)<6)a.borte=true;else a.vei=[[316,118],[316,10]]}a.gjør='stå';a.løper=false;flytt(a,dt,95);return}
-  if(a.borte&&!(tur&&M.borte)){a.borte=false;a.til=0;if(a.x>200&&a.x<400&&a.y<20)a.vei=[[316,118]]}
+  if(nå==='natt'){if(!a.borte&&!a.vei?.length){if(hypot(a.x-316,a.y-10)<6)a.borte=true;else a.vei=[[165,118],[165,22],[316,10]]}a.gjør='stå';a.løper=false;flytt(a,dt,95);return}
+  if(a.borte&&!(tur&&M.borte)){a.borte=false;a.til=0;if(a.x>200&&a.x<400&&a.y<20)a.vei=vei(a.x,a.y)}
   if(a.ærend){hent(a,dt);return}
   if(tur&&(M.går||M.borte)){a.borte=M.borte;const x=M.x+M.dir*95+sin(t*.5)*22;const dx=x-a.x;a.løper=abs(dx)>150;a.vei=[[x,126]];flytt(a,dt,a.løper?260:110);a.dir=M.dir;a.går=true;return}
   if(a.vei?.length){flytt(a,dt,a.løper?250:katt?62:85);return}a.går=a.løper=false;if(t<a.til)return;
@@ -71,9 +73,9 @@ function frisbee(a,dt){const F=a.fr??={fase:'sikte',til:t+1.4+a.i*1.7,utslag:[a.
   if(d?.t<1){d.t=min(1,d.t+dt/d.tid);if(d.t>=1){if(d.treff){kurvRist=t+1.2;neste('jubel',2);kom(a,O.sier.treff)}else{neste('bom',1.3);if(Math.random()<.6)kom(a,O.sier.bom);const h=A.dyr;if(!HUND.katt&&!h.ærend&&!h.borte&&Math.random()<.5){h.ærend={d,til:a,F};F.fase='venter';F.til=t+25}}}}
   if(a.vei?.length){flytt(a,dt,84);return}a.går=false;
   switch(F.fase){case'sikte':a.dir=a.x>KURV[0]?-1:1;if(t>F.til)neste('svinge',.45);break;
-    case'svinge':if(t>F.til){const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f,nær=abs(a.x-KURV[0])<170,treff=Math.random()<(nær?.93:F.bom?.55:.3);F.bom=!treff;F.disk={a:[x,a.y,-HY*f],b:treff?[KURV[0],KURV[1]+1,88*fs(KURV[1])]:[KURV[0]+rand(50,130)*(Math.random()<.35?-.5:1),rand(66,112),1],t:0,treff,bue:nær?16:rand(50,95),sving:rand(-24,24)};F.disk.tid=max(.45,abs(x-F.disk.b[0])/460);neste('kaste',.55)}break;
-    case'kaste':if(t>F.til)F.fase='ser';break;case'jubel':case'bom':if(t>F.til){gå(d.treff?KURV[0]+58:d.b[0]+30*(a.x>d.b[0]?1:-1),d.treff?62:d.b[1]);F.fase='hent'}break;
-    case'hent':a.dir=(d.treff?KURV[0]:d.b[0])<a.x?-1:1;neste('bøye',d.treff?.5:.9);break;case'bøye':if(t>F.til){const tr=d.treff;F.disk=null;if(tr){a.vei=[[F.utslag[0],118],F.utslag];a.sluttdir=-1;F.fase='tilbake'}else neste('sikte',1.5)}break;
+    case'svinge':if(t>F.til){const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f,nær=abs(a.x-KURV[0])<170,treff=Math.random()<(nær?.93:F.bom?.55:.3);F.bom=!treff;F.disk={a:[x,a.y,-HY*f],b:treff?[KURV[0],KURV[1]+1,88*fs(KURV[1])]:[KURV[0]-rand(60,170)*(Math.random()<.2?-.35:1),rand(118,132),1],t:0,treff,bue:nær?16:rand(85,125),sving:nær?0:rand(-8,24)};F.disk.tid=max(.45,abs(x-F.disk.b[0])/460);neste('kaste',.55)}break;
+    case'kaste':if(t>F.til)F.fase='ser';break;case'jubel':case'bom':if(t>F.til){gå(d.treff?KURV[0]-58:d.b[0]+30*(a.x>d.b[0]?1:-1),d.treff?114:d.b[1]);F.fase='hent'}break;
+    case'hent':a.dir=(d.treff?KURV[0]:d.b[0])<a.x?-1:1;neste('bøye',d.treff?.5:.9);break;case'bøye':if(t>F.til){const tr=d.treff;F.disk=null;if(tr){a.vei=[F.utslag];a.sluttdir=1;F.fase='tilbake'}else neste('sikte',1.5)}break;
     case'tilbake':neste('sikte',2);break;case'venter':if(t>F.til){A.dyr.ærend=null;d.b[2]=1;d.båret=false;F.fase='bom'}}}
 // Hunden henter disken, og er veldig fornøyd med seg selv
 function hent(a,dt){const e=a.ærend,p=e.til;if(p.fr!==e.F||e.F.disk!==e.d){a.ærend=null;a.vei=[];return}a.løper=true;if(!e.d.båret){a.vei=[[e.d.b[0]+(a.x>e.d.b[0]?16:-16),e.d.b[1]+2]];flytt(a,dt,270);if(!a.vei.length)e.d.båret=true}else{a.vei=[[p.x+p.dir*66,p.y+8]];flytt(a,dt,190);if(!a.vei.length){a.dir=-p.dir;e.F.disk=null;e.F.fase='sikte';e.F.til=t+2;a.ærend=null;a.løper=false;a.gjør='sitte';a.til=t+6;kom(a,O.sier.hund)}}}
@@ -101,7 +103,8 @@ function himmel(q,W,H,E,hor,enkel){let r=q.createLinearGradient(0,0,0,hor);r.add
   for(let i=0;i<4;i++){const S=GLØD.sky[i%3],z=(.8+.25*i)*max(.8,W/900),X=((i*.37*W+t*(1.6+i*.5))%(W+280*z))-140*z,Y=hor*(.2+.12*i);q.globalAlpha=lerp(.1,.8,E.dag);S.sett(q,X,Y,z)}q.globalAlpha=1;}
 const KAM={x:200,fra:0,sist:0,mål:null};
 function kamera(dt){const W=w/s,b=VX1-VX0;if(W>=b){KAM.x=(VX0+VX1)/2;return}if(KAM.hånd>t)return;if(!KAM.mål||t>KAM.sist||A[KAM.mål]?.borte){const l=HVEM.filter(n=>!A[n].borte&&n!==KAM.mål);KAM.mål=l[floor(Math.random()*l.length)]||null;KAM.sist=t+rand(14,24)}
-  const a=A[KAM.mål],d=a?.fr?.disk,x=d&&d.t<1?diskSted(d)[0]:a?a.x+a.dir*W*.1:180;KAM.x+=(max(VX0+W/2,min(VX1-W/2,x))-KAM.x)*min(1,dt*.8);KAM.x=max(VX0+W/2,min(VX1-W/2,KAM.x))}
+  // Frisbeegolf: på brede skjermer vises både spilleren og kurven, og på smale følges disken
+  const sp=[A[KAM.mål],A.p0,A.p1].find(a=>a?.fr&&!a.borte),a=sp&&W<900?sp:A[KAM.mål],d=a?.fr?.disk,x=sp&&W>=900?KURV[0]+50-W/2:d&&!d.båret&&['kaste','ser','jubel','bom'].includes(a.fr.fase)?diskSted(d)[0]:a?a.x+a.dir*W*.1:180;KAM.x+=(max(VX0+W/2,min(VX1-W/2,x))-KAM.x)*min(1,dt*(d?.t<1?5:sp?1.6:.8));KAM.x=max(VX0+W/2,min(VX1-W/2,KAM.x))}
 const glød=(n,x,y,r,a)=>{g.globalAlpha=a;g.drawImage(GLØD[n],x-r,y-r,r*2,r*2)};
 function flamme(q,x,y,z){q.save();q.translate(x,y);q.scale(z,z);q.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const f=(t*(.95+.3*abs(sin(i*5)))+i*.618)%1,b0=sin(i*2.4),X=b0*17*(1-f*.85)+sin(t*4+i*1.3)*3.4*f,H=(46-20*abs(b0)),Y=-6-f*H,b=(11-abs(b0)*3)*(1-f*.8),u=b*(1.5+f*1.1);q.globalAlpha=min(1,f*6)*(1-f)*.62;q.drawImage(GLØD[f<.32?'kjerne':'ild'],X-b,Y-u,b*2,u*2)}q.globalAlpha=1;
   for(let i=0;i<8;i++){const f=(t*.5+i*.37)%1;q.fillStyle=`rgba(255,190,90,${(1-f)*.9})`;q.beginPath();q.arc(sin(i*9+t)*16*(.4+f),-20-f*100,.55,0,2*pi);q.fill()}q.restore()}
