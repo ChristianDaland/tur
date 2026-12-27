@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav' eller 'mars'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo', 'kobenhavn', 'sydhav', 'mars' eller 'nordpol'. 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -190,5 +190,20 @@ const HISTORIER={
    {skjer:'giRør',a:{still:'sitteDrikk'},d:{gjør:'sitte'},b:{still:'sitteUndre'},sek:2.8,se:326},
    {a:{still:'sittePrat'},si:['a','Beste kaffen på planeten!','Best coffee on the planet!'],sek:2.6,se:326},
    {a:{still:'sitteKopp'},b:{still:'sittePrat'},si:['b','Den eneste også.','The only one, too.'],sek:2.6,se:326},
-   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{gjør:'ligge'},sek:2.6,se:326}]}
+   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{gjør:'ligge'},sek:2.6,se:326}]},
+
+ jorden:{navn:['Jorden rundt','Around the world'],når:['kaffe','jobb','tur'],krav:'nordpol',
+  idé:'De står ved polen og lurer på hvilken vei som er sør',vending:'Alle veier er sør, og dyret løper en runde rundt polen',poeng:'Da har det løpt jorden rundt',
+  start:{a:{til:[-180,110],dir:1,still:'stå'},b:{til:[18,108],dir:-1,still:'vente'},d:{til:[-46,120],dir:-1,gjør:'sitte'}},
+  steg:[{sek:1.2,se:-80},
+   {a:{still:'snakke'},si:['a','Dette er selve polen.','This is the very top.'],sek:2.4,se:-80},
+   {a:{still:'stå'},b:{still:'tenke'},sek:1.2,se:-80},
+   {b:{still:'snakke'},si:['b','Hvilken vei er sør, da?','So which way is south?'],sek:2.4,se:-80},
+   {b:{still:'vente'},a:{still:'tenke'},d:{gjør:'stå'},sek:1.8,se:-80},
+   {a:{still:'snakke'},si:['a','Alle veier, faktisk.','Every way, actually.'],sek:2.4,se:-80},
+   {a:{still:'stå'},d:{til:[-30,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-88,46],løp:1,gjør:'stå'},se:-80},{d:{til:[-148,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-92,96],løp:1,gjør:'stå'},se:-80},
+   {b:{still:'tenke'},d:{til:[-30,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-88,46],løp:1,gjør:'stå'},se:-80},{d:{til:[-148,72],løp:1,gjør:'stå'},se:-80},{d:{til:[-70,120],dir:1,løp:1,gjør:'sitte'},se:-80},
+   {b:{still:'snakke'},si:['b','Den løp jorden rundt!','It ran around the world!'],sek:2.6,se:-80},
+   {b:{still:'stå'},a:{still:'snakke'},si:['a','Og er hjemme til kaffen.','And is back in time for coffee.'],sek:2.8,se:-80},
+   {a:{still:'jubel'},b:{still:'jubel'},d:{gjør:'stå'},sek:2.6,se:-80}]}
 };
