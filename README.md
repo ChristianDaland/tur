@@ -34,6 +34,10 @@ Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktiv
 
     UT=/tmp node test/app.cjs
 
+## Ny utgave
+
+Øk tallet `?v=` på alle filene i `index.html`, og tallet i `#versjon`, hver gang noe legges ut. Ellers kan nettleseren vise gamle filer. Testen sier fra hvis de er ulike.
+
 ## Plan
 
 - [x] Del 1: leiren lever
