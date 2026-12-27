@@ -77,7 +77,7 @@ function tegnPerson(g,D,P){
   const bein=nær=>{const A=[H[0]+(s?(nær?-2.5:3):(nær?-7.5:7.5))*b,H[1]],F0=nær?P.fn:P.ff,F=[F0[0]+(s?0:(nær?-6:6)*max(0,b-.95)),F0[1]];if(P.mot){const[,o,u]=lemMot(A,F,LÅR,LEGG,nær?-.8:.8,D.lår,D.legg);sett(g,bak?D.skoB:D.skoF,F[0],F[1]+9);o();u();return}const[K]=ledd(A,F,LÅR,LEGG,s?-1:nær?.4:-.4);const sk=s?D.skoS:D.skoF,vf=P.tå?.[nær?0:1]||0;sett(g,sk,F[0],F[1]+9,vf);
     sett(g,D.lår,A[0],A[1],atan2(K[1]-A[1],K[0]-A[0])-pi/2);sett(g,D.legg,K[0],K[1],atan2(F[1]-K[1],F[0]-K[0])-pi/2)};
   const kropp=()=>sett(g,s?D.kroppS:bak?D.kroppB:D.kroppF,H[0],H[1],P.l),hode=()=>{const q=vri((s?2.4:0),-165.4+(D.dame?1.4:0)),k=vri(s?1.6:0,-142);if(bak){const y=q[1]-(D.A.barn?4:0);sett(g,D.hodeB,q[0],y,P.l*.4);sett(g,D.krageB,k[0],k[1],P.l);if(D.hårB)sett(g,D.hårB,q[0],y,P.l*.3);return}sett(g,D.hode[(s?1:0)+(P.u||'')],q[0],q[1]-(D.A.barn?4:0),P.l*.4+(P.hr||0));sett(g,D.krage,k[0],k[1],P.l);if(D.A.skjerf)sett(g,D['skjerf'+(s?1:0)],k[0],k[1],P.l*.5);if(D.lokker)sett(g,D.lokker,q[0]-(s?1.4:0),q[1]-(D.A.barn?4:0),P.l*.3)};
-  if(s){arm(false);if(P.sitter){kropp();bein(false);bein(true);hode()}else{bein(false);bein(true);kropp();hode()}arm(true)}
+  if(s){arm(false);if(P.sitter){kropp();bein(false);bein(true);hode()}else{bein(false);bein(true);kropp();hode()}if(P.gitar)sett(g,REDSKAP.gitar,P.gitar[0],P.gitar[1],P.gitar[2]);arm(true)}
   else{if(!P.nf)arm(true);if(!P.ff_)arm(false);const foran=P.fn[1]>P.ff[1];bein(!foran);bein(foran);kropp();hode();if(P.nf)arm(true);if(P.ff_)arm(false)}
 }
 // Stillingene. t er sekunder, og tall mellom to stillinger glir over i hverandre
@@ -109,6 +109,7 @@ const STILL={
   grille:t=>({vis:'side',h:[0,-90+sin(t*1.4)*.3],l:.05,n:[26+sin(t*1.6)*1.5,-92+sin(t*2)*1.2],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}),
   grilleOpp:t=>({...STILL.grille(t),l:-.05,hr:-.26}),
   bålPek:t=>({...STILL.sitteBål(t),l:-.08,hr:-.22,n:[36,-146+sin(t*5)*2]}),
+  gitar:t=>({...STILL.sitteBål(t),l:.02+sin(t*2.2)*.02,n:[13+sin(t*9)*1.6,-79+sin(t*9)*6],f:[56+sin(t*.8)*4,-96-sin(t*.8)*2],gitar:[14,-79,-.36],u:t%9>6?'latter':''}),
   bålLe:t=>({...STILL.sitteBål(t),u:'latter'}),
   sitteKopp:t=>({vis:'side',sitter:1,h:[-6,-50],l:.02+sin(t*1.1)*.012,n:[13,-76],f:[24,-62],fn:[36,-9],ff:[43,-9],hn:'kopp',u:'ned'}),
   sitteDrikk:t=>({...STILL.sitteKopp(t),l:-.13,n:[-6,-109],u:'blunk'}),

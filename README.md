@@ -10,6 +10,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `index.html` | siden og valgene |
 | `app.js` | lys, døgn, hva de gjør, kamera, maleriet og berøring |
 | `tegn/verk.js` | tegneverktøy: myke former, volum, pels og hår |
+| `tegn/by.js` | byen: havna, husene, lyktene, bålpanna og gitaren |
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
 | `historier.js` | historiene, med oppskriften øverst |
 | `forteller.js` | spiller historiene |
@@ -36,7 +37,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog` eller `strand`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog`, `strand` eller `by`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
@@ -57,7 +58,8 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 - [x] Del 3: historier med regler og sjekk
 - [x] Del 4a: stranden
 - [x] Del 4b: reisen
-- [ ] Del 4c: byen, campingvogn og telt
+- [x] Del 4c: byen
+- [ ] Del 4d: campingvogn og telt
 
 ## Nytt sted
 

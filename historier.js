@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt' eller 'strand'.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand' eller 'by'.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -117,5 +117,20 @@ const HISTORIER={
    {a:{still:'jubelNei'},si:['a','Slottet mitt!','My castle!'],sek:2.6},
    {a:{still:'vente'},si:['d'],sek:1.7},
    {d:{gjør:'ligge',har:'krone'},b:{til:[196,112],dir:-1,still:'snakke'},si:['b','Se, kongen har flyttet inn.','Look, the king has moved in.'],sek:3.4},
-   {a:{still:'jubel'},sek:2.2,se:'d'}]}
+   {a:{still:'jubel'},sek:2.2,se:'d'}]},
+
+ konserten:{navn:['Gatekonserten','The street concert'],når:['jobb','tur','kaffe'],krav:'by',viser:'gitar',
+  idé:'En liten konsert på kaia',vending:'Dyret begynner å synge med',poeng:'Det er sangeren som får betalt',
+  start:{a:{til:[500,84],dir:1,still:'gitar'},b:{til:[226,50],dir:1,still:'sitteKaffe'},d:{til:[150,126],dir:1,gjør:'ligge'}},
+  steg:[{sek:3,se:'a'},
+   {si:['a','Denne har jeg laget selv.','I wrote this one myself.'],se:'a'},
+   {b:{til:[664,122],dir:-1,still:'stå'},se:'a'},
+   {b:{still:'vente'},d:{til:[414,126],dir:1,gjør:'sitte'},se:'a'},
+   {si:['d'],sek:2.2,se:'a'},
+   {b:{still:'snakke'},a:{still:'bålLe'},si:['b','For en stemme!','What a voice!']},
+   {a:{still:'gitar'},b:{still:'stå'},sek:2,se:'a'},
+   {b:{still:'snakke'},skjer:'mynt',sek:1.2,se:572},
+   {a:{still:'bålLe'},si:['a','Tusen takk!','Thank you so much!'],se:'a'},
+   {b:{still:'snakke'},d:{gjør:'stå'},si:['b','Den var til sangeren.','That was for the singer.'],sek:3.2,se:'a'},
+   {a:{still:'gitar'},b:{still:'jubel'},d:{gjør:'sitte'},sek:2.6,se:'a'}]}
 };
