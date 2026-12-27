@@ -1,13 +1,13 @@
 // Spiller historiene: figurene går på plass, stegene spilles ett og ett, og så går alle tilbake til sitt
 let HIST=null,nesteHist=null,forrigeHist='';
 const NB=()=>document.documentElement.lang==='nb'?0:1;
-const kanSpille=h=>!h.krav||(h.krav==='katt')===(STIL[SET.dyr]?.katt===1);
+const kanSpille=h=>!h.krav||(h.krav==='strand'?SET.plass==='strand':(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
 function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||!kanSpille(h))return false;if(HIST)ryddHistorie();
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),i=l?(k[0]??r[0]??0):floor(Math.random()*2);
   sier=[];HIST={n,h,i:-1,fra:t,tid:0,r:{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr},bilde:null};forrigeHist=n;for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
   if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);KAM.hånd=0;visTittel(h.navn[NB()]);return true}
 let tittelNr=0;function visTittel(s){const e=$('historie'),n=++tittelNr;e.textContent=s;e.style.opacity=1;setTimeout(()=>{if(n===tittelNr)e.style.opacity=0},4200)}
-function ryddHistorie(){for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';a.løper=false}HIST=null;sier=[];$('historie').style.opacity=0;nesteHist=t+rand(240,480)}
+function ryddHistorie(){if(SLOTT.flat)SLOTT.p=SLOTT.flat=0;for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';a.løper=false}HIST=null;sier=[];$('historie').style.opacity=0;nesteHist=t+rand(240,480)}
 function stoppHistorie(){if(!HIST)return;ryddHistorie();nyPlan(planlagt(minutt(),LYS),false)}
 function rolleSteg(S,start){for(const k of['a','b','d']){const o=S[k],a=HIST.r[k];if(!o)continue;for(const q of['still','har','gjør','bærer'])if(q in o)a[q]=o[q];if(o.til||'z'in o)a.zm=o.z||0;if(k==='d')a.løper=!!o.løp;
     if(o.til){const[X,Y]=o.til==='disk'?[HIST.disk.b[0]-52*HUND.cm/.4,HIST.disk.b[1]]:o.til;a.sluttdir=o.dir||0;a.fart=o.fart||(k==='d'?(o.løp?270:110):start?120:92);if(hypot(a.x-X,a.y-Y)<3&&!a.borte){a.x=X;a.y=Y;if(o.dir)a.dir=o.dir;a.vei=[]}else a.vei=k==='d'&&!a.borte&&a.y>40?[[X,Y]]:rute(a,X,Y)}else if(o.dir)a.dir=o.dir}}
@@ -20,7 +20,7 @@ function fortell(dt){for(const k of['a','b','d']){const a=HIST.r[k];if(!(a.svar>
 function kanskjeHistorie(){nesteHist??=t+rand(100,170);if(SET.historier===false||spoler||t<nesteHist||!$('panel').hidden)return;if([A.p0,A.p1,A.dyr].some(a=>a.borte||a.vei?.length)||A.dyr.ærend||KAM.hånd>t){nesteHist=t+5;return}
   const l=Object.keys(HISTORIER).filter(n=>HISTORIER[n].når.includes(nå)&&kanSpille(HISTORIER[n])),m=l.length>1?l.filter(n=>n!==forrigeHist):l;if(m.length&&nå!=='natt')startHistorie(m[floor(Math.random()*m.length)]);else nesteHist=t+60}
 const slipp=(a,b,treff,bue)=>{const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f;HIST.disk={a:[x,a.y,-HY*f],b,t:0,treff,bue,sving:8,tid:max(.45,abs(x-b[0])/460)}};
-const HENDER={snapp(){HIST.r.a.har=null;HIST.r.d.bærer='pølse'},
+const HENDER={slott(){SLOTT.p=1;SLOTT.flat=0},flat(){SLOTT.flat=1},snapp(){HIST.r.a.har=null;HIST.r.d.bærer='pølse'},
   bom1(){slipp(HIST.r.a,[640,128,1],false,105)},bom2(){slipp(HIST.r.a,[500,126,1],false,120)},treff(){slipp(HIST.r.b,[KURV[0],KURV[1]+1,88*fs(KURV[1])],true,95)},
   henter(){HIST.disk=null;HIST.r.d.bærer='disk'},giA(){HIST.r.d.bærer=null},giB(){HIST.r.d.bærer=null},
   feil(){HIST.feil=true},virker(){HIST.feil=false},visBilde(){HIST.visFra=t},

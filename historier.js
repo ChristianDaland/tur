@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund' eller 'katt'.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt' eller 'strand'.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -102,5 +102,20 @@ const HISTORIER={
    {skjer:'henter',d:{til:[92,130],dir:-1,løp:1,gjør:'sitte'},se:'b'},
    {skjer:'giB',b:{still:'sikte'},si:['b','Nå er det min tur.','Now it is my turn.']},
    {b:{still:'svinge'},sek:.45},{skjer:'treff',b:{still:'kaste'},sek:2,se:'disk'},
-   {b:{still:'jubel'},a:{dir:-1},d:{gjør:'stå'},si:['b','Bare ett kast til!','Just one more throw!'],sek:3.2}]}
+   {b:{still:'jubel'},a:{dir:-1},d:{gjør:'stå'},si:['b','Bare ett kast til!','Just one more throw!'],sek:3.2}]},
+
+ slottet:{navn:['Sandslottet','The sandcastle'],når:['jobb','tur','kaffe'],krav:'strand',viser:'slott',
+  idé:'Et sandslott er endelig ferdig',vending:'Dyret legger seg midt oppå det',poeng:'Slottet har fått en konge',
+  start:{a:{til:[-62,50],dir:1,still:'grave'},b:{til:[172,112],dir:-1,still:'stå'},d:{til:[-230,124],dir:1,gjør:'sitte'}},
+  steg:[{sek:3,skjer:'slott'},
+   {a:{still:'jubel'},si:['a','Se! Et helt slott!','Look! A whole castle!'],sek:3},
+   {a:{still:'vente'},b:{still:'snakke'},si:['b','Så fint! Men hvem bor der?','Lovely! But who lives there?']},
+   {b:{still:'stå'},d:{til:[-10,124],dir:1,gjør:'snuse'},se:'d'},
+   {sek:1.3,se:'d'},
+   {d:{til:[-14,48],dir:1,gjør:'stå'},se:'d'},
+   {skjer:'flat',d:{gjør:'ligge'},sek:1.6,se:'d'},
+   {a:{still:'jubelNei'},si:['a','Slottet mitt!','My castle!'],sek:2.6},
+   {a:{still:'vente'},si:['d'],sek:1.7},
+   {d:{gjør:'ligge',har:'krone'},b:{til:[196,112],dir:-1,still:'snakke'},si:['b','Se, kongen har flyttet inn.','Look, the king has moved in.'],sek:3.4},
+   {a:{still:'jubel'},sek:2.2,se:'d'}]}
 };

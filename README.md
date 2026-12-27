@@ -22,6 +22,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/beagle.js` | beaglen i løse ledd, og hundestillingene |
 | `tegn/dyr.js` | de fire andre dyrene, kattestillingene og hvile |
 | `tegn/skog.js` | skogen, bobilen og tingene i leiren |
+| `tegn/strand.js` | stranden: hav, bølger, fyr, klitter og sandslott |
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
@@ -33,7 +34,7 @@ Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild
     npx http-server .
     UT=/tmp node test/skjermbilder.cjs morgen:1180:820:2:sommer:480:auto:-:4
 
-Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
+Feltene er navn, bredde, høyde, tetthet, årstid, minutter etter midnatt, aktivitet, kamera (`-` er automatisk), sekunder som spilles først, hvem som er med (to sifre fra 0 til 3) dyr, og til slutt hva de to liker (`fiske,foto`), og sted (`skog` eller `strand`). Med `KODE=TUR1…` foran brukes figurene fra en flyttekode.
 
     UT=/tmp node test/app.cjs
     node test/historier.cjs
@@ -51,7 +52,12 @@ Følg oppskriften øverst i `historier.js`, og kjør `node test/historier.cjs`. 
 - [x] Del 1: leiren lever
 - [x] Del 2: avatarer, fem dyr, frisbeegolf, norsk og engelsk
 - [x] Del 3: historier med regler og sjekk
-- [ ] Del 4: strand, by, reisen, campingvogn og telt
+- [x] Del 4a: stranden
+- [ ] Del 4b: reisen, byen, campingvogn og telt
+
+## Nytt sted
+
+Et sted er ett oppslag i `STEDER` med lagene `fjernt`, `bakke`, `etter` og `foran`, og eventuelt `vann` og `luft` som tegnes for hvert bilde. Gi det et navn og en beskrivelse i `ord.js` (`steder` og `lerret`).
 
 Bobilen er en sølvgrå kassebil uten merkenavn.
 

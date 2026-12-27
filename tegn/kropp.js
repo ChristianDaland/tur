@@ -83,9 +83,11 @@ const STILL={
   bøye:t=>({vis:'side',h:[-6,-74],l:.85,n:[34,-22],f:[24,-44],fn:[-8,-9],ff:[12,-9],u:'ned'}),
   rake:(t,D)=>{const a=t%12<4;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:a?.12:.04,n:a?[30+sin(t*4)*4,-90]:[24,-92],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}},
   sitteBål:(t,D)=>({vis:'side',sitter:1,h:[-6,-46],l:.05+sin(t*1.3)*.008,n:[30+sin(t*.9)*2,-80+sin(t*1.1)*2],f:[37,-83+sin(t)*1.6],fn:[33,-9],ff:[40,-9]}),
+  grave:t=>({vis:'side',h:[-10,-47+sin(t*2.2)*.8],l:.42+sin(t*2.2)*.05,n:[32+sin(t*4.4)*5,-22+cos(t*4.4)*5],f:[40+sin(t*4.4+2)*4,-24+cos(t*3.1)*4],fn:[-46,-7],ff:[-40,-7],tå:[1.1,1.1],u:t%19>16?'latter':'ned'}),
   // Brukes i historiene
   snakke:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:.03,n:[29+sin(t*4)*4,-112+sin(t*5+1)*6],f:[24+sin(t*3.4)*3,-104+sin(t*4.4)*5],fn:[-7,-9],ff:[9,-9]}),
   vente:t=>({vis:'front',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-15,-93],f:[15,-93],nf:1,ff_:1,fn:[-9.5,-9],ff:[9.5,-9-max(0,sin(t*6))*2],u:'undring'}),
+  jubelNei:t=>({...STILL.vente(t),n:[-15,-150],f:[15,-150]}),
   hysj:t=>({vis:'side',h:[0,-90],l:.04,n:[17,-146],f:[13,-88],fn:[-7,-9],ff:[9,-9],u:'undring'}),
   tenke:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:-.03,n:[14,-138],f:[14,-100],fn:[-7,-9],ff:[9,-9],u:'undring'}),
   modell:t=>({vis:'front',h:[0,-90],l:0,n:[-15,-93],f:[23,-160+sin(t*2)*.8],nf:1,ff_:1,fn:[-12,-9],ff:[12,-9],u:'latter'}),
