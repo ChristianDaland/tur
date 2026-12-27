@@ -1,6 +1,6 @@
 // Oslo: kjente steder samlet rundt havna. Operaen, festningen og hoppbakken ligger over vannet, Rådhuset og de smale høyhusene bak leiren.
 // Vannet, fergen, lyktene og lysene i vinduene er de samme som i byen
-const KAI=p=>p==='by'||p==='oslo',OSLO={klokke:[436,-352,17],stang:[4,-396],trikkFra:101,MUR:['#d8c08c','#b9785a','#cfc8b8','#8e9aa0','#c99a86','#a9ad92']};
+const KAI=p=>p==='by'||p==='oslo'||p==='kobenhavn',OSLO={klokke:[436,-352,17],stang:[4,-396],trikkFra:101,MUR:['#d8c08c','#b9785a','#cfc8b8','#8e9aa0','#c99a86','#a9ad92']};
 // Høyhus. m er mønsteret på fasaden: rute, stripe, piksel eller glass
 function høyhus(g,x,b,h,farge,m,lys,v){const y=-88;vol(g,l=>{const P=rect(x,y-h,b,h,1);l.fillStyle=farge;l.fill(P);atop(l,()=>{korn(l,P,.07,.5);const mørk='#33434f',nx=max(3,Math.round(b/(m==='stripe'?5.4:9))),ny=Math.round(h/12.5),dx=b/nx,dy=h/ny;
     for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){const q=rnd(),X=x+j*dx,Y=y-h+i*dy;let w=dx*.62,H=dy*.62,o=dx*.19;if(m==='piksel'){if(q<.3)continue;if(q>.8){w=dx*.86;o=dx*.07}}if(m==='stripe'){H=dy*.86;w=dx*.5}if(m==='glass'){w=dx*.88;H=dy*.86;o=dx*.06}
@@ -76,12 +76,15 @@ STEDER.oslo={...STEDER.by,
     const[a,b,r]=OSLO.klokke;g.lineCap='round';g.strokeStyle=rgb(A('#2c201c'));for(const[v,L,w]of[[m/720*2*pi,r*.46,2],[m/60*2*pi,r*.72,1.2]]){g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(a+sin(v)*L,b-cos(v)*L);g.stroke()}
     if(n>.05){g.save();g.globalCompositeOperation='lighter';g.fillStyle=rgb('#ffdc9a',n*.4);g.fill(el(a,b,r-1,r-1));g.restore()}
     // Flagget er oppe fra morgenen til solen går ned, senest klokken ni om kvelden
-    const[X,Y]=OSLO.stang;g.fillStyle=rgb(A('#eeeeea'));g.fillRect(X-1.3,Y,2.6,-Y-60);g.fillStyle=rgb(A('#d9b45a'));g.fill(el(X,Y-1.6,2.8,2.8));
-    if(n<.3&&m>=480&&m<1260){const B=66,H=48,p=(u,v)=>[X-1.5-u*B,Y+3+sin(u*5.4-t*3.4)*3.6*u+u*3+v*H],flate=(c,a,b,e,f)=>{const o=[];for(let i=0;i<=12;i++)o.push(p(lerp(a,b,i/12),e));for(let i=12;i>=0;i--)o.push(p(lerp(a,b,i/12),f));g.fillStyle=c;g.fill(poly(o))},hv=rgb(A('#f7f7f4')),bl=rgb(A('#1f3f7a'));
-      flate(rgb(A('#c8303a')),0,1,0,1);flate(hv,6/22,10/22,0,1);flate(hv,0,1,6/16,10/16);flate(bl,7/22,9/22,0,1);flate(bl,0,1,7/16,9/16);const q=g.createLinearGradient(X,0,X-B,0);for(let i=0;i<=10;i++){const c=cos(i*.54-t*3.4);q.addColorStop(i/10,c>0?`rgba(255,255,255,${c*.13})`:`rgba(20,10,30,${-c*.2})`)}flate(q,0,1,0,1)}
+    flagg(g,A,...OSLO.stang,n<.3&&m>=480&&m<1260);
     // Badstuen som flyter ved brygga, og en som tar seg en dukkert
     const B=TING.badstue;if(B){const by=-47+sin(t*.8)*.9,l=lyst(B);g.drawImage(l.u,-262-70,by-112,140,120);for(let i=0;i<6;i++){const w=(t*.16+i/6)%1;g.fillStyle=rgb(mix(E.bunn,'#ffffff',.5),.32*sin(w*pi));g.fill(el(-238+w*16+sin(w*7+i)*3,by-104-w*52,3+w*9,2.6+w*7))}if(n>.05){g.save();g.globalCompositeOperation='lighter';g.fillStyle=rgb('#ffb765',n*.8);g.fillRect(-304,by-54,38,24);g.fillStyle=rgb('#ffb765',n*.22);g.fillRect(-300,by+1,30,9);g.restore()}}
     if(E.dag>.25){const w=t*.24,sx=-168+cos(w)*20,sy=-64+sin(t*1.7)*.8;g.strokeStyle=rgb(mix(E.bunn,'#ffffff',.5),.5);g.lineWidth=.8;for(const r of[7,11]){g.beginPath();g.ellipse(sx,sy+1,r,r*.26,0,0,2*pi);g.stroke()}g.fillStyle=rgb(A('#e0ac8a'));g.fill(rect(sx-3.4,sy-8,6.8,9,3));g.fillStyle=rgb(A('#d8432f'));g.beginPath();g.ellipse(sx,sy-6.4,3.9,3.6,0,pi,2*pi);g.fill()}}};
+// Flaggstang med norsk eller dansk flagg. Flagget følger den samme bølgen i alle feltene
+function flagg(g,A,X,Y,oppe,dansk){g.fillStyle=rgb(A('#eeeeea'));g.fillRect(X-1.3,Y,2.6,-Y-60);g.fillStyle=rgb(A('#d9b45a'));g.fill(el(X,Y-1.6,2.8,2.8));if(!oppe)return;
+  const B=66,H=48,p=(u,v)=>[X-1.5-u*B,Y+3+sin(u*5.4-t*3.4)*3.6*u+u*3+v*H],flate=(c,a,b,e,f)=>{const o=[];for(let i=0;i<=12;i++)o.push(p(lerp(a,b,i/12),e));for(let i=12;i>=0;i--)o.push(p(lerp(a,b,i/12),f));g.fillStyle=c;g.fill(poly(o))},hv=rgb(A('#f7f7f4')),bl=rgb(A('#1f3f7a'));flate(rgb(A('#c8303a')),0,1,0,1);
+  if(dansk){flate(hv,12/37,16/37,0,1);flate(hv,0,1,12/28,16/28)}else{flate(hv,6/22,10/22,0,1);flate(hv,0,1,6/16,10/16);flate(bl,7/22,9/22,0,1);flate(bl,0,1,7/16,9/16)}
+  const q=g.createLinearGradient(X,0,X-B,0);for(let i=0;i<=10;i++){const c=cos(i*.54-t*3.4);q.addColorStop(i/10,c>0?`rgba(255,255,255,${c*.13})`:`rgba(20,10,30,${-c*.2})`)}flate(q,0,1,0,1)}
 // Blå trikk i tre ledd
 function lagTrikk(k){const R=[],S=sprite(720,230,k,10,222,g=>{for(const x of[70,150,320,380,550,630]){g.fillStyle='#15171a';g.fill(el(x,-13,13,13));g.fillStyle='#5a6066';g.fill(el(x,-13,6,6))}g.fillStyle='#1d2126';g.fill(rect(24,-24,652,12));
     for(const x of[228,466]){g.fillStyle='#23272c';g.fillRect(x-7,-180,14,164)}

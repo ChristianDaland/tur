@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo) eller 'oslo'.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'hund', 'katt', 'strand', 'by' (gjelder også Oslo og København), 'oslo' eller 'kobenhavn'.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -144,5 +144,20 @@ const HISTORIER={
    {skjer:'måke',a:{still:'sitteKaffe'},b:{still:'sittePrat'},d:{gjør:'sitte'},si:['b','Nei, du skal ha den.','No, you should have it.'],sek:2.9,se:326},
    {a:{still:'sitteUndre'},b:{still:'sitteUndre'},d:{til:[560,126],dir:1,løp:1,gjør:'stå'},sek:2.4,se:326},
    {a:{still:'sittePrat'},si:['a','Da var det avgjort.','Well, that settles it.'],se:326},
-   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{til:[330,126],dir:1,gjør:'ligge'},sek:3.4,se:326}]}
+   {a:{still:'sitteLe'},b:{still:'sitteLe'},d:{til:[330,126],dir:1,gjør:'ligge'},sek:3.4,se:326}]},
+
+ stille:{navn:['Et stille sted','A quiet spot'],når:['kaffe','jobb','tur'],krav:'kobenhavn',
+  idé:'De har endelig funnet et stille sted',vending:'Plassen ligger rett ved en travel sykkelvei',poeng:'Dyret synes det er det beste stedet på hele turen',
+  start:{a:{til:[226,50],dir:1,still:'sitteKaffe'},b:{til:[424,50],dir:-1,still:'sitteKaffe'},d:{til:[330,126],dir:1,gjør:'ligge'}},
+  steg:[{sek:1.4,se:326},
+   {a:{still:'sittePrat'},si:['a','Endelig et helt stille sted.','At last, a nice quiet spot.'],sek:2.6,se:326},
+   {skjer:'ring1',a:{still:'sitteUndre'},d:{gjør:'sitte'},sek:4,se:326},
+   {a:{still:'sitteKaffe'},b:{still:'sittePrat'},si:['b','Det var bare én sykkel.','That was only one bike.'],sek:2.4,se:326},
+   {skjer:'ring3',a:{still:'sitteUndre'},b:{still:'sitteUndre'},d:{gjør:'stå'},sek:5.6,se:326},
+   {a:{still:'sittePrat'},b:{still:'sitteKaffe'},si:['a','Vi sitter visst ved en sykkelvei.','I think this is a cycle path.'],sek:2.4,se:326},
+   {skjer:'ringKasse',d:{gjør:'sitte'},a:{still:'sitteKaffe'},sek:2,se:326},
+   {d:{til:[560,126],dir:1,løp:1,gjør:'stå'},sek:1.4,se:326},
+   {si:['d'],sek:1.6,se:440},
+   {b:{still:'sittePrat'},d:{til:[400,126],dir:1,gjør:'sitte'},si:['b','Noen vil bli her hele uken.','Someone wants to stay all week.'],sek:2.6,se:326},
+   {a:{still:'sitteLe'},b:{still:'sitteLe'},sek:2.6,se:326}]}
 };
