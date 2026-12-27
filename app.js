@@ -11,12 +11,13 @@ const HVEM=['p0','p1','dyr'];let AVT=[];// avatarene som er med nå
 // ---- Tid og lys ----
 let offset=null,spoler=false;const DAGNR={vinter:[0,15],vår:[4,5],sommer:[6,5],høst:[9,5]};
 const minutt=()=>{const d=new Date;return offset??d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
-const årstid=()=>{if(ÅRSTID[SET.år])return SET.år;const m=new Date().getMonth();return m===11||m<3?'vinter':m<5?'vår':m<8?'sommer':'høst'};
-function sol(m){const n=new Date,d=DAGNR[SET.år]?new Date(n.getFullYear(),...DAGNR[SET.år]):n,[la,lo]=BYER[SET.sted],r=pi/180,N=(d-new Date(d.getFullYear(),0,1))/864e5,de=-23.44*cos((N+10)/365*2*pi)*r,B=(N-81)/365*2*pi,eq=9.87*sin(2*B)-7.53*cos(B)-1.5*sin(B);
+// På sydhavsøya er det alltid sommer
+const årstid=(sted=SET.plass)=>{if(sted==='sydhav')return'sommer';if(ÅRSTID[SET.år])return SET.år;const m=new Date().getMonth();return m===11||m<3?'vinter':m<5?'vår':m<8?'sommer':'høst'};
+function sol(m){const n=new Date,d=DAGNR[SET.år]?new Date(n.getFullYear(),...DAGNR[SET.år]):n,[la,lo]=(L?.sted??SET.plass)==='sydhav'?[-17.5,-new Date(n.getFullYear(),0,1).getTimezoneOffset()/4]:BYER[SET.sted],r=pi/180,N=(d-new Date(d.getFullYear(),0,1))/864e5,de=-23.44*cos((N+10)/365*2*pi)*r,B=(N-81)/365*2*pi,eq=9.87*sin(2*B)-7.53*cos(B)-1.5*sin(B);
   let H=(m+d.getTimezoneOffset()+4*lo+eq)/4-180;H=((H+540)%360)-180;const h=Math.asin(sin(la*r)*sin(de)+cos(la*r)*cos(de)*cos(H*r))/r;return{h,H}}
 let LYS={};
-function finnLys(m){const s=sol(m),dag=kl(-9,7,s.h),gl=Math.exp(-(((s.h-1.5)/6)**2)),v=årstid()==='vinter';
-  const topp=mix(mix('#0a1230','#3f86b5',dag),'#5a5288',gl*.55),bunn=mix(mix('#1d2c55',v?'#cfdfe6':'#cbe2e2',dag),'#ffc07c',gl*.85);
+function finnLys(m){const s=sol(m),dag=kl(-9,7,s.h),gl=Math.exp(-(((s.h-1.5)/6)**2)),v=(L?.år??årstid())==='vinter',syd=(L?.sted??SET.plass)==='sydhav';
+  const topp=mix(mix('#0a1230',syd?'#2583c6':'#3f86b5',dag),syd?'#7a4a90':'#5a5288',gl*.55),bunn=mix(mix('#1d2c55',v?'#cfdfe6':syd?'#bfe9ee':'#cbe2e2',dag),syd?'#ffa874':'#ffc07c',gl*.85);
   let amb=mix(mix([56,70,118],[255,253,246],dag),[255,206,160],gl*.5*dag);const lampe=1-kl(.25,.7,dag),sent=(m>=1380||m<390)&&!HIST&&!REISE;
   return{...s,dag,gl,topp,bunn,amb,lampe,sent,natt:1-dag}}
 
@@ -24,13 +25,13 @@ function finnLys(m){const s=sol(m),dag=kl(-9,7,s.h),gl=Math.exp(-(((s.h-1.5)/6)*
 const LAG=['fjernt','leir','bil','ute','foran'];
 let L=null,D=0,PERS={},HUND=null,s=1,w=0,h=0,dpr=1,klarNå=false;const c=$('c'),g=c.getContext('2d'),akt=mk(1,1),ag=akt.getContext('2d'),tmp=mk(1,1),tg=tmp.getContext('2d');
 const pause=()=>new Promise(r=>setTimeout(r,0));let byggNr=0;
-async function bygg(){const nr=++byggNr,sted=SET.plass,år=årstid(),Å=ÅRSTID[årstid()],vinter=!!Å.snø;if(REISE&&REISE.fase!=='tunnel')sluttReise();klarNå=false;const kjt=SET.bil;KJ=KJT[kjt];if(!REISE){$('vent').hidden=false;$('vent').style.opacity=1}await pause();await pause();
+async function bygg(){const nr=++byggNr,sted=SET.plass,år=årstid(),Å=ÅRSTID[år],vinter=!!Å.snø;if(REISE&&REISE.fase!=='tunnel')sluttReise();klarNå=false;const kjt=SET.bil;KJ=KJT[kjt];if(!REISE){$('vent').hidden=false;$('vent').style.opacity=1}await pause();await pause();
   const d=min(sqrt(3.6e6/((VX1-VX0)*(VY1-VY0))),s*dpr*1.05),steg=[()=>N.fjernt=STEDER[sted].fjernt(d,Å),()=>N.leir=lagLeir(d,Å,sted,år),()=>{N.bil=lagBil(d,Å,sted);N.ute=lagUte(d,Å);[N.bilS,N.uteS]=lagSkygger(d,Å)},()=>N.foran=STEDER[sted].foran(d,Å,år),()=>lagTing(d,sted),()=>lagRedskap(d*1.4)],N={år,sted,kjt,t:{}},P={};
-  const F=folkesteg(vinter,P);steg.push(...F);
+  const F=folkesteg(vinter,P,sted==='sydhav');steg.push(...F);
   seed=7;for(const f of steg){f();await pause();if(nr!==byggNr)return}
   if(L&&L.sted!==sted){if(HIST)ryddHistorie();for(const M of MALER)M.kø=null;SLOTT.p=SLOTT.flat=0;nå=''}L=N;D=d;taFolk(P);for(const n of LAG)L.t[n]=mk(L[n].width,L[n].height);lagGlød();lysNr='';klarNå=true;$('vent').style.opacity=0;setTimeout(()=>{if(klarNå)$('vent').hidden=true},800)}
 // Personene og dyret kan byttes uten at skogen tegnes på nytt
-function folkesteg(vinter,P){const k=s*dpr;P.valg=SET.med.map(i=>SET.avatarer[i]);P.slag=SET.dyr;const l=P.valg.map((a,i)=>()=>{seed=21+i;const T=tolk(a,vinter);P['p'+i]=lagPerson(T,min(4,k*1.4*(T.barn?.8:1)))});l.push(()=>{seed=31;P.dyr=lagDyr(P.slag,min(2.2,k*STIL[P.slag].cm*1.6||k*.64),.45)},()=>{seed=33;P.dyr.vinkel=lagVinkel(P.slag,min(2.2,k*STIL[P.slag].cm*1.6||k*.64),.45)});return l}
+function folkesteg(vinter,P,sol=L?.sted==='sydhav'){const k=s*dpr;P.valg=SET.med.map(i=>SET.avatarer[i]);P.slag=SET.dyr;const l=P.valg.map((a,i)=>()=>{seed=21+i;const T=tolk(a,vinter,sol);P['p'+i]=lagPerson(T,min(4,k*1.4*(T.barn?.8:1)))});l.push(()=>{seed=31;P.dyr=lagDyr(P.slag,min(2.2,k*STIL[P.slag].cm*1.6||k*.64),.45)},()=>{seed=33;P.dyr.vinkel=lagVinkel(P.slag,min(2.2,k*STIL[P.slag].cm*1.6||k*.64),.45)});return l}
 function taFolk(P){const nye=!PERS.valg||P.slag!==PERS.slag||P.valg.some((a,i)=>a!==PERS.valg[i]||a.liker!==AVT[i]?.liker||a.også!==AVT[i]?.også||a.kjønn!==AVT[i]?.kjønn);PERS=P;HUND=P.dyr;AVT=P.valg.map(a=>({...a}));for(const i of[0,1]){delete blend['p'+i];A['p'+i].sk=P['p'+i].skala}if(nye){if(HIST)ryddHistorie();nå='';A.dyr.til=0;A.dyr.gjør='sitte';A.dyr.ærend=null}}
 let folkNr=0;async function byggFolk(){const nr=++folkNr,b=byggNr,P={};for(const f of folkesteg(L?.år==='vinter',P)){f();await pause();if(nr!==folkNr||b!==byggNr)return}if(klarNå)taFolk(P)}
 const GLØD={};function lagGlød(){const f=(n,farge,a=1)=>{const q=GLØD[n]=mk(128,128),x=q.getContext('2d'),r=x.createRadialGradient(64,64,0,64,64,64);for(const[p,v]of[[0,1],[.18,.62],[.45,.22],[.75,.05],[1,0]])r.addColorStop(p,rgb(farge,v*a));x.fillStyle=r;x.fillRect(0,0,128,128)};f('varm','#ffb45c');f('ild','#ff6a1c');f('kjerne','#ffb044');f('gul','#ffe9a8');f('blå','#9cc4ff');f('røyk','#e6e6ea',.5);f('sol','#fff0c4');f('mørk','#120c1c',.75);
@@ -50,7 +51,7 @@ function planlagt(m,E){if(PLANER.includes(SET.gjør))return SET.gjør;if(m>=1380
 // Hver tredje bolk på 40 minutter gjør de det de også er med på
 const lyst=(i,m)=>{const a=AVT[i];return a.også!=='ingen'&&floor(m/40)%3===(i?0:2)?a.også:a.liker};
 const barnet=i=>['gutt','jente'].includes(AVT[i].kjønn);
-function oppgaver(G,m){if(G==='natt')return['inne','inne'];if(G==='kaffe'||G==='bål')return[G,G];if(G==='jobb'){const u=[lyst(0,m),lyst(1,m)];if(SET.plass==='strand'&&årstid()!=='vinter'&&floor(m/40)%3===1)u[barnet(1)&&!barnet(0)?1:0]='slott';if(KAI(SET.plass)&&floor(m/40)%3===1)u[barnet(0)&&!barnet(1)?1:0]='gitar';return u}if(G==='kveldskode')return[0,1].map(i=>SKJERM.includes(AVT[i].liker)?AVT[i].liker:'bål');const g=m>=720?1:0,u=['tur','tur'];u[1-g]=m<720?'kaffe':lyst(1-g,m);return u}
+function oppgaver(G,m){if(G==='natt')return['inne','inne'];if(G==='kaffe'||G==='bål')return[G,G];if(G==='jobb'){const u=[lyst(0,m),lyst(1,m)];if(HAV(SET.plass)&&årstid()!=='vinter'&&floor(m/40)%3===1)u[barnet(1)&&!barnet(0)?1:0]='slott';if(KAI(SET.plass)&&floor(m/40)%3===1)u[barnet(0)&&!barnet(1)?1:0]='gitar';return u}if(G==='kveldskode')return[0,1].map(i=>SKJERM.includes(AVT[i].liker)?AVT[i].liker:'bål');const g=m>=720?1:0,u=['tur','tur'];u[1-g]=m<720?'kaffe':lyst(1-g,m);return u}
 function plasser(o){const u=[0,1].map(i=>o[i]===o[1-i]?i:0);if(o[0]===o[1]&&['kaffe','bål'].includes(o[0])&&barnet(0)&&!barnet(1))u.reverse();else if(o[0]!==o[1])for(const i of[0,1])if(o[i]==='kaffe'||o[i]==='bål')u[i]=1;return o.map((n,i)=>[n,...PL[n][u[i]],u[i]])}
 const fs=y=>1.12+.0033*y,A={p0:{n:'p0',i:0,x:112,y:64,dir:1,sk:1},p1:{n:'p1',i:1,x:226,y:50,dir:1,sk:1},dyr:{n:'dyr',x:20,y:104,dir:1,gjør:'sitte',til:0}};let nå='',opptatt='',t=0,sier=[];
 // Gangveier: ut og inn av døra går de rundt bordet, og til vannet går de mellom staffeliet og bobilen
@@ -147,8 +148,9 @@ function draw(dt){const m=minutt(),E=LYS=finnLys(m);t+=dt;liv(dt,E,m);if(påVei(
     ...STAFF.map(([x,y],i)=>[y-2,()=>{const M=MALER[i],H=!i&&HIST?.h.viser==='staffeli';if(!H&&(i?!(A.p1.akt==='male'&&A.p1.nr===1):!M.kø&&!AVT.some(a=>a.liker==='male'||a.også==='male')))return;ag.save();ag.translate(x,y);const f=fs(y);ag.scale(f,f);TING.staffeli.sett(ag,0,0);if(H&&HIST.bilde){const p=kl(0,6,t-HIST.malt);ag.fillStyle='#f3eee2';ag.fillRect(-29.5,-136,58,60.5);if(p>0){ag.globalAlpha=min(1,p*1.6);ag.drawImage(HIST.bilde,0,0,244,244*p,-29.5,-136,58,60.5*p);ag.globalAlpha=1}}else if(M.kø)ag.drawImage(M.c,-29.5,-136,58,60.5);else{ag.fillStyle='#f3eee2';ag.fillRect(-29.5,-136,58,60.5)}ag.restore()},[x,.1+i*.1]]),[12,()=>FERDIG.forEach((f,i)=>{const x=(KJ.bilder||[-2,44,190])[i];ag.save();ag.translate(x,14);ag.transform(1,0,-.08,1,0,0);ag.fillStyle='#8a6238';ag.fillRect(-2,-43,42,43);ag.drawImage(f,0,-41,38,39);ag.restore()}),[60,.08]],
     [118,()=>{if(HIST?.h.viser!=='gitar'&&![A.p0,A.p1].some(a=>a.akt==='gitar'&&!a.går))return;TING.hatt?.sett(ag,572,118,fs(118));skygger.push([{x:572,y:118,dir:1},-20,-5,42,9]);const u=HIST?.mynt?t-HIST.mynt:9;if(u<.8){const f=u/.8;ag.fillStyle='#f0c84a';ag.fill(el(lerp(634,572,f),lerp(-52,102,f*f)-sin(f*pi)*30,3.4,3.4*abs(cos(u*16))+.5))}}],
     [178,()=>tegnSyklister(ag)],
+    [125,()=>{if(L.sted==='sydhav')tegnSkjell(ag)}],[162,()=>{if(L.sted==='sydhav')tegnKrabbe(ag)}],
     [48,()=>{if(L.sted==='oslo'&&HIST?.h.viser==='bolle')tegnMåke(ag)}],
-    [44,()=>{if(L.sted!=='strand'||!SLOTT.p&&!(HIST?.h.viser==='slott'))return;ag.save();ag.translate(0,44);tegnSlott(ag,fs(44));ag.restore()}],
+    [44,()=>{if(!HAV(L.sted)||!SLOTT.p&&!(HIST?.h.viser==='slott'))return;ag.save();ag.translate(0,44);tegnSlott(ag,fs(44));ag.restore()}],
     [KURV[1],()=>{if(!AVT.some(a=>a.liker==='frisbee'||a.også==='frisbee')&&HIST?.h.viser!=='kurv')return;ag.save();ag.translate(...KURV);if(kurvRist>t)ag.rotate(sin(t*34)*.012*(kurvRist-t));const f=fs(KURV[1]);TING.kurv.sett(ag,0,0,f);ag.restore()},[KURV[0],.4]],
     ...[...[A.p0,A.p1].map(a=>a.fr?.disk),HIST?.disk].filter(d=>d&&!d.båret).map(d=>{const[x,y,z]=diskSted(d);return[y+(d.t>=1&&d.treff?1:0),()=>{const f=fs(y);REDSKAP.disk.sett(ag,x,y-z,f*1.15);skygger.push([{x,y,dir:1},-12,-3,24,6])}]}),
     [A.p0.y,()=>person(ag,A.p0,E)],[A.p1.y+.1,()=>person(ag,A.p1,E)],[A.dyr.y,()=>dyret(ag)]].sort((a,b)=>a[0]-b[0]);for(const q of kø){const p=q[2]?pakket(q[2][1]):1;if(p<.01)continue;if(p===1){q[1]();continue}
@@ -182,7 +184,7 @@ const replikk=n=>{const S=O.sier,v=l=>l[floor(Math.random()*l.length)];if(n==='d
 function svar(n){if(HIST||REISE)return;const a=A[n];a.svar=t+2.6;sier=[...sier.filter(q=>q.a!==n),{a:n,tekst:replikk(n),til:t+2.6}]}
 c.addEventListener('pointerup',e=>{if(ned&&!ned.flyttet){const X=(e.clientX-w/2)/s+KAM.x,Y=VY1-(h-e.clientY)/s;for(const n of['dyr','p1','p0']){const a=A[n],f=fs(a.y);if(!a.borte&&abs(X-a.x-(n==='dyr'?0:a.dir*10))<(n==='dyr'?max(40,110*HUND.cm):38)*f&&Y<a.y+14&&Y>a.y-(n==='dyr'?max(50,160*HUND.cm):182*a.sk)*f){svar(n);break}}}ned=null});c.addEventListener('pointercancel',()=>ned=null);
 const spol=på=>{spoler=på;if(på&&offset===null)offset=minutt();$('spol').setAttribute('aria-pressed',på)};$('t').oninput=()=>{spol(false);offset=+$('t').value};$('nå').onclick=()=>{spol(false);offset=null};$('spol').onclick=()=>spol(!spoler);
-let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå){treg=antall=0;return}treg+=dt;if(++antall===90){if(treg/90>.036&&dpr>1){maksTetthet=max(1,dpr-.5);mål()}treg=antall=0}if(spoler)offset=(offset+dt*24)%1440;if(!REISE&&(L.år!==årstid()||L.sted!==SET.plass||L.kjt!==SET.bil)){if(L.år!==årstid()||L.kjt!==SET.bil||!startReise()){bygg();return}}draw(dt);
+let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå){treg=antall=0;return}treg+=dt;if(++antall===90){if(treg/90>.036&&dpr>1){maksTetthet=max(1,dpr-.5);mål()}treg=antall=0}if(spoler)offset=(offset+dt*24)%1440;if(!REISE&&(L.år!==årstid(L.sted)||L.sted!==SET.plass||L.kjt!==SET.bil)){if(L.år!==årstid(L.sted)||L.kjt!==SET.bil||!startReise()){bygg();return}}draw(dt);
   const m=floor(minutt());videre(m);const x=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(x!==tekst){tekst=x;$('tid').textContent=x;$('tv').textContent=x;$('t').value=m}$('tid').hidden=!SET.klokke}
 // Reis videre hver morgen klokken ti, hvis det er valgt
 let sistM=null;function videre(m){if(SET.videre&&!REISE&&sistM!==null&&sistM<600&&m>=600&&m<630){const l=Object.keys(STEDER);SET.plass=l[(l.indexOf(SET.plass)+1)%l.length];husk();lerretTekst();if(!$('panel').hidden){tegnSteder();tegnHistorier()}}sistM=m}
