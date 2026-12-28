@@ -21,7 +21,7 @@ function sittMellom(P,u){const e=u*u*(3-2*u),x=(P.fn[0]+P.ff[0])/2-1,m=(a,b)=>a.
     hånd=(X,Y,Z,W)=>[h[0]+lerp(X,Z,e)+b*15,h[1]+lerp(Y,W,e)+b*4];return{vis:'side',sitter:e>.5?1:0,h,l:lerp(.02,P.l,e)+b*.44,n:hånd(4,0,20,-17),f:hånd(8,1,30,-13),fn:P.fn,ff:P.ff,e,mel:1}}
 const STÅR={side:t=>({vis:'side',h:[0,-90],l:.01,n:[3,-90],f:[11,-89],fn:[-6,-9],ff:[7,-9]}),front:t=>STILL.stå(t),bak:t=>({...STILL.stå(t),vis:'bak'})};
 STILL.se=t=>STÅR.side(t);
-const TEMPO={kaste:55,svinge:13,bøye:9,grave:6,jubel:14};
+const TEMPO={kaste:55,svinge:13,bøye:5,ta:5.5,grave:6,jubel:14};
 // Hunden og katten: samme måte å snu på, og potene glir over i neste stilling
 function dyrestilling(a){const dt=min(.1,max(0,t-(SIST.dyr??t)));SIST.dyr=t;const D=HUND,N=a.går?a.løper?'løpe':'gå':a.gjør;let P=dyrStill(D,N,t,a.c||0),F=blend.dyr;
   if(!a.går)a.gikk=0;const ferdig=q=>q&&!q.ligg&&D===F.D;
@@ -37,7 +37,7 @@ const sign=Math.sign,vinkelen=(vis,dir)=>vis==='side'?dir>0?0:pi:vis==='front'?p
 function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,dt=min(.1,max(0,t-(SIST[a.n]??t)));SIST[a.n]=t;
   const N=a.går?'gå':a.akt==='frisbee'?FRSTILL[F0]||'stå':STILL[a.still]?a.still:'stå',G=(ux,uy)=>gange((a.c||0)+a.i*.3,ux,uy,a.uv?.[2],a.uv?.[3]??1);let P,mel=0;
   if(a.nede&&a.vei?.length&&!a.går){const u=a.reis?min(1,(t-a.reis)/REIS):0;if(a.nede.s){P=sittMellom(a.sittP||STILL.sitteKopp(t),1-u);mel=1}else P=STÅR.side(t)}
-  else{P=N==='gå'?G(...(a.uv||[1,0])):STILL[N](t+Å,PERS[a.n]);if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';
+  else{P=N==='gå'?G(...(a.uv||[1,0])):STILL[N](t+Å,PERS[a.n]);if(!a.går&&(N==='bøye'||N==='ta')){const d=a.fr?.disk,M=N==='ta'?diskIMunn(A.dyr):d&&diskSted(d),z=fs(a.y)*a.sk;if(M)P=STILL.strekk(max(18,min(52,(M[0]-a.x)*a.dir/z-7)),(N==='ta'?M[1]:M[1]-M[2]-1)/z-a.y/z)}if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';
     if(a.nede?.s&&P.sitter){const u=max(0,min(1,(t-a.nede.fra-.2)/.85));if(u<1){P=sittMellom(P,u);mel=1}else a.sittP=P}
     if(a.svar>t&&!mel)P=vink(P,t);if(a.akt==='male'&&MALER[a.nr].vent&&!a.går)P.u='latter';if(HIST?.kjær)P=kjærStill(a,P)}
   const hånd=HIST?.kjær&&(P.vn!=null||P.vf!=null),V=vend(a.n,vinkelen(P.vis,a.dir),dt,hånd);
@@ -51,7 +51,7 @@ function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,dt=min(.1,max(0,t-(SIST[a.
   // Rett mot eller bort fra oss er høyre og venstre bare byttet om når retningen skifter
   if(F&&F.vis===P.vis&&P.vis!=='side'&&F.dir!==P.dir){const o=q=>[-q[0],q[1]];F={...F,dir:P.dir,h:o(F.h),l:-F.l,n:o(F.f),f:o(F.n),fn:o(F.ff),ff:o(F.fn)}}
   if(!mel){if(!F||F.vis!==P.vis||F.dir!==P.dir||!!F.sitter!==!!P.sitter||!!F.mot!==!!P.mot&&P.vis==='side')F=F&&!P.sitter&&!hånd?{...STÅR[P.vis](t),...(a.går&&(F.mot||P.mot)?P:{}),h:F.mel||F.sitter?STÅR[P.vis](t).h:[F.h[0]*F.dir*P.dir,F.h[1]]}:null;
-    if(F){const k=1-Math.exp(-dt*(a.går?lerp(12,70,kl(.1,.45,t-a.gikk)):TEMPO[N]||9.5)),kh=min(k,1-Math.exp(-dt*(P.h[1]<F.h[1]&&F.h[1]>-79?5.5:20))),tå=P.tå||[0,0];P.h=P.h.map((v,i)=>lerp(F.h[i],v,kh));for(const q of['n','f','fn','ff'])P[q]=P[q].map((v,i)=>lerp(F[q][i],v,k));P.l=lerp(F.l,P.l,k);P.hr=lerp(F.hr||0,P.hr||0,k);P.tå=tå.map((v,i)=>lerp(F.tå?.[i]||0,v,k))}}
+    if(F){const k=1-Math.exp(-dt*(a.går?lerp(P.mot&&F.n[1]<-110?6:12,70,kl(.12,.6,t-a.gikk)):TEMPO[N]||9.5)),kh=min(k,1-Math.exp(-dt*(P.h[1]<F.h[1]&&F.h[1]>-79?4.3:20))),tå=P.tå||[0,0];P.h=P.h.map((v,i)=>lerp(F.h[i],v,kh));for(const q of['n','f','fn','ff'])P[q]=P[q].map((v,i)=>lerp(F[q][i],v,k));P.l=lerp(F.l,P.l,k);P.hr=lerp(F.hr||0,P.hr||0,k);P.tå=tå.map((v,i)=>lerp(F.tå?.[i]||0,v,k))}}
   blend[a.n]=P;if(!P.u&&(t+Å*.35)%4.3<.13)P.u='blunk';
   // Ingen står helt stille: vekten flyttes fra fot til fot, og hodet følger litt med
   if(!a.går&&!mel&&!hånd&&!HIST?.kjær){const q=t+Å*5,w=sin(q*.41)+.5*sin(q*.93+1);P={...P,hr:(P.hr||0)+sin(q*.57+2)*.022+sin(q*1.31)*.012};if(P.vis!=='side'){P.h=[P.h[0]+w*1.3,P.h[1]];P.l+=w*-.008}else P.l+=w*.007}

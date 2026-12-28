@@ -108,7 +108,9 @@ const STILL={
   svinge:t=>({vis:'side',h:[-3,-87],l:-.1,n:[-22,-112],f:[20,-104],fn:[-12,-9],ff:[15,-9],hn:'disk',dv:.15}),
   kaste:t=>({vis:'side',h:[5,-87],l:.16,n:[48,-124],f:[-8,-96],fn:[-14,-12.9],ff:[17,-9],tå:[.35,0]}),
   jubel:t=>({vis:'front',h:[0,-90-abs(sin(t*7))*5],l:0,n:[-25,-172],f:[25,-172],nf:1,ff_:1,fn:[-10,-9-abs(sin(t*7))*5],ff:[10,-9-abs(sin(t*7))*5],u:'latter'}),
-  bøye:t=>({vis:'side',h:[-6,-74],l:.85,n:[34,-22],f:[24,-44],fn:[-8,-9],ff:[12,-9],u:'ned'}),
+  // Strekker hånden mot noe: jo lavere det er, jo dypere går de i knærne
+  strekk:(X,Y)=>{const k=max(0,min(1,(Y+100)/80));return{vis:'side',h:[-14*k,-90+42*k],l:.06+.9*k,n:[X,Y],f:[lerp(12,20,k),lerp(-88,-46,k)],fn:[-10,-9-3*k],ff:[14,-9],tå:[.3*k,0],u:'ned'}},
+  bøye:t=>STILL.strekk(36,-18),ta:t=>STILL.strekk(34,-50),
   rake:(t,D)=>{const a=t%12<4;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:a?.12:.04,n:a?[30+sin(t*4)*4,-90]:[24,-92],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}},
   sitteBål:(t,D)=>({vis:'side',sitter:1,h:[-6,-46],l:.05+sin(t*1.3)*.008,n:[30+sin(t*.9)*2,-80+sin(t*1.1)*2],f:[37,-83+sin(t)*1.6],fn:[33,-9],ff:[40,-9]}),
   grave:t=>({vis:'side',h:[-10,-47+sin(t*2.2)*.8],l:.42+sin(t*2.2)*.05,n:[32+sin(t*4.4)*5,-22+cos(t*4.4)*5],f:[40+sin(t*4.4+2)*4,-24+cos(t*3.1)*4],fn:[-46,-15.6],ff:[-40,-15.6],tå:[1.1,1.1],u:t%19>16?'latter':'ned'}),

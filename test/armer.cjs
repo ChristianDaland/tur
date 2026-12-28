@@ -8,6 +8,6 @@ const r=await p.evaluate(()=>{klarNå=false;$('vent').hidden=true;finnLys(700);o
   for(const i of[0,1]){const D=PERS['p'+i],h=D.dame?'dame':'mann';mål(h+' går',480,k=>[D,gange(k/60*.75)]);mål(h+' løper',480,k=>[D,gange(k/60*1.1,1,0,true)]);mål(h+' skrått',480,k=>[D,gange(k/60*.75,.8,.5)])}
   // På ordentlig, mens de går samme vei: en runde i leiren, og hånd i hånd
   const steg=()=>{t+=1/60;liv(1/60,LYS,700)};for(const n of['p0','p1']){nyPlan('kaffe',true);const a=A[n];delete blend[n];a.x=-300;a.y=118;a.vei=[[600,118],[-300,118]];a.svar=0;mål(n+' fram og tilbake',1100,()=>{steg();return[PERS[n],stilling(a),{...a}]})}
-  for(const n of['p0','p1']){nyPlan('kaffe',true);klarNå=true;startKjært('hånd');klarNå=false;delete blend[n];mål(n+' hånd i hånd',1500,()=>{steg();return[PERS[n],stilling(A[n]),{...A[n]}]});if(HIST)stoppHistorie()}return ut});
+  for(const n of['p0','p1']){nyPlan('kaffe',true);klarNå=true;startKjært('hånd');klarNå=false;delete blend[n];mål(n+' hånd i hånd',1500,()=>{steg();return[PERS[n],stilling(A[n]),{...A[n],går:!!HIST&&A[n].går}]});if(HIST)stoppHistorie()}return ut});
 for(const n in r)sjekk(n+': albuen flytter seg høyst '+r[n][0].toFixed(1)+' cm fra bilde til bilde',r[n][1]>300&&r[n][0]<(n.includes('løper')?5:3.2));
 await b.close();S.close();console.log(feil?feil+' feil':'Alt i orden');process.exitCode=feil?1:0});
