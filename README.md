@@ -19,6 +19,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/oslo.js` | Oslo: Operaen, Rådhuset, hoppbakken, trikken og badstuen |
 | `avatar.js` | alt som kan velges på en figur, og koden som flytter figurene |
 | `historier.js` | historiene, med oppskriften øverst |
+| `tegn/fyret.js` | ting, stillinger og vær til historiene fra Fyret |
 | `forteller.js` | spiller historiene |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |

@@ -69,7 +69,7 @@ function munn(D,P){const G=D.ledd||LEDD,m=G.midt,[X,Y]=D.slag==='dachs'?[47,5]:D
   if(!P.ligg){P=tilpass(D,P);const[hx,hy]=HODEFESTE[D.slag]||[62,-125];a=P.v+P.hode;x=hx*cos(P.v)-(hy+m)*sin(P.v)+P.x;y=-m+P.y+hx*sin(P.v)+(hy+m)*cos(P.v)}
   return[(x+X*cos(a)-Y*sin(a))*D.cm,(y+X*sin(a)+Y*cos(a))*D.cm,a]}
 // P: y og v (kroppen løftes og vris), poter fn ff bn bf, hode (vri), hale, øre, u. Kattens hale er P.kjede: startvinkel og krumning
-function tegnDyr(g,D,P){const G=D.ledd||LEDD,m=G.midt,hv=P.v,hf=HODEFESTE[D.slag]||[62,-125];
+function tegnDyr(g,D,P){if(P.rygg)return tegnRygg(g,D,P);const G=D.ledd||LEDD,m=G.midt,hv=P.v,hf=P.påRygg?[D.slag==='dachs'?74:60,D.slag==='dachs'?-46:-88]:HODEFESTE[D.slag]||[62,-125];
   const hode=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);D['hode'+(P.u||'')].sett(g,0,0);g.translate(...(D.slag==='bichon'?[0,-20]:D.katt?[2,-25]:[3,-23]));g.rotate(D.katt?P.øre*.4:P.øre-a*.7);D.øre.sett(g,0,0);g.restore();if(D.rom){g.save();g.translate(x,y);g.rotate(a);dyrehjelm(g,D);g.restore()}};
   const kjede=(x,y,v,b,n=17)=>{n*=3;for(let i=0;i<n;i++){const f=i/n;D.kule.sett(g,x,y,1.05-f*.36);x+=cos(v)*1.87;y=min(-4,y+sin(v)*1.87);v+=b/3}};
   g.save();g.scale(D.cm,D.cm);
@@ -89,6 +89,6 @@ const KATTSTILL={stå:t=>({...HUNDSTILL.stå(t*.7),kjede:[-1.95+sin(t*1.7)*.12,.
   vaske:t=>{const s=sin(t*5);return{...HUNDSTILL.sitte(t),v:-.55,hode:.95+s*.07,fn:[70,-98+s*6],foran:1,vask:1,u:'blunk'}}};
 // Bukker seg med forkroppen og strekker hodet ned, akkurat så langt at munnen når bakken
 const plukke=(D,t)=>{const P={x:0,y:28,v:.62,fn:[72,0],ff:[58,0],bn:[-48,0],bf:[-38,0],hode:.85,hale:-.25+sin(t*12)*.2,øre:.2};P.y+=((D.slag==='rottweiler'?-10:-3)-munn(D,P)[1])/D.cm/(D.ledd||LEDD).steg;return P};
-const dyrStill=(D,n,t,c)=>n==='plukke'?plukke(D,t):n==='ligge'?HVIL(t):D.katt?(KATTSTILL[n]||KATTSTILL.stå)(t,c):(HUNDSTILL[n]||HUNDSTILL.sitte)(t,c);
+const dyrStill=(D,n,t,c)=>n==='rygg'||n==='ryggVink'?ryggStill(t,n==='ryggVink'):n==='plukke'?plukke(D,t):n==='ligge'?HVIL(t):D.katt?(KATTSTILL[n]||KATTSTILL.stå)(t,c):(HUNDSTILL[n]||HUNDSTILL.sitte)(t,c);
 // Så langt kommer dyret på ett helt steg med alle fire, i dyrets egne mål
 const dyresteg=(D,løper)=>(løper?60/.36:34/.6)*(D.ledd||LEDD).lengde;
