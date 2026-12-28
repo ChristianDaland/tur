@@ -46,10 +46,12 @@ function lagHund(k,q=.4){const D={},S=(n,w,h,ox,oy,f)=>D[n]=sprite(w,h,k,ox,oy,f
   const Ø=vol(g,l=>{l.fillStyle='#8f5023';l.fill(sm([[58,-148],[66,-150],[73,-145],[78,-130],[80,-114],[75,-104],[66,-103],[58,-112],[54,-128],[54,-141]]));atop(l,()=>{fold(l,[[70,-140],[73,-122],[70,-109]],4,'#ffce94',.22,3.5);fold(l,[[61,-142],[61,-122],[66,-108]],4,'#2a120a',.3,3.4)})},{r:6,d:.5,l:.3,drop:2.4});
   pels(Ø,[50,-152,84,-100],9000*q,2.3,.35,()=>pi*.47);g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(Ø,0,0);g.restore();  });
   return D}
+const dyrefot=(u,A,stå,opp,k)=>{u=((u%1)+1)%1;if(u<stå){const q=u/stå;return[lerp(A,-A,q),0,k+(q-.5)*-.34]}const q=(u-stå)/(1-stå),e=q*q*(3-2*q);return[lerp(-A,A,e),-sin(q*pi)*opp,k+lerp(-.17,.17,e)+sin(q*pi)*.4]};
 const HUNDSTILL={
   stå:t=>({x:0,y:sin(t*2.4)*.4,v:0,fn:[46,0],ff:[36,0],bn:[-46,0],bf:[-36,0],hode:sin(t*.7)*.06,hale:sin(t*7)*.16,øre:0}),
-  gå:(t,f=1)=>{const p=t*8*f,m=q=>[cos(q)*17,-max(0,-sin(q))*10];const a=m(p),b=m(p+pi),c=m(p+pi*.55),d=m(p+pi*1.55);return{x:0,y:abs(sin(p))*-1.6,v:sin(p*2)*.012,fn:[42+a[0],a[1]],ff:[40+b[0],b[1]],bn:[-44+c[0],c[1],.28+cos(p+pi*.55)*-.2],bf:[-42+d[0],d[1],.28+cos(p+pi*1.55)*-.2],hode:sin(p*2)*.03,hale:sin(t*8)*.2,øre:sin(p*2)*.08}},
-  løpe:t=>{const p=t*15,m=(q,a)=>[cos(q)*a,-max(0,-sin(q))*17];const a=m(p,30),b=m(p+.6,30),c=m(p+pi*.9,30),d=m(p+pi*.9+.6,30);return{x:0,y:-6-sin(p)*6,v:sin(p+1)*.09,fn:[48+a[0],a[1]],ff:[46+b[0],b[1]],bn:[-44+c[0],c[1],.3],bf:[-42+d[0],d[1],.3],hode:.1,hale:-.5+sin(t*9)*.1,øre:.35+sin(p)*.3}},
+  // c teller hele steg. Poten som bærer, står stille mot bakken, og i løp er det svev mellom sprangene
+  gå:(t,c=t*1.3)=>{const p=c*2*pi,m=(q,k)=>dyrefot(c+q,17,.6,10,k),a=m(0,0),b=m(.5,0),d=m(.78,.28),e=m(.28,.28);return{x:0,y:-1+cos(p*2)*1.1,v:sin(p*2)*.014,fn:[42+a[0],a[1]],ff:[40+b[0],b[1]],bn:[-44+d[0],d[1],d[2]],bf:[-42+e[0],e[1],e[2]],hode:sin(p*2+.6)*.035,hale:sin(t*8)*.2,øre:sin(p*2)*.08}},
+  løpe:(t,c=t*2.4)=>{const p=c*2*pi,m=(q,k)=>dyrefot(c+q,30,.36,17,k),a=m(0,0),b=m(.1,0),d=m(.5,.3),e=m(.6,.3);return{x:0,y:-5+cos(p-.6)*6,v:sin(p-.4)*.085,fn:[48+a[0],a[1]],ff:[46+b[0],b[1]],bn:[-44+d[0],d[1],d[2]],bf:[-42+e[0],e[1],e[2]],hode:.1-sin(p-.4)*.05,hale:-.5+sin(t*9)*.1,øre:.35+sin(p)*.3}},
   snuse:t=>({x:0,y:4,v:.13,fn:[50,0],ff:[36,0],bn:[-48,0],bf:[-36,0],hode:.86+sin(t*9)*.04,hale:sin(t*10)*.24,øre:sin(t*9)*.05}),
   sitte:t=>({x:-4,y:21,v:-.52,fn:[34,0],ff:[26,0],bn:[-14,0,1.25],bf:[-8,0,1.25],hode:.46+sin(t*.8)*.05,hale:-.75+sin(t*6)*.1,øre:0,u:t%4.6<.14?'blunk':''}),
 };

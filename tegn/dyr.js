@@ -1,7 +1,7 @@
 // De andre dyrene. Leddene sitter på samme sted som hos beaglen, så stillingene passer alle.
 const DYRSLAG=['beagle','bichon','rottweiler','dachs','grå'],erKatt=s=>s==='grå';
 // Dachsen er lav og lang: egne fester for bein og hale, og kortere ledd. fb og bb er lengdene fra bogen og hoften og ned
-const LEDD={skulder:[43,-68],hofte:[-37,-76],fb:[36,30],bb:[30,27,23],hale:[-50,-90],midt:76,steg:1,v:1},DACHSLEDD={skulder:[56,-42],hofte:[-52,-46],fb:[22,20],bb:[20,16,13],hale:[-69,-56],midt:48,steg:.6,v:.62};
+const LEDD={skulder:[43,-68],hofte:[-37,-76],fb:[36,30],bb:[30,27,23],hale:[-50,-90],midt:76,steg:1,lengde:1,v:1},DACHSLEDD={skulder:[56,-42],hofte:[-52,-46],fb:[22,20],bb:[20,16,13],hale:[-69,-56],midt:48,steg:.6,lengde:.95,v:.62};
 const påJord=(L,g)=>{g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(L,0,0);g.restore()};
 // Krøllet pels: små buer som henter fargen fra det som alt er malt
 function krøllpels(L,box,n,r,w,ut){const l=L.getContext('2d'),t=l.getTransform(),D=l.getImageData(0,0,L.width,L.height).data;l.save();l.lineCap='round';if(!ut)l.globalCompositeOperation='source-atop';
@@ -68,7 +68,7 @@ function tegnDyr(g,D,P){const G=D.ledd||LEDD,m=G.midt,hv=P.v,hf=HODEFESTE[D.slag
   const kjede=(x,y,v,b,n=17)=>{n*=3;for(let i=0;i<n;i++){const f=i/n;D.kule.sett(g,x,y,1.05-f*.36);x+=cos(v)*1.87;y=min(-4,y+sin(v)*1.87);v+=b/3}};
   g.save();g.scale(D.cm,D.cm);
   if(P.ligg){const p=1+sin(P.ligg*1.6)*.018;if(D.katt)g.translate(0,0);else D.ligghale.sett(g,-52,0);g.save();g.scale(1,p);D.ligg.sett(g,0,0);g.restore();if(D.katt)kjede(-54,-9,.55,-.045,18);hode(D.katt?54:D.slag==='bichon'?52:54,(D.katt?-22:D.slag==='bichon'?-30:-27)*p,.06);g.restore();return}
-  if(m<76){const f=(M,s,d)=>[s+(M[0]-d)*G.steg,M[1]*G.steg,M[2]];P={...P,v:P.v*G.v,hale:P.hale+(P.v<-.3?.22:0),y:P.y*(P.v<-.3?.85:G.steg),fn:P.vask?P.fn:f(P.fn,G.skulder[0]+2,43),ff:f(P.ff,G.skulder[0]+2,43),bn:f(P.bn,G.hofte[0]-2,-41),bf:f(P.bf,G.hofte[0]-2,-41)}}
+  if(m<76){const f=(M,s,d)=>[s+(M[0]-d)*G.lengde,M[1]*G.steg,M[2]];P={...P,v:P.v*G.v,hale:P.hale+(P.v<-.3?.22:0),y:P.y*(P.v<-.3?.85:G.steg),fn:P.vask?P.fn:f(P.fn,G.skulder[0]+2,43),ff:f(P.ff,G.skulder[0]+2,43),bn:f(P.bn,G.hofte[0]-2,-41),bf:f(P.bf,G.hofte[0]-2,-41)}}
   const vri=(x,y)=>[x*cos(P.v)-(y+m)*sin(P.v)+P.x,-m+P.y+x*sin(P.v)+(y+m)*cos(P.v)],inni=(c,x,y,a)=>{const p=vri(x,y);sett(g,c,p[0],p[1],P.v+a)};
   const del=(c,A,B)=>sett(g,c,A[0],A[1],atan2(B[1]-A[1],B[0]-A[0])-pi/2);
   const fram=(M,e)=>{const S=vri(...G.skulder),[K,E]=ledd(S,M,...G.fb,-1);del(D['f2'+e],K,E);del(D['f1'+e],S,K)};
@@ -78,7 +78,9 @@ function tegnDyr(g,D,P){const G=D.ledd||LEDD,m=G.midt,hv=P.v,hf=HODEFESTE[D.slag
   if(D.katt&&P.foran)kjede(-46,-8,.5,-.035,18);g.restore()}
 const HVIL=t=>({ligg:t,øre:.1,u:'blunk'});
 // Katten går mykere, setter seg med halen rundt potene, og vasker seg når den har lyst
-const KATTSTILL={stå:t=>({...HUNDSTILL.stå(t*.7),kjede:[-1.95+sin(t*1.7)*.12,.05+sin(t*1.1)*.04]}),gå:t=>({...HUNDSTILL.gå(t*.86),kjede:[-1.8+sin(t*3)*.08,.04+sin(t*2)*.03]}),løpe:t=>({...HUNDSTILL.løpe(t),kjede:[-2.9+sin(t*9)*.14,.01]}),
+const KATTSTILL={stå:t=>({...HUNDSTILL.stå(t*.7),kjede:[-1.95+sin(t*1.7)*.12,.05+sin(t*1.1)*.04]}),gå:(t,c=t*1.1)=>({...HUNDSTILL.gå(t,c),kjede:[-1.8+sin(t*3)*.08,.04+sin(t*2)*.03]}),løpe:(t,c)=>({...HUNDSTILL.løpe(t,c),kjede:[-2.9+sin(t*9)*.14,.01]}),
   snuse:t=>({...HUNDSTILL.snuse(t*.6),hode:.7,kjede:[-2.6+sin(t*2)*.1,.08]}),sitte:t=>({...HUNDSTILL.sitte(t),v:-.6,hode:.56+sin(t*.6)*.05,foran:1,u:t%5.2<.5?'blunk':''}),
   vaske:t=>{const s=sin(t*5);return{...HUNDSTILL.sitte(t),v:-.55,hode:.95+s*.07,fn:[70,-98+s*6],foran:1,vask:1,u:'blunk'}}};
-const dyrStill=(D,n,t)=>n==='ligge'?HVIL(t):D.katt?(KATTSTILL[n]||KATTSTILL.stå)(t):(HUNDSTILL[n]||HUNDSTILL.sitte)(t);
+const dyrStill=(D,n,t,c)=>n==='ligge'?HVIL(t):D.katt?(KATTSTILL[n]||KATTSTILL.stå)(t,c):(HUNDSTILL[n]||HUNDSTILL.sitte)(t,c);
+// Så langt kommer dyret på ett helt steg med alle fire, i dyrets egne mål
+const dyresteg=(D,løper)=>(løper?60/.36:34/.6)*(D.ledd||LEDD).lengde;

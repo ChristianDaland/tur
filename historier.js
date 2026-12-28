@@ -45,7 +45,7 @@ const HISTORIER={
 
  pølsen:{navn:['Pølsen','The sausage'],når:['bål','kveldskode'],viser:'bål',
   idé:'En perfekt pølse på pinnen',vending:'Mens alle ser på himmelen, blir pølsen borte',poeng:'Dyret ligger uskyldig og veldig mett',
-  start:{a:{til:[712,90],dir:-1,still:'grille',har:'pølse'},b:{til:[500,84],dir:1,still:'sitteBål'},d:{til:[330,126],dir:1,gjør:'ligge'}},
+  start:{a:{til:[712,90],dir:-1,still:'grille',har:'pølse'},b:{til:[478,84],dir:1,still:'sitteBål'},d:{til:[330,126],dir:1,gjør:'ligge'}},
   steg:[{sek:1.2},
    {si:['a','Nå er den helt perfekt.','Now it is just perfect.']},
    {d:{gjør:'stå'},sek:.8,se:'d'},

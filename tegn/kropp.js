@@ -54,10 +54,16 @@ const sett=(g,c,x,y,a=0,fx=1,s=1)=>{g.save();g.translate(x,y);if(a)g.rotate(a);c
 // Gange. c teller hele steg-par, og følger hvor langt figuren har gått, så foten som bærer står stille mot bakken.
 // (ux,uy) er retningen: uy mot 1 er rett mot oss, og uy mot -1 er rett bort. løp gir lengre steg med svev
 const STEG=(uy,løp)=>abs(uy)>.72?[13,.6]:løp?[33,.44]:[25,.6];
-function gange(c,ux=1,uy=0,løp=false){const[S,stå]=STEG(uy,løp),mot=abs(uy)>.72,f=u=>{u=((u%1)+1)%1;if(u<stå){const q=u/stå;return[lerp(S,-S,q),0,q<.16?-.3*(1-q/.16):q>.76?.42*(q-.76)/.24:0]}const q=(u-stå)/(1-stå),e=q*q*(3-2*q);return[lerp(-S,S,e),sin(q*pi)**.9*(løp?17:mot?8:7),lerp(.42,-.3,e)]},A=f(c),B=f(c+.5),p=c*2*pi,sv=cos(p-.2);
-  const fot=(a,x)=>[x+a[0]*ux,-9-(mot?3.5:0)+a[0]*uy/1.6-a[1]],opp=cos(p*2-.6);
-  if(mot)return{mot:1,vis:uy>0?'front':'bak',h:[sin(p)*-1.3,-86.6-opp*-1],l:sin(p)*.012,n:[-20.5+max(0,sv*uy)*4.5,-89.5+sv*uy*4.5],f:[20.5-max(0,-sv*uy)*4.5,-89.5-sv*uy*4.5],fn:fot(A,-8.6),ff:fot(B,8.6)};
-  const arm=15;if(løp){const m=q=>q>0?[8+q*19,-99-q*14]:[4+q*15,-95+q*3];return{vis:'side',profil:1,h:[0,-86+opp*1.6],l:.13,n:m(-sv),f:m(sv).map((v,i)=>v+(i?0:4)),fn:fot(A,-1),ff:fot(B,1),tå:[A[2],B[2]]}}return{vis:'side',profil:1,h:[0,-87.2+opp*1.3],l:.045,n:[-3-sv*arm,-88+(sv>0?sv*1.5:sv*3)],f:[8+sv*arm,-88-(sv>0?sv*3:sv*1.5)],fn:fot(A,-1),ff:fot(B,1),tå:[A[2],B[2]]}}
+// m er lengden på stegene: 1 er vanlig, og de er kortere når noen setter fart eller stopper
+// Foten ruller: den settes ned på hælen og løftes fra tåballen. Gir hvor langt fram og hvor høyt ankelen er når foten er vridd r
+const rulle=r=>[r>0?13-13*cos(r)+9*sin(r):-6.5+6.5*cos(r)+9*sin(r),9*cos(r)+max(13*sin(r),-6.5*sin(r))];
+function gange(c,ux=1,uy=0,løp=false,m=1){let[S,stå]=STEG(uy,løp);S*=m;const mot=abs(uy)>.72,f=u=>{u=((u%1)+1)%1;if(u<stå){const q=u/stå;return[lerp(S,-S,q),0,(q<.16?-.3*(1-q/.16):q>.62?.5*((q-.62)/.38)**1.5:0)*m]}const q=(u-stå)/(1-stå),e=q*q*(3-2*q);return[lerp(-S,S,e),sin(q*pi)**.9*(løp?17:mot?8:5.5)*m,lerp(.5,-.3,kl(0,.85,q))*m]},A=f(c),B=f(c+.5),p=c*2*pi,sv=cos(p-.2);
+  const fot=(a,x)=>{if(mot)return[x+a[0]*ux,-12.5+a[0]*uy/1.6-a[1]];const[dx,h]=rulle(a[2]);return[x+(a[0]+dx)*ux,-h+a[0]*uy/1.6-a[1]]},opp=cos(p*2-.6);
+  if(mot)return{mot:1,sv:sin(p-.8)*.035,vis:uy>0?'front':'bak',h:[sin(p)*-1.3,-86.6-opp*-1],l:sin(p)*.012,n:[-20.5+max(0,sv*uy)*4.5,-89.5+sv*uy*4.5*m],f:[20.5-max(0,-sv*uy)*4.5,-89.5-sv*uy*4.5*m],fn:fot(A,-8.6),ff:fot(B,8.6)};
+  if(løp){const m=q=>q>0?[8+q*19,-99-q*14]:[4+q*15,-95+q*3];return{vis:'side',profil:1,h:[0,-86+opp*1.6],l:.13,n:m(-sv),f:m(sv).map((v,i)=>v+(i?0:4)),fn:fot(A,-1),ff:fot(B,1),tå:[A[2],B[2]]}}
+  // Hoften er høyest når den går over foten som bærer. Armen svinger fra skulderen, og albuen bøyer seg mest på vei fram
+  const h=-88.6-1.05*cos(p*2-3.77),l=.035,arm=(q,X)=>{const v=(q>0?.3:.38)*q*m,b=v+.2+.3*max(0,q)*m,y=-138+h+90+28.5*cos(v)+25.5*cos(b);return[X+48*sin(l)+28.5*sin(v)+25.5*sin(b),y-2.6*kl(-100,-91,y)]};
+  return{vis:'side',profil:1,sv:sin(p*2-1)*.03*m,h:[0,h],l:l+cos(p*2-3)*.008,n:arm(-sv,SKULDER.side[0]),f:arm(sv,SKULDER.side[1]),fn:fot(A,-1),ff:fot(B,1),tå:[A[2],B[2]]}}
 // P: vis, h (hofte), l (lener), n og f (nær og fjern hånd), fn og ff (føtter), u (uttrykk), hn og hf (det hendene holder), vn og vf (vinkel på hånden når den holder en annen hånd)
 function tegnPerson(g,D,P){
   const{b}=D,s=P.vis==='side',bak=P.vis==='bak',H=P.h,vri=(x,y)=>{y+=90;return[H[0]+x*cos(P.l)-y*sin(P.l),H[1]+x*sin(P.l)+y*cos(P.l)]};
@@ -73,8 +79,8 @@ function tegnPerson(g,D,P){
     if(ting==='kopp')kaffekopp(D).sett(g,E[0]+(s?8:nær?6:-6),E[1]-3,1,!s&&!nær);if(ting==='bolle')REDSKAP[P.bit?'flødebit':'flødebolle'].sett(g,E[0]+4,E[1]-1,1);if(ting==='pensel')sett(g,REDSKAP.pensel,E[0]+6,E[1]-2,P.pa??.9);if(ting==='palett')sett(g,REDSKAP.palett,E[0]+9,E[1]-3,-.15);if(ting==='brett')sett(g,REDSKAP.brett,E[0]+9,E[1]-6,-.1);if(ting==='kamera')sett(g,REDSKAP.kamera,E[0]+3,E[1]-5);if(ting==='disk')sett(g,REDSKAP.disk,E[0]+7,E[1]+1,P.dv||0);if(ting==='stang')sett(g,REDSKAP.stang,E[0]+4,E[1],P.sv||0);if(ting==='pinne')sett(g,REDSKAP.pinne,E[0]+4,E[1],-.95);
     if(ting)sett(g,D.grep,E[0],E[1],v);tegnLem(g,S,A,K,E,!s&&nær)};
   const bein=nær=>{const A=[H[0]+(s?(nær?-1.4:1.8):(nær?-8.2:8.2))*b,H[1]],F0=nær?P.fn:P.ff,F=[F0[0]+(s?0:(nær?-6:6)*max(0,b-.95)),F0[1]],vf=P.mot?0:P.tå?.[nær?0:1]||0,K=P.mot?lemMot(A,F,LÅR,LEGG,nær?-.8:.8):ledd(A,F,LÅR,LEGG,s?-1:nær?.4:-.4)[0];
-    sett(g,s?D.skoS:P.mot&&bak?D.skoB:D.skoF,F[0],F[1]+9,vf,!s&&nær?-1:1);tegnLem(g,s?D.beinS:D.beinF,A,K,F,!s&&nær)};
-  const kropp=()=>{if(D.sekk&&s)sett(g,D.sekk[0],H[0],H[1],P.l);sett(g,s?D.kroppS:bak?D.kroppB:D.kroppF,H[0],H[1],P.l);if(D.sekk&&bak)sett(g,D.sekk[1],H[0],H[1],P.l)},skjerf=navn=>{const k=vri(s?1.6:0,-142);sett(g,D[navn+(s?1:0)],k[0],k[1],P.l*.5)},krage=()=>{const k=vri(s?1.6:0,-142);sett(g,D.krage,k[0],k[1],P.l)},hode=under=>{const q=vri((s?2.4:0),-166.4+(D.dame?1.2:0)),k=vri(s?1.6:0,-142);if(bak){const y=q[1]-(D.A.barn?2.4:0);sett(g,D.hodeB,q[0],y,P.l*.4);sett(g,D.krageB,k[0],k[1],P.l);if(D.hårB)sett(g,D.hårB,q[0],y,P.l*.3);if(D.hjelm)sett(g,D.hjelm,q[0],y+1,P.l);return}const pr=s&&P.profil&&D.hode.p;sett(g,pr?D.hode[P.u==='blunk'?'pblunk':'p']:D.hode[(s?1:0)+(P.u||'')],q[0],q[1]-(D.A.barn?2.4:0),P.l*.4+(P.hr||0));if(!under||!D.A.skjerf)krage();if(D.A.skjerf)skjerf(under?'knute':'skjerf');const lo=pr?D.lokkerP:D.lokker;if(lo)sett(g,lo,q[0]-(s?1.4:0),q[1]-(D.A.barn?2.4:0),P.l*.3);if(D.hjelm)sett(g,D.hjelm,q[0]+(s?1:0),q[1]-(D.A.barn?2.4:0)+1,P.l);if(D.hatt){sett(g,D.hatt,q[0],q[1]-5.4,P.l*.4);sett(g,D.hake,q[0],q[1]+3.4,P.l*.4)}};
+    sett(g,s?D.skoS:P.mot&&bak?D.skoB:D.skoF,F[0]-9*sin(vf),F[1]+9*cos(vf),vf,!s&&nær?-1:1);tegnLem(g,s?D.beinS:D.beinF,A,K,F,!s&&nær)};
+  const kropp=()=>{if(D.sekk&&s)sett(g,D.sekk[0],H[0],H[1],P.l);sett(g,s?D.kroppS:bak?D.kroppB:D.kroppF,H[0],H[1],P.l);if(D.sekk&&bak)sett(g,D.sekk[1],H[0],H[1],P.l)},skjerf=navn=>{const k=vri(s?1.6:0,-142);sett(g,D[navn+(s?1:0)],k[0],k[1],P.l*.5+(navn==='knute'?0:P.sv||0))},krage=()=>{const k=vri(s?1.6:0,-142);sett(g,D.krage,k[0],k[1],P.l)},hode=under=>{const q=vri((s?2.4:0),-166.4+(D.dame?1.2:0)),k=vri(s?1.6:0,-142);if(bak){const y=q[1]-(D.A.barn?2.4:0);sett(g,D.hodeB,q[0],y,P.l*.4);sett(g,D.krageB,k[0],k[1],P.l);if(D.hårB)sett(g,D.hårB,q[0],y,P.l*.3+(P.sv||0)*.8);if(D.hjelm)sett(g,D.hjelm,q[0],y+1,P.l);return}const pr=s&&P.profil&&D.hode.p;sett(g,pr?D.hode[P.u==='blunk'?'pblunk':'p']:D.hode[(s?1:0)+(P.u||'')],q[0],q[1]-(D.A.barn?2.4:0),P.l*.4+(P.hr||0));if(!under||!D.A.skjerf)krage();if(D.A.skjerf)skjerf(under?'knute':'skjerf');const lo=pr?D.lokkerP:D.lokker;if(lo)sett(g,lo,q[0]-(s?1.4:0),q[1]-(D.A.barn?2.4:0),P.l*.3+(P.sv||0)*.6);if(D.hjelm)sett(g,D.hjelm,q[0]+(s?1:0),q[1]-(D.A.barn?2.4:0)+1,P.l);if(D.hatt){sett(g,D.hatt,q[0],q[1]-5.4,P.l*.4);sett(g,D.hake,q[0],q[1]+3.4,P.l*.4)}};
   if(s){arm(false);if(P.sitter){kropp();bein(false);bein(true)}else{bein(false);bein(true);kropp()}
     // Kragen, håret og hodet ligger utenpå skulderen, så sant ikke hånden er oppe ved ansiktet
     const ved=P.n[1]<(P.sitter?-94:-128);if(ved)hode();else if(D.A.skjerf){krage();skjerf('skjerf')}if(P.gitar)sett(g,REDSKAP.gitar,P.gitar[0],P.gitar[1],P.gitar[2]);arm(true);if(!ved)hode(true)}
@@ -99,18 +105,18 @@ const STILL={
   fiske:(t,D)=>{const n=t%13<1.4?sin(t%13/1.4*pi):0;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:-n*.08,n:[24-n*6,-104-n*12],f:[17-n*5,-98-n*10],fn:[-7,-9],ff:[9,-9],hn:'stang',sv:-n*.35+sin(t*.9)*.015}},
   sikte:t=>({vis:'side',h:[0,-89],l:.05,n:[15+sin(t*3)*2.5,-114],f:[14,-92],fn:[-9,-9],ff:[13,-9],hn:'disk'}),
   svinge:t=>({vis:'side',h:[-3,-87],l:-.1,n:[-22,-112],f:[20,-104],fn:[-12,-9],ff:[15,-9],hn:'disk',dv:.15}),
-  kaste:t=>({vis:'side',h:[5,-87],l:.16,n:[48,-124],f:[-8,-96],fn:[-14,-11],ff:[17,-9],tå:[.35,0]}),
+  kaste:t=>({vis:'side',h:[5,-87],l:.16,n:[48,-124],f:[-8,-96],fn:[-14,-12.9],ff:[17,-9],tå:[.35,0]}),
   jubel:t=>({vis:'front',h:[0,-90-abs(sin(t*7))*5],l:0,n:[-25,-172],f:[25,-172],nf:1,ff_:1,fn:[-10,-9-abs(sin(t*7))*5],ff:[10,-9-abs(sin(t*7))*5],u:'latter'}),
   bøye:t=>({vis:'side',h:[-6,-74],l:.85,n:[34,-22],f:[24,-44],fn:[-8,-9],ff:[12,-9],u:'ned'}),
   rake:(t,D)=>{const a=t%12<4;return{vis:'side',h:[0,-90+sin(t*1.4)*.3],l:a?.12:.04,n:a?[30+sin(t*4)*4,-90]:[24,-92],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}},
   sitteBål:(t,D)=>({vis:'side',sitter:1,h:[-6,-46],l:.05+sin(t*1.3)*.008,n:[30+sin(t*.9)*2,-80+sin(t*1.1)*2],f:[37,-83+sin(t)*1.6],fn:[33,-9],ff:[40,-9]}),
-  grave:t=>({vis:'side',h:[-10,-47+sin(t*2.2)*.8],l:.42+sin(t*2.2)*.05,n:[32+sin(t*4.4)*5,-22+cos(t*4.4)*5],f:[40+sin(t*4.4+2)*4,-24+cos(t*3.1)*4],fn:[-46,-7],ff:[-40,-7],tå:[1.1,1.1],u:t%19>16?'latter':'ned'}),
+  grave:t=>({vis:'side',h:[-10,-47+sin(t*2.2)*.8],l:.42+sin(t*2.2)*.05,n:[32+sin(t*4.4)*5,-22+cos(t*4.4)*5],f:[40+sin(t*4.4+2)*4,-24+cos(t*3.1)*4],fn:[-46,-15.6],ff:[-40,-15.6],tå:[1.1,1.1],u:t%19>16?'latter':'ned'}),
   // Brukes i historiene
   snakke:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:.03,n:[29+sin(t*4)*4,-112+sin(t*5+1)*6],f:[24+sin(t*3.4)*3,-104+sin(t*4.4)*5],fn:[-7,-9],ff:[9,-9]}),
   vente:t=>({vis:'front',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-15,-93],f:[15,-93],nf:1,ff_:1,fn:[-9.5,-9],ff:[9.5,-9-max(0,sin(t*6))*2],u:'undring'}),
-  jubelNei:t=>({...STILL.vente(t),n:[-15,-150],f:[15,-150]}),
+  jubelNei:t=>({...STILL.vente(t),n:[-11,-171],f:[11,-171]}),
   hysj:t=>({vis:'side',h:[0,-90],l:.04,n:[17,-146],f:[13,-88],fn:[-7,-9],ff:[9,-9],u:'undring'}),
-  tenke:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:-.03,n:[14,-138],f:[14,-100],fn:[-7,-9],ff:[9,-9],u:'undring'}),
+  tenke:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:-.03,n:[11,-146],f:[15,-113],fn:[-7,-9],ff:[9,-9],u:'undring'}),
   modell:t=>({vis:'front',h:[0,-90],l:0,n:[-15,-93],f:[23,-160+sin(t*2)*.8],nf:1,ff_:1,fn:[-12,-9],ff:[12,-9],u:'latter'}),
   grille:t=>({vis:'side',h:[0,-90+sin(t*1.4)*.3],l:.05,n:[26+sin(t*1.6)*1.5,-92+sin(t*2)*1.2],f:[18,-92],fn:[-7,-9],ff:[9,-9],hn:'pinne'}),
   grilleOpp:t=>({...STILL.grille(t),l:-.05,hr:-.26}),

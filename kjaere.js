@@ -30,7 +30,7 @@ function kjærStill(a,P){const o=a===HIST.r.a?HIST.r.b:HIST.r.a,z=fs(a.y)*a.sk,l
   if(P.vis!=='side'||a.går||o.går||a.still!==o.still||!['nær','kyss'].includes(a.still))return P;
   if(a.still==='nær'){P.n=lok(mx,my-98*f*lav);P.f=lok(mx,my-103*f*lav);return P}
   // Den høyeste bøyer litt i knærne og litt i ryggen, den andre strekker seg på tærne
-  const ulik=160*(a.sk-o.sk)/a.sk,frem=dx/2/z-11.7;if(ulik>=0){P.h[1]+=min(13,ulik*.42);P.l=max(Math.asin(max(0,min(.5,frem/75))),Math.acos(1-min(6,ulik*.24)/75));P.h[0]=frem-75*sin(P.l)}else{const opp=min(8,-ulik*.3);P.h[1]-=opp;P.fn[1]-=opp;P.ff[1]-=opp;P.tå=[.34,.34];P.l=max(0,frem/75)}
+  const ulik=160*(a.sk-o.sk)/a.sk,frem=dx/2/z-11.7;if(ulik>=0){P.h[1]+=min(13,ulik*.42);P.l=max(Math.asin(max(0,min(.5,frem/75))),Math.acos(1-min(6,ulik*.24)/75));P.h[0]=frem-75*sin(P.l)}else{const opp=min(6.4,-ulik*.3);P.h[1]-=opp;P.fn[1]-=opp;P.ff[1]-=opp;P.tå=[1,1].map(()=>.29*(opp/3.2)**1.39);P.l=max(0,frem/75)}
   P.n=lok(o.x+a.dir*4*z,o.y-(a===HIST.r.a?104:124)*f*o.sk);P.f=lok(o.x-a.dir*4*z,o.y-126*f*o.sk);P.u='blunk';return P}
 // Små hjerter stiger opp når de kysser
 function tegnHjerter(q,px,py,s){const u=HIST?.kyss?t-HIST.kyss:9;if(u>4.2)return;const{a,b}=HIST.r,x=px+(a.x+b.x)/2*s,y=py+(a.y-176*fs(a.y)*max(a.sk,b.sk))*s;for(let i=0;i<4;i++){const v=(u-.5-i*.55)/1.9;if(v<=0||v>=1)continue;const r=(6+i%2*3)*min(1.3,s)*min(1,v*5),X=x+((i%2?1:-1)*(5+i*4)+sin(v*5+i)*5)*s,Y=y-v*64*s;q.save();q.translate(X,Y);q.rotate(sin(v*5+i)*.16);q.scale(r,r);q.globalAlpha=min(1,(1-v)*2.6);q.beginPath();q.moveTo(0,1);q.bezierCurveTo(-1.7,-.2,-1,-1.35,0,-.5);q.bezierCurveTo(1,-1.35,1.7,-.2,0,1);q.fillStyle='#d9364a';q.fill();q.lineWidth=.14;q.strokeStyle='rgba(255,236,232,.85)';q.stroke();q.restore()}q.globalAlpha=1}

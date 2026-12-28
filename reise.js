@@ -13,7 +13,7 @@ function sluttReise(){REISE=null;VEI=null;sier=[];$('hopp').hidden=true;$('tunne
 // Hopp over: rett til det nye stedet
 function hoppReise(){if(!REISE)return;const bygger=!klarNå;sluttReise();if(bygger){$('vent').hidden=false;$('vent').style.opacity=1}else if(L.sted!==SET.plass)bygg();else{A.dyr.x=20;A.dyr.y=104;nyPlan(planlagt(minutt(),LYS),true)}}
 const fase=n=>{REISE.fase=n;REISE.u=0;REISE.sagt=0};
-STILL.rekke=t=>({vis:'bak',h:[0,-90],l:sin(t*2.2)*.012,n:[-15+sin(t*2.6)*2,-178+sin(t*3.1)*5],f:[15+sin(t*2.6)*2,-176+sin(t*3.1+1)*5],fn:[-9,-9],ff:[9,-9]});
+STILL.rekke=t=>({vis:'bak',h:[0,-90],l:sin(t*2.2)*.012,n:[-19+sin(t*1.7)*2,-184+sin(t*2.1)*4],f:[18+sin(t*1.7)*2,-183+sin(t*2.1+1)*4],fn:[-9,-9],ff:[9,-9]});
 STILL.pakke=t=>({vis:'side',h:[-7,-84],l:.42+sin(t*2.7)*.05,n:[44+sin(t*3.3)*7,-74+sin(t*2.7)*7],f:[48+sin(t*3.3+.7)*7,-78+sin(t*2.7+.5)*6],fn:[-13,-9],ff:[13,-9],u:'ned'});
 const alle=()=>[A.p0,A.p1,A.dyr],ved=(a,...v)=>{const[x,y]=KJ.inn||[316,a.sk?100:118];return[[x,y],...v]},inn=a=>{if(!a.borte){a.vei=ved(a,[KJ.inn?.[0]||316,10]);a.sluttdir=0;a.still='stå'}};
 // Med campingvogn sitter alle i bilen, så døra på vognen er lukket når leiren er pakket
