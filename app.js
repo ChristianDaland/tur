@@ -92,7 +92,8 @@ function hent(a,dt){const e=a.ærend,p=e.til,d=e.d,fram=(x,y,dir,fart)=>{a.løpe
   if(p.fr!==e.F||e.F.disk!==d){a.ærend=null;a.vei=[];a.løper=a.går=false;a.gjør='stå';return}
   if(!d.båret){const y=d.b[1]+2,S=e.side??=d.b[0]>720||a.x<d.b[0]?-1:1;if(!e.tar){if(fram(d.b[0]+S*rekkevidde(dyrStill(HUND,'plukke',0),y),y,-S,270)){e.tar=t;a.gjør='plukke'}}else if(t-e.tar>.8){d.båret=t;a.gjør='stå'}return}
   if(t-d.båret<.5)return;
-  if(!e.gir){if(fram(p.x+p.dir*(40*fs(p.y)*p.sk+rekkevidde(dyrStill(HUND,'stå',0),p.y+2)),p.y+2,-p.dir,190)){e.gir=t;a.gjør='stå';e.F.fase='ta';e.F.til=t+3}return}
+  // Helt til høyre er det ikke plass til hunden, så der snur den som venter seg inn mot leiren
+  if(!e.gir){if(p.x>690)p.dir=-1;if(fram(p.x+p.dir*(40*fs(p.y)*p.sk+rekkevidde(dyrStill(HUND,'stå',0),p.y+2)),p.y+2,-p.dir,190)){e.gir=t;a.gjør='stå';e.F.fase='ta';e.F.til=t+3}return}
   if(t-e.gir>.85){e.F.disk=null;e.F.fase='sikte';e.F.til=t+2;a.ærend=null;a.gjør='sitte';a.til=t+6;kom(a,O.sier.hund)}}
 const FRSTILL={sikte:'sikte',svinge:'svinge',kaste:'kaste',jubel:'jubel',bøye:'bøye',ta:'ta',ser:'se',bom:'se',venter:'se',hent:'se',tilbake:'se'};
 function diskSted(d){const f=d.t,x=lerp(d.a[0],d.b[0],f),y=lerp(d.a[1],d.b[1],f)+sin(f*pi)*d.sving;return[x,y,lerp(d.a[2],d.b[2],f)+sin(f*pi)*d.bue]}

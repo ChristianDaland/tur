@@ -5,7 +5,7 @@ const lagFyrting=k=>{const bok=(g,F)=>vol(g,l=>{l.fillStyle='#f3ecda';l.fill(pol
   REDSKAP.lykt=sprite(20,34,k,10,4,g=>{g.lineWidth=1;g.strokeStyle='#3a3f44';g.stroke(sm([[-4.6,10],[-4,2],[0,0],[4,2],[4.6,10]],false));vol(g,l=>{l.fillStyle='#ffe2a0';l.fill(rect(-4.4,11,8.8,11,1.6));l.fillStyle='#b8402c';l.fill(rect(-5.4,8,10.8,3.6,1.2));l.fill(rect(-6,21.4,12,4.4,1.4))},{r:1.2,d:.35,l:.4});g.fillStyle='#fff8e0';g.fill(el(0,17,1.8,3.2))});
   TING.radio=sprite(36,44,k,18,40,g=>{g.lineWidth=.9;g.strokeStyle='#8a9096';g.stroke(ln([[9,-19],[15,-37]]));vol(g,l=>{l.fillStyle='#c8553a';l.fill(rect(-14,-20,28,20,3));l.fillStyle='#efe4cc';l.fill(rect(-11.6,-17.6,14,15,1.6));l.fillStyle='#2b2f34';l.fill(el(8.4,-6.6,3,3));l.fillStyle='#f3d58a';l.fill(rect(4.6,-17,7.6,4,.8));atop(l,()=>{for(let y=-16;y<-3;y+=2.1)fold(l,[[-11,y],[2,y]],.7,'#5a4632',.6,.2)})},{r:2,d:.4,l:.4})})};
 Object.assign(SETE,{lese:50,sovne:50,sitteTa:50,klø:0,kløSov:0});
-// Hendene går lenger ned når hunden er liten
+// Setter seg lavere når hunden er liten. Hendene styres av hvor magen er, i bevegelse.js
 const KLØ=t=>({vis:'side',h:[-10,-47],l:.4+sin(t*3)*.02,n:[38+sin(t*7)*6,-36],f:[46+sin(t*7+2.4)*5,-37],fn:[-46,-15.6],ff:[-40,-15.6],tå:[1.1,1.1],u:'latter'});
 Object.assign(STILL,{
   ringe:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:-.02,n:[13,-152],f:[13+sin(t*2.6)*2,-94],fn:[-7,-9],ff:[9,-9],hn:'mobil'}),
@@ -19,12 +19,10 @@ Object.assign(STILL,{
   lese:t=>({vis:'side',sitter:1,h:[-6,-50],l:.03+sin(t*1.1)*.008,n:[27,-86],f:[33,-84],fn:[36,-9],ff:[43,-9],hn:'bok',hr:.05,u:'ned'}),
   sovne:t=>({...STILL.sliten(t),l:-.26+sin(t*1.5)*.02,n:[14,-60],f:[24,-58]}),
   sitteTa:t=>({vis:'side',sitter:1,h:[-6,-50],l:.3,n:[42,-52],f:[24,-60],fn:[36,-9],ff:[43,-9],u:'ned'}),
-  klø:t=>HUND.slag==='dachs'||HUND.slag==='bichon'?{...KLØ(t),h:[-15,-36],l:.62+sin(t*3)*.02,n:[36+sin(t*7)*6,HUND.slag==='dachs'?-23:-30],f:[44+sin(t*7+2.4)*5,HUND.slag==='dachs'?-24:-31]}:KLØ(t),
+  klø:t=>HUND.cm<.5?{...KLØ(t),h:[-15,-36],l:.62+sin(t*3)*.02}:KLØ(t),
   kløSov:t=>({...STILL.klø(t*.45),l:STILL.klø(0).l+.08+sin(t*1.5)*.03,hr:.16,u:'blunk'})});
-// Hunden på ryggen: samme kropp, snudd rundt, med potene bøyd i været. rull går fra 0 (på magen) til 1 (på ryggen)
-const ryggStill=(t,vink)=>{const s=sin(t*2.2)*3;return{rygg:t,x:0,y:0,v:0,fn:[58+(vink?sin(t*8)*9:s*.4),vink?-24+cos(t*8)*4:-46+s],ff:[48,-50-s*.6],bn:[-36+s*.5,-38,1.1],bf:[-28,-42+s*.6,1.1],hode:.1+sin(t*1.3)*.05,hale:.5+sin(t*(vink?11:7))*.24,øre:-.4,u:vink?'':'blunk'}};
-function tegnRygg(g,D,P){const k=P.rull,z=1-.28*sin(k*pi);if(k<.5){g.save();g.scale(1,z);tegnDyr(g,D,{ligg:P.rygg,øre:.1,u:'blunk'});g.restore();return}
-  const h=(D.slag==='dachs'?68:D.slag==='bichon'?110:108)*D.cm;g.save();g.translate(0,-h*z);g.scale(1,-z);tegnDyr(g,D,{...P,rygg:undefined,påRygg:1});g.restore()}
+// Hunden på ryggen er tegnet i rygg.js. rull går fra 0 (på magen) til 1 (på ryggen), og klø er på mens noen klør den
+const ryggStill=(t,vink)=>{const a=HIST?.r.a;return{...HUNDSTILL.sitte(t),rygg:t,rull:1,vink:vink?1:0,klø:a&&!a.går&&/^klø/.test(a.still)?1:0}};
 // De som sover, sender opp noen z-er
 function tegnZ(q,x,y,snork){q.font='700 15px system-ui';q.lineWidth=3;q.lineJoin='round';for(let i=0;i<3;i++){const f=(t*.3+i/3)%1;q.globalAlpha=sin(f*pi)*.9;q.strokeStyle='rgba(24,34,52,.7)';q.fillStyle='#e8edff';const X=x+f*22+sin(f*7)*4,Y=y-f*44,s=snork?'Krr':'z';q.strokeText(s,X,Y);q.fillText(s,X,Y)}q.globalAlpha=1}
 // Regnet ebber ut av seg selv når historien er over eller blir stoppet. Om vinteren snør det i stedet
