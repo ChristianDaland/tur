@@ -3,17 +3,19 @@ const HUDER=['#f3cdb0','#e6b496','#dda481','#c98a62','#a96c43','#7f4f33','#57352
 const TØYF=['#2f5877','#a8412f','#3f6b52','#d79a2b','#6a4a7a','#2f3338','#c7bda8','#c9647a','#3c8f94','#2a5868','#80506e','#23252b'],BUKSEF=['#5c5a4c','#2f3f5c','#3a3a3e','#7a6248','#4d6250','#8b8f94','#4a5d70','#8c7259'],SKOF=['#6d4a30','#4b4f56','#a5452f','#2c2c30','#d9d2c2'];
 const AV={kjønn:['mann','dame','gutt','jente'],alder:['ung','voksen','eldre','trettiåra','sekstiåra','syttiåra'],form:['oval','rund','kantet','smal'],hud:HUDER,øyne:ØYNE,nese:['liten','vanlig','stor'],frisyre:['kort','bustete','krøller','bob','lang','hestehale','fletter','skallet','lugg','bølger'],hår:HÅRF,skjegg:['ingen','stubb','bart','kort','fullt','hake'],briller:['ingen','runde','firkantede'],bygning:['slank','vanlig','kraftig','stor'],høyde:['lav','middels','høy'],klær:['skalljakke','dunjakke','genser','fleece','zip','bluse'],jakke:TØYF,bukse:BUKSEF,sko:SKOF,plagg:['ingen','lue','caps'],plaggfarge:TØYF,liker:['male','spill','frisbee','fiske','foto','ipad'],også:['ingen','male','spill','frisbee','fiske','foto','ipad'],skjerf:['ingen','skjerf'],skjerffarge:TØYF,buksetype:['hel','turbukse'],drikker:['melk','svart','te','kakao'],barnealder:['sju','fire','ti','tretten','seksten']}; // nye valg legges sist, så gamle koder virker
 const REKKE=['kjønn','alder','barnealder','form','hud','øyne','nese','frisyre','hår','skjegg','briller','bygning','høyde','klær','jakke','skjerf','skjerffarge','buksetype','bukse','sko','plagg','plaggfarge','liker','også','drikker'];
-const START=[{kjønn:'mann',alder:'eldre',frisyre:'kort',hår:HÅRF[1],hud:HUDER[2],øyne:ØYNE[0],skjegg:'kort',klær:'skalljakke',jakke:TØYF[0],bukse:BUKSEF[0],sko:SKOF[0],plaggfarge:TØYF[1],liker:'spill',også:'frisbee'},
-  {kjønn:'dame',alder:'voksen',frisyre:'lang',hår:HÅRF[2],hud:HUDER[1],øyne:ØYNE[2],klær:'dunjakke',jakke:TØYF[1],bukse:BUKSEF[1],sko:SKOF[1],plaggfarge:TØYF[6],liker:'male'},
-  {kjønn:'gutt',frisyre:'bustete',hår:HÅRF[4],hud:HUDER[1],øyne:ØYNE[1],klær:'fleece',jakke:TØYF[3],bukse:BUKSEF[2],sko:SKOF[2],plagg:'ingen',plaggfarge:TØYF[8],liker:'frisbee'},
-  {kjønn:'jente',frisyre:'fletter',hår:HÅRF[3],hud:HUDER[0],øyne:ØYNE[5],klær:'genser',jakke:TØYF[8],bukse:BUKSEF[1],sko:SKOF[1],plaggfarge:TØYF[7],liker:'foto',også:'male'}];
+const START=[{kjønn:'mann',alder:'eldre',hud:HUDER[1],øyne:ØYNE[0],nese:'stor',frisyre:'lugg',hår:HÅRF[8],skjegg:'hake',høyde:'høy',klær:'zip',jakke:TØYF[9],bukse:BUKSEF[6],sko:SKOF[1],plaggfarge:TØYF[1],liker:'spill',også:'frisbee'},
+  {kjønn:'dame',alder:'eldre',form:'rund',hud:HUDER[0],øyne:ØYNE[0],frisyre:'bølger',hår:HÅRF[9],bygning:'kraftig',høyde:'lav',klær:'bluse',jakke:TØYF[11],bukse:BUKSEF[7],sko:SKOF[3],plaggfarge:TØYF[10],liker:'male',skjerf:'skjerf',buksetype:'turbukse'},
+  {kjønn:'gutt',hud:HUDER[1],øyne:ØYNE[1],frisyre:'lugg',hår:HÅRF[4],bygning:'kraftig',høyde:'høy',klær:'dunjakke',jakke:TØYF[8],bukse:BUKSEF[2],sko:SKOF[2],plaggfarge:TØYF[8],liker:'frisbee',barnealder:'seksten'},
+  {kjønn:'jente',hud:HUDER[0],øyne:ØYNE[5],frisyre:'lang',hår:HÅRF[5],bygning:'kraftig',klær:'genser',jakke:TØYF[7],bukse:BUKSEF[1],sko:SKOF[1],plagg:'lue',plaggfarge:TØYF[7],liker:'foto',også:'male',barnealder:'seksten'}];
+// Startfigurene fra før versjon 45. Den som aldri har endret dem, får de nye
+const FØR='TUR1.020201013011000001130a000~.110121420011111106000a020~.210111140011332208200a030~.310051630011281107410a030~';
 const STD={alder:'voksen',form:'oval',nese:'vanlig',skjegg:'ingen',briller:'ingen',bygning:'vanlig',høyde:'middels',plagg:'ingen',også:'ingen',skjerf:'ingen',skjerffarge:TØYF[10],buksetype:'hel',barnealder:'sju'};
 // Hvert alderstrinn for barn: alder, høyde mot en voksen for gutt og jente, og hvor voksne trekkene er
 const VOKST={fire:[5,.66,.65,-.35],sju:[9,.76,.76,0],ti:[11,.84,.85,.35],tretten:[14,.93,.9,.7],seksten:[17,.99,.94,.9]};
 const rensNavn=n=>typeof n==='string'?n.replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,14):'';
 // Bare kjente valg slipper gjennom, også fra lager og fra en innlimt kode
 const DRIKKE={mann:'melk',dame:'te',gutt:'kakao',jente:'kakao'}; // det de drikker til noe annet er valgt
-const rens=(q,i=0)=>{const u={navn:rensNavn(q?.navn)};for(const k in AV)u[k]=AV[k].includes(q?.[k])?q[k]:START[i][k]??STD[k]??(k==='drikker'?DRIKKE[u.kjønn]:AV[k][0]);return u};
+const rens=(q,i=0)=>{const u={navn:rensNavn(q?.navn)};for(const k in AV)u[k]=AV[k].includes(q?.[k])?q[k]:(q?null:START[i][k])??STD[k]??(k==='drikker'?DRIKKE[u.kjønn]:START[i][k]??AV[k][0]);return u};
 // klima 'sol': kortermet skjorte og shorts på sydhavsøya. 'rom': romdrakt og hjelm på Mars
 const KLIMA={sydhav:'sol',mars:'rom',manen:'rom'};
 function tolk(a,vinter,klima){const rom=klima==='rom',sol=klima==='sol',barn=a.kjønn==='gutt'||a.kjønn==='jente',dame=a.kjønn==='dame'||a.kjønn==='jente',B=barn?VOKST[a.barnealder]||VOKST.sju:null,alder=barn?B[0]:{ung:24,trettiåra:34,voksen:44,eldre:55,sekstiåra:65,syttiåra:75}[a.alder];

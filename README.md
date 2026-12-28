@@ -52,6 +52,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
+| `test/standard.cjs` | hva som vises første gang, og den private lenken |
 | `test/posisjon.cjs` | at været og de lokale nyhetene følger enheten |
 | `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |

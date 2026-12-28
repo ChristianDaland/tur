@@ -4,8 +4,12 @@ const TELTBANE=new Path2D(TELTFORM);
 const $=id=>document.getElementById(id),VX0=V.x0/K-BX/K,VX1=(V.x1-BX)/K,VY0=(V.y0-G0)/K,VY1=(V.y1-G0)/K;
 const les=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},husk=()=>{try{localStorage.setItem('tur-valg',JSON.stringify(SET))}catch{}};
 const BYER={Oslo:[59.91,10.75],Bergen:[60.39,5.32],Trondheim:[63.43,10.4],'Tromsø':[69.65,18.96],København:[55.68,12.57]};
-const SET={gjør:'auto',år:'auto',sted:'Oslo',klokke:true,...les('tur-valg',{})};if(!BYER[SET.sted]&&SET.sted!=='her')SET.sted='her';if(!STEDER[SET.plass])SET.plass='skog';if(!KJT[SET.bil])SET.bil='bobil';
-SET.avatarer=START.map((_,i)=>rens(SET.avatarer?.[i],i));if(!Array.isArray(SET.med)||SET.med.length!==2||SET.med[0]===SET.med[1]||!SET.med.every(i=>[0,1,2,3].includes(i)))SET.med=[0,1];if(SET.dyr==='sort')SET.dyr='dachs';if(!DYRSLAG.includes(SET.dyr))SET.dyr='beagle';
+// Slik er det første gang appen åpnes på en enhet. Senere gjelder det som er valgt i menyen
+const FØRSTE=!les('tur-valg',null),SET={gjør:'auto',år:'auto',sted:'Oslo',klokke:true,...(FØRSTE?{plass:'skog',bil:'bobil',nyheter:true,nyhetstype:'lokalt',fylke:'agder'}:{}),...les('tur-valg',{})};if(!BYER[SET.sted]&&SET.sted!=='her')SET.sted='her';if(!STEDER[SET.plass])SET.plass='skog';if(!KJT[SET.bil])SET.bil='bobil';
+SET.avatarer=START.map((_,i)=>rens(SET.avatarer?.[i],i));if(lagKode(SET.avatarer)===FØR)SET.avatarer=START.map((_,i)=>rens(undefined,i));if(!Array.isArray(SET.med)||SET.med.length!==2||SET.med[0]===SET.med[1]||!SET.med.every(i=>[0,1,2,3].includes(i)))SET.med=[0,1];if(SET.dyr==='sort')SET.dyr='dachs';if(!DYRSLAG.includes(SET.dyr))SET.dyr='beagle';
+// En privat lenke (…/tur/#TUR1.…) setter opp figurene første gang. Det etter # sendes aldri til nettstedet.
+// Figurer som er endret på enheten, blir ikke overskrevet, og lenken brukes bare en gang
+{let k='';try{k=location.hash.slice(1).replace(/%7E/gi,'~')}catch{}const l=k.startsWith(KODE+'.')&&SET.lenke!==k?lesKode(k):null;if(l&&(FØRSTE||lagKode(SET.avatarer)===lagKode(START.map((_,i)=>rens(undefined,i))))){SET.avatarer=l.map(rens);SET.lenke=k}}husk();
 const HVEM=['p0','p1','dyr'];let AVT=[];// avatarene som er med nå
 
 // ---- Tid og lys ----

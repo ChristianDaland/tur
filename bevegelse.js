@@ -21,7 +21,7 @@ function sittMellom(P,u){const e=u*u*(3-2*u),x=(P.fn[0]+P.ff[0])/2-1,m=(a,b)=>a.
     hånd=(X,Y,Z,W)=>[h[0]+lerp(X,Z,e)+b*15,h[1]+lerp(Y,W,e)+b*4];return{vis:'side',sitter:e>.5?1:0,h,l:lerp(.02,P.l,e)+b*.44,n:hånd(4,0,20,-17),f:hånd(8,1,30,-13),fn:P.fn,ff:P.ff,e,mel:1}}
 const STÅR={side:t=>({vis:'side',h:[0,-90],l:.01,n:[3,-90],f:[11,-89],fn:[-6,-9],ff:[7,-9]}),front:t=>STILL.stå(t),bak:t=>({...STILL.stå(t),vis:'bak'})};
 STILL.se=t=>STÅR.side(t);
-const TEMPO={kaste:55,svinge:13,bøye:5,ta:5.5,grave:6,jubel:14};
+const TEMPO={kaste:55,svinge:13,bøye:3.7,ta:5.5,grave:5,jubel:14};
 // Hunden og katten: samme måte å snu på, og potene glir over i neste stilling
 function dyrestilling(a){const dt=min(.1,max(0,t-(SIST.dyr??t)));SIST.dyr=t;const D=HUND,N=a.går?a.løper?'løpe':'gå':a.gjør;let P=dyrStill(D,N,t,a.c||0),F=blend.dyr;
   // Ruller over på ryggen, og tilbake igjen
