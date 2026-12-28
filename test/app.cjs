@@ -10,6 +10,9 @@ await p.tap('#valg');await p.waitForTimeout(300);await p.screenshot({path:UT+'/m
 await p.locator('#folk .velg').nth(2).tap();await p.locator('#dyrene .velg').nth(4).tap();sjekk('bytter person og dyr',await vent(()=>PERS.slag==='grå'&&PERS.valg[1]===SET.avatarer[2]));
 await p.locator('#folk .blyant').nth(2).tap();await p.fill('#navn','Test <b>1');await p.selectOption('#a-briller','runde');await p.locator('fieldset .farge').nth(3).tap();await p.waitForTimeout(500);await p.screenshot({path:UT+'/meny2.png'});
 sjekk('navnet renses',await p.evaluate(()=>SET.avatarer[2].navn)==='Test b1');sjekk('ingen sidelengs rulling',await p.evaluate(()=>$('panel').scrollWidth<=$('panel').clientWidth));
+{const v=()=>p.evaluate(()=>+$('prøve').dataset.trinn),x=await p.locator('#prøve').boundingBox(),y=x.y+x.height/2;sjekk('vinduet går nesten helt opp',await p.evaluate(()=>$('panel').getBoundingClientRect().top<=60));sjekk('figuren ser mot oss først',await v()===0);
+await p.mouse.move(x.x+80,y);await p.mouse.down();await p.mouse.move(x.x+190,y,{steps:8});await p.mouse.up();await p.waitForTimeout(900);sjekk('figuren snus med fingeren',await v()===2);await p.tap('#snuH');await p.waitForTimeout(700);sjekk('figuren snus med knappen',await v()===3);
+for(let i=0;i<3;i++){await p.tap('#snuH');await p.waitForTimeout(600)}sjekk('figuren går hele veien rundt',await v()===0)}
 const små=await p.evaluate(()=>[...document.querySelectorAll('#rediger button,#rediger select,#rediger input')].filter(e=>e.offsetParent&&(e.offsetHeight<44||e.offsetWidth<44)).length);sjekk('store nok trykkflater',små===0);
 await p.tap('#overrask');await p.waitForTimeout(300);sjekk('overrask beholder navn og slag',await p.evaluate(()=>SET.avatarer[2].navn==='Test b1'&&SET.avatarer[2].kjønn==='gutt'));
 for(const k of['mann','dame','jente'])await p.selectOption('#a-kjønn',k);await p.tap('#tilbake');

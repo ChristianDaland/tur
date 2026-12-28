@@ -11,8 +11,27 @@ $('hopp').onclick=hoppReise;$('videre').checked=!!SET.videre;$('videre').onchang
 const lerretTekst=()=>c.setAttribute('aria-label',O.lerret[SET.plass].replace('{}',O.medBil[SET.bil]));
 function tegnHistorier(){$('historiene').replaceChildren(...Object.entries(HISTORIER).map(([n,h])=>{const kan=kanSpille(h),på=HIST?.n===n;return lag('button',{'aria-pressed':på,disabled:!kan,onclick:()=>{if(på){stoppHistorie();tegnHistorier();return}if(startHistorie(n))vis(false)}},h.navn[NB()],...(kan?[]:[lag('small',{textContent:O.krav[h.krav]})]))}))}
 let redNr=0,forsink;const FARGER=['hud','øyne','hår','jakke','bukse','sko','plaggfarge','skjerffarge'];
-function forhåndsvis(){clearTimeout(forsink);forsink=setTimeout(()=>{const a=SET.avatarer[redNr],c=$('prøve'),g=c.getContext('2d');portrett(c.k||(c.k=mk(360,360)),a);seed=9;const P=lagPerson(tolk(a),2.1,[''],[0]);g.setTransform(1,0,0,1,0,0);g.fillStyle='#cfd8c4';g.fillRect(0,0,c.width,c.height);g.drawImage(c.k,0,20);const z=2*P.skala;g.setTransform(z,0,0,z,470,388);tegnPerson(g,P,STILL.stå(1))},20)}
-function rediger(i){redNr=i;$('hoved').hidden=true;$('rediger').hidden=false;$('panel').scrollTop=0;skjema();$('tilbake').focus()}
+// Figuren kan snus rundt i seks trinn: rett mot oss, på skrå og fra siden mot høyre, bakfra, og så fra siden og på skrå mot venstre.
+// snudd er et tall mellom trinnene mens fingeren drar, og figuren smalner av på vei til neste, som når de snur seg i leiren
+let snudd=0,snurrer=0,FIG=null;const STABLET=matchMedia('(min-width:700px) and (min-height:600px)');
+const trinn=()=>((Math.round(snudd)%6)+6)%6;
+function figurhode(a,n,d){const c=mk(d,d),g=c.getContext('2d'),T=tolk(a);seed=11;g.setTransform(d/150,0,0,d/150,d/2,d*.52);
+  if(n<2){ansikt(g,{...T,vend:n?9:2.5});forlokker(g,T)}else if(n===2){profil(g,T);if(LANGT.includes(T.frisyre)&&T.frisyre!=='bob'){g.scale(1+((T.bredde||1)-1.1)*.14,1);profilHår(g,{...T,plagg:'lue'})}}else{bakhode(g,T);bakhår(g,T)}return c}
+function figur(hel){const a=SET.avatarer[redNr],n=JSON.stringify(a),k=STABLET.matches?3.4:3.2;if(FIG?.n!==n||FIG.k!==k)FIG={n,k,hoder:{}};if(!FIG.P||hel&&!FIG.hel){seed=9;FIG.P=lagPerson(tolk(a),k,[''],hel?[0,1]:[0]);FIG.hel=hel}return FIG}
+function tegnFigur(){const v=trinn(),m=v>3?6-v:v,s=v>3?-1:1,F=figur(m>0),a=SET.avatarer[redNr],st=STABLET.matches,c=$('prøve'),B=st?760:900,H=st?1240:600,d=st?560:540,g=c.getContext('2d');if(c.width!==B||c.height!==H){c.width=B;c.height=H}
+  const smal=1-abs(snudd-Math.round(snudd))*.36,h=F.hoder[m]||=figurhode(a,m,d),P=m===2?{...STÅR.side(1),profil:1}:m>2?STÅR.bak(1):STILL.stå(1),D=m===1?{...F.P,hode:{...F.P.hode,0:F.P.hode[1]}}:F.P,z=(st?3.15:3)*F.P.skala;
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#cfd8c4';g.fillRect(0,0,B,H);g.save();g.translate(st?B/2:270,0);g.scale(smal*s,1);g.drawImage(h,-d/2,st?-24:30);g.restore();
+  g.setTransform(z*smal*s*(m===1?.92:1),0,0,z,st?B/2:705,st?1212:582);tegnPerson(g,D,P);c.dataset.trinn=v}
+function forhåndsvis(){clearTimeout(forsink);forsink=setTimeout(()=>{tegnFigur();forsink=setTimeout(klargjør,350)},20)}
+// Resten av vinklene tegnes litt og litt mens ingen venter, så det går glatt når figuren snus
+function klargjør(){if($('rediger').hidden)return;const F=figur(FIG?.hel),m=[0,1,2,3].find(m=>!F.hoder[m]);if(!F.hel)figur(true);else if(m!==undefined)F.hoder[m]=figurhode(SET.avatarer[redNr],m,STABLET.matches?560:540);else return;forsink=setTimeout(klargjør,60)}
+// Glir fram til trinnet den skal stå i
+function snuTil(mål){cancelAnimationFrame(snurrer);let før=performance.now();const steg=nå=>{const d=mål-snudd,q=min(.05,(nå-før)/1000)*7;før=nå;snudd=abs(d)<=q?mål:snudd+sign(d)*q;tegnFigur();if(snudd!==mål)snurrer=requestAnimationFrame(steg);else snudd=((mål%6)+6)%6};snurrer=requestAnimationFrame(steg);$('snutips').hidden=true}
+$('snuV').onclick=()=>snuTil(Math.round(snudd)-1);$('snuH').onclick=()=>snuTil(Math.round(snudd)+1);
+{const c=$('prøve');let x0=null,fra=0;c.onpointerdown=e=>{if(!e.isPrimary)return;cancelAnimationFrame(snurrer);x0=e.clientX;fra=snudd;c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(x0===null||!e.isPrimary)return;snudd=fra+(e.clientX-x0)/55;cancelAnimationFrame(snurrer);snurrer=requestAnimationFrame(tegnFigur)};c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(snudd!==fra||snudd%1)snuTil(Math.round(snudd))}}
+STABLET.addEventListener('change',()=>{if(!$('rediger').hidden)forhåndsvis()});
+function rediger(i){redNr=i;snudd=0;$('snutips').hidden=false;$('hoved').hidden=true;$('rediger').hidden=false;$('panel').classList.add('stor');$('panel').scrollTop=0;skjema();$('tilbake').focus()}
 // Kroppen velges som klesstørrelser. Verdiene er de gamle, så lagrede figurer og koder virker som før
 const STR={slank:'S',vanlig:'M',kraftig:'L',stor:'XL'};
 // Alderen velges i intervaller, i stigende rekkefølge (nye verdier ligger sist i AV på grunn av koden)
@@ -23,9 +42,9 @@ function skjema(){const a=SET.avatarer[redNr],f=$('felt');$('prøve').setAttribu
     if(FARGER.includes(k))rader.push(lag('fieldset',{},lag('legend',{textContent:O.felt[k]}),...AV[k].map((v,n)=>{const b=lag('button',{type:'button',className:'farge','aria-pressed':a[k]===v,'aria-label':O.felt[k]+' '+(n+1),onclick:()=>{a[k]=v;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);endret()}});b.style.background=v;return b})));
     else{const s=lag('select',{id:'a-'+k},...(k==='alder'?Object.keys(ALDER):AV[k]).filter(v=>!(k==='frisyre'&&v==='skallet'&&a.kjønn!=='mann')).map(v=>new Option(k==='bygning'?STR[v]:k==='alder'?ALDER[v]:verdi(v),v)));s.value=a[k];s.onchange=()=>{a[k]=s.value;if(k==='kjønn'){if(a.kjønn!=='mann'&&a.frisyre==='skallet')a.frisyre='kort'}endret();if(k==='kjønn'||k==='plagg'||k==='skjerf'){skjema();$('a-'+k).focus()}};rader.push(lag('div',{className:'rad'},lag('label',{for:'a-'+k,textContent:O.felt[k]}),s))}}
   f.replaceChildren(...rader);forhåndsvis()}
-let endretFolk=false;function lukkRediger(){$('rediger').hidden=true;$('hoved').hidden=false;tegnHvem();if(endretFolk){endretFolk=false;if(SET.med.includes(redNr))byggFolk()}}
+let endretFolk=false;function lukkRediger(){clearTimeout(forsink);cancelAnimationFrame(snurrer);FIG=null;$('panel').classList.remove('stor');$('rediger').hidden=true;$('hoved').hidden=false;tegnHvem();if(endretFolk){endretFolk=false;if(SET.med.includes(redNr))byggFolk()}}
 const valgliste=(id,l)=>{const e=$(id);e.replaceChildren(...l.map(([v,n])=>new Option(n,v)));e.value=SET[id]};
-function språk(){const nb=/^(nb|nn|no)/i.test(navigator.language||'nb'),s=TEKST[SET.språk]?SET.språk:nb?'nb':'en';O=TEKST[s];document.documentElement.lang=s;document.title=O.tittel;for(const e of document.querySelectorAll('[data-t]'))e.textContent=O[e.dataset.t];$('valg').setAttribute('aria-label',O.valg);lerretTekst();
+function språk(){const nb=/^(nb|nn|no)/i.test(navigator.language||'nb'),s=TEKST[SET.språk]?SET.språk:nb?'nb':'en';O=TEKST[s];document.documentElement.lang=s;document.title=O.tittel;for(const e of document.querySelectorAll('[data-t]'))e.textContent=O[e.dataset.t];$('valg').setAttribute('aria-label',O.valg);$('snuV').setAttribute('aria-label',O.snuV);$('snuH').setAttribute('aria-label',O.snuH);lerretTekst();
   valgliste('gjør',[['auto',O.auto],...Object.entries(O.plan)]);valgliste('år',[['auto',O.kalender],...['vår','sommer','høst','vinter'].map(k=>[k,O[k]])]);valgliste('sted',Object.keys(BYER).map(k=>[k,k]));valgliste('språk',[['nb','Norsk'],['en','English']]);$('språk').value=s}
 for(const id of['gjør','år','sted','språk'])$(id).onchange=()=>{SET[id]=$(id).value;husk();if(id==='gjør'&&HIST)stoppHistorie();if(id==='år')bygg();if(id==='språk'){språk();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier()}};
 $('klokke').checked=SET.klokke;$('klokke').onchange=()=>{SET.klokke=$('klokke').checked;husk()};
