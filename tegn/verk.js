@@ -35,5 +35,7 @@ function strå(l,A,B,n,col,w,j=1){A=cat(A,false,8);B=cat(B,false,8);l.save();l.l
 // En del er et lite bilde med et festepunkt. k er piksler per enhet
 const sprite=(w,h,k,ox,oy,f)=>{const c=mk(w*k,h*k),g=c.getContext('2d');g.setTransform(k,0,0,k,ox*k,oy*k);g.lineCap=g.lineJoin='round';f(g);c.ox=ox;c.oy=oy;c.sett=(G,x,y,s=1,flip)=>{G.save();G.translate(x,y);G.scale(flip?-s:s,s);G.drawImage(c,-ox,-oy,w,h);G.restore()};return c};
 const kl=(a,b,x)=>{x=max(0,min(1,(x-a)/(b-a)));return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
+// Barn vokser gradvis over i voksne mål: A.moden er 0 for 7–9 år og 1 for voksne, og under 0 for de minste
+const bl=(A,barn,voksen)=>lerp(barn,voksen,A.moden??(A.barn?0:1)),småbarn=A=>A.barn&&!(A.moden>.6);
 // To ledd som når fram til et punkt. b velger hvilken vei leddet bøyer
 function ledd(a,m,l1,l2,b){let dx=m[0]-a[0],dy=m[1]-a[1],d=hypot(dx,dy)||.01;const D=min(d,(l1+l2)*.999),k=max(-1,min(1,(l1*l1+D*D-l2*l2)/(2*l1*D))),v=atan2(dy,dx)+b*Math.acos(k);d=D/d;return[[a[0]+cos(v)*l1,a[1]+sin(v)*l1],[a[0]+dx*d,a[1]+dy*d]]}
