@@ -21,6 +21,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `historier.js` | historiene, med oppskriften øverst |
 | `tegn/fyret.js` | ting, stillinger og vær til historiene fra Fyret |
 | `tegn/rygg.js` | hunden på ryggen, for hver rase |
+| `tegn/klokke.js` | klokkestolpen i byene |
 | `forteller.js` | spiller historiene |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |
@@ -46,6 +47,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/strand.js` | stranden: hav, bølger, fyr, klitter og sandslott |
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
+| `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
