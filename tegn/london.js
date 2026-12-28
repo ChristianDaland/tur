@@ -1,6 +1,6 @@
 // London: Themsen med broen til venstre, klokketårnet, parlamentet og det store hjulet bak leiren, og en vakt som ikke får røre seg
 // Kaia, lyktene og lysene i vinduene er de samme som i Oslo og byen
-const LON={MUR:['#a9674c','#c2a878','#8f5a48','#d8cdb6','#b98a62','#7d6a5c'],klokke:[88,-456,17],hjul:[352,-402,132],vakt:[-96,-34],ord:['Dong!','Bong!'],
+const LON={MUR:['#a9674c','#c2a878','#8f5a48','#d8cdb6','#b98a62','#7d6a5c'],klokke:[88,-456,20],hjul:[352,-402,132],vakt:[-96,-34],ord:['Dong!','Bong!'],
   // Broen: tårnene og hvor klaffene er festet
   bro:{t:[-352,-262],y:-146}};
 // Engelsk rekkehus av teglstein, med hvit første etasje, karnapp og piper på rekke. Tar det samme som hus() i byen

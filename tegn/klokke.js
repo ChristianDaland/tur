@@ -15,15 +15,19 @@ function lagUr(k,sted,vinter){SK=null;const o=UR[sted];if(!o)return;const{r}=UR,
     for(let i=0;i<60;i++){g.save();g.rotate(i*pi/30);const tolv=i%5===0;g.fillRect(tolv?-1.1:-.4,-r*.94,tolv?2.2:.8,tolv?r*.09:r*.05);g.restore()}
     g.textAlign='center';g.textBaseline='middle';g.font=o.romer?`600 ${r*.2}px Georgia,"Times New Roman",serif`:`700 ${r*.23}px system-ui,sans-serif`;for(let i=1;i<13;i++){const v=i*pi/6;if(o.romer){g.save();g.rotate(v);g.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],0,-r*.73);g.restore()}else g.fillText(i,sin(v)*r*.72,-cos(v)*r*.72+.6)}});
   SK={stolpe,skive,o}}
-// Der stolpen står på denne skjermen, eller null når det ikke er plass
-function urSted(){if(!SK)return null;const W=w/s0;return 200-W/2<-300?UR.vid:SK.o.smal??null}
+// Der stolpen står på denne skjermen, eller null når det ikke er plass. Til venstre står den bare når den alltid er helt inne i bildet
+function urSted(){if(!SK)return null;const v=max(UR.vid,VX1-w/s0+UR.r+10);return v<=-172?v:SK.o.smal??null}
 // På lave skjermer er stolpen kortere, så hele skiven får plass
 const urNed=()=>max(0,VY1-h/s0+UR.r+30-UR.y);
-// Er skiven synlig og stor nok til å leses?
-function urSynlig(){const x=urSted();if(x===null||!SET.klokke||!klarNå||L?.sted!==SET.plass||REISE)return false;const X=w/2+(x-KAM.x)*s,Y=h-(VY1-KAM.y-UR.y-urNed())*s,q=UR.r*s*.97;return X>q&&X<w-q&&Y>q&&Y<h-q&&UR.r*s>22}
+// Den digitale klokken vises aldri sammen med en klokke med visere, enten den står på stolpen eller på et tårn
+const TÅRNUR=()=>({oslo:OSLO,hongkong:HK,london:LON})[L.sted]?.klokke;
+const urKlar=()=>klarNå&&L?.sted===SET.plass&&!REISE,skive=(x,y,r)=>[w/2+(x-KAM.x)*s,h-(VY1-KAM.y-y)*s,r*s];
+function urSynlig(){if(!urKlar())return false;const x=SET.klokke?urSted():null,l=[];if(x!==null)l.push(skive(x,UR.y+urNed(),UR.r));const T=TÅRNUR();if(T)l.push(skive(...T));return l.some(([X,Y,r])=>X>-r*.9&&X<w+r*.9&&Y>-r*.9&&Y<h+r*.9)}
+// Temperaturen står i hjørnet når skiltet på stolpen ikke er helt inne i bildet
+function skiltSynlig(){const x=urSted();if(x===null||!SET.klokke||!urKlar())return false;const[X,Y,r]=skive(x,UR.y+urNed(),UR.r);return X>r*.75&&X<w-r*.75&&Y+r*2.2<h&&Y+r>0}
 function tegnUr(g,E){const x=urSted();if(x===null||!SET.klokke)return;const{stolpe,skive}=SK,nr=E.amb.map(v=>v>>3).join(),m=minutt(),n=E.lampe,{r}=UR,ned=urNed(),y=UR.y+ned,A=c=>hex(c).map((v,i)=>v*lerp(E.amb[i]/255,1,n*.9));
   for(const S of[stolpe,skive])if(S.nr!==nr){S.nr=nr;S.lys=lys1(S,E.amb)}
-  const bilde=(S,c,X,Y,b,H)=>g.drawImage(c,X-S.ox,Y-S.oy,b,H);if(x===UR.vid){g.globalAlpha=.55;g.drawImage(GLØD.mørk,x-30,UR.fot-6,66,13);g.globalAlpha=1}
+  const bilde=(S,c,X,Y,b,H)=>g.drawImage(c,X-S.ox,Y-S.oy,b,H);if(x<0){g.globalAlpha=.55;g.drawImage(GLØD.mørk,x-30,UR.fot-6,66,13);g.globalAlpha=1}
   // Stolpen er delt over foten, så den kan kortes inn
   {const c=stolpe.lys.u||stolpe.lys,H=UR.fot-UR.y+110,p=c.height/H,kutt=stolpe.oy-132,X=x-stolpe.ox,Y=UR.fot-stolpe.oy;g.drawImage(c,0,0,c.width,(kutt-ned)*p,X,Y+ned,160,kutt-ned);g.drawImage(c,0,kutt*p,c.width,c.height-kutt*p,X,Y+kutt,160,H-kutt)}
 bilde(skive,skive.lys.u||skive.lys,x,y,r*2+4,r*2+4);

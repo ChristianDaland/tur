@@ -1,6 +1,6 @@
 // Oslo: kjente steder samlet rundt havna. Operaen, festningen og hoppbakken ligger over vannet, Rådhuset og de smale høyhusene bak leiren.
 // Vannet, fergen, lyktene og lysene i vinduene er de samme som i byen
-const KAI=p=>p==='by'||p==='oslo'||p==='kobenhavn'||p==='hongkong'||p==='london',OSLO={klokke:[436,-352,17],stang:[4,-396],trikkFra:101,MUR:['#d8c08c','#b9785a','#cfc8b8','#8e9aa0','#c99a86','#a9ad92']};
+const KAI=p=>p==='by'||p==='oslo'||p==='kobenhavn'||p==='hongkong'||p==='london',OSLO={klokke:[436,-352,22],stang:[4,-396],trikkFra:101,MUR:['#d8c08c','#b9785a','#cfc8b8','#8e9aa0','#c99a86','#a9ad92']};
 // Høyhus. m er mønsteret på fasaden: rute, stripe, piksel eller glass
 function høyhus(g,x,b,h,farge,m,lys,v){const y=-88;vol(g,l=>{const P=rect(x,y-h,b,h,1);l.fillStyle=farge;l.fill(P);atop(l,()=>{korn(l,P,.07,.5);const mørk='#33434f',nx=max(3,Math.round(b/(m==='stripe'?5.4:9))),ny=Math.round(h/12.5),dx=b/nx,dy=h/ny;
     for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){const q=rnd(),X=x+j*dx,Y=y-h+i*dy;let w=dx*.62,H=dy*.62,o=dx*.19;if(m==='piksel'){if(q<.3)continue;if(q>.8){w=dx*.86;o=dx*.07}}if(m==='stripe'){H=dy*.86;w=dx*.5}if(m==='glass'){w=dx*.88;H=dy*.86;o=dx*.06}
