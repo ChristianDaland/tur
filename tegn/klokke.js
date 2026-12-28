@@ -1,5 +1,5 @@
 // Den store klokken i byene: en stolpe med urskive oppe til venstre. Den viser samme tid som den digitale klokken.
-// På smale skjermer reiser stolpen seg bak bilen. I Hongkong og London står klokketårnene der, så da er det ingen stolpe
+// På smale skjermer reiser stolpen seg bak bilen. I Hongkong og London står de store klokketårnene der, så da er det ingen stolpe
 const UR={y:-430,r:52,fot:-50,vid:-250,
   by:{m:'#2f5a4c',g:'#cfa64c',smal:110},oslo:{m:'#34393e',g:'#c9ccd0',smal:112},kobenhavn:{m:'#24443c',g:'#d8b050',romer:1,smal:112},hongkong:{m:'#a3302a',g:'#e0b552'},london:{m:'#22252b',g:'#cfa64c',romer:1}};
 let SK=null;
@@ -38,3 +38,10 @@ bilde(skive,skive.lys.u||skive.lys,x,y,r*2+4,r*2+4);
   g.save();g.translate(1,1.6);g.globalAlpha=.22;viser(m/720*2*pi,r*.46,2.8,1.8,8,'#000');viser(m/60*2*pi,r*.72,2,1.1,10,'#000');g.restore();
   viser(m/720*2*pi,r*.46,2.8,1.8,8,sort);viser(m/60*2*pi,r*.72,2,1.1,10,sort);if(offset===null)viser(floor(m*60%60)/60*2*pi,r*.8,.6,.4,13,A('#c23a2c'));g.fillStyle=rgb(A(SK.o.g));g.fill(el(x,y,3.2,3.2));
   g.fillStyle='rgba(255,255,255,.13)';g.fill(sm([[x-r*.8,y-r*.4],[x-r*.35,y-r*.86],[x+r*.3,y-r*.9],[x-r*.3,y-r*.35],[x-r*.86,y+r*.2]]))}
+// Klokketårnene er store, så tiden kan leses fra stolen. Tårnet er tegnet rundt sin egen skive y0, og forstørres z ganger rundt [x,y]
+function stortTårn(g,[x,y],y0,z,lys,f){g.save();g.beginPath();g.rect(x-200,-760,400,672);g.clip();g.translate(x,y);g.scale(z,z);g.translate(-x,-y0);f((X,Y,b,h)=>{const Q=y+(Y-y0)*z;if(Q+h*z<-92)lys(x+(X-x)*z,Q,b*z,h*z)});g.restore()}
+function tårnskive(g,[x,y,r]){const q=g.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);q.addColorStop(0,'#fffdf4');q.addColorStop(.8,'#f6eed8');q.addColorStop(1,'#dccfae');g.fillStyle='#3c302c';g.fill(el(x,y,r+3,r+3));g.fillStyle='#cfa64c';g.fill(el(x,y,r+1.4,r+1.4));g.fillStyle=q;g.fill(el(x,y,r,r));
+  g.save();g.translate(x,y);g.fillStyle='#211c1c';for(let i=0;i<60;i++){g.save();g.rotate(i*pi/30);const k=i%5===0;g.fillRect(k?-.8:-.3,-r*.95,k?1.6:.6,k?r*.1:r*.05);g.restore()}g.textAlign='center';g.textBaseline='middle';g.font=`600 ${r*.23}px Georgia,"Times New Roman",serif`;for(let i=1;i<13;i++){g.save();g.rotate(i*pi/6);g.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],0,-r*.71);g.restore()}g.restore();g.textBaseline='alphabetic'}
+// Viserne går riktig, og skiven lyser innenfra når det er mørkt
+function tårnvisere(g,E,[x,y,r]){const n=E.lampe,m=minutt();if(n>.02){g.save();g.globalAlpha=n*.92;tårnskive(g,[x,y,r]);g.globalCompositeOperation='lighter';glød('varm',x,y,r*2.4,n*.4);g.restore()}g.fillStyle=rgb(hex('#1c191c').map((v,i)=>v*lerp(E.amb[i]/255,1,n*.9)));
+  for(const[v,L,b]of[[m/720*2*pi,r*.48,2.3],[m/60*2*pi,r*.76,1.5]]){g.save();g.translate(x,y);g.rotate(v);g.fill(poly([[-b,r*.16],[-b*.6,-L],[0,-L-b*1.6],[b*.6,-L],[b,r*.16]]));g.restore()}g.fill(el(x,y,2.8,2.8))}

@@ -1,6 +1,6 @@
 // London: Themsen med broen til venstre, klokketårnet, parlamentet og det store hjulet bak leiren, og en vakt som ikke får røre seg
 // Kaia, lyktene og lysene i vinduene er de samme som i Oslo og byen
-const LON={MUR:['#a9674c','#c2a878','#8f5a48','#d8cdb6','#b98a62','#7d6a5c'],klokke:[88,-456,20],hjul:[352,-402,132],vakt:[-96,-34],ord:['Dong!','Bong!'],
+const LON={MUR:['#a9674c','#c2a878','#8f5a48','#d8cdb6','#b98a62','#7d6a5c'],klokke:[86,-388,31],hjul:[352,-402,132],vakt:[-96,-34],ord:['Dong!','Bong!'],
   // Broen: tårnene og hvor klaffene er festet
   bro:{t:[-352,-262],y:-146}};
 // Engelsk rekkehus av teglstein, med hvit første etasje, karnapp og piper på rekke. Tar det samme som hus() i byen
@@ -13,10 +13,10 @@ function murhus(g,D,x,y,b,o){const{n=4,eh=60,farge,mål=1,butikk,lys,snø}=o,H=n
       if(e){l.fillStyle=hvit;l.fill(rect(X-4*mål,Y-7*mål,vw+8*mål,6*mål,1))}vindusrute(l,X,Y,vw,vh,mål*.8);lys?.(x+X,y+Y,vw,vh);if(e===1&&!snø)for(let j=0;j<6;j++){l.fillStyle=['#d2453a','#f1e9da','#7a9a55'][(i+j)%3];l.fill(el(X+vw*(j+.5)/6,Y+vh+1*mål,vw*.12,3.4*mål))}}
     if(butikk){const h=eh*.6;l.fillStyle=butikk[1];l.fillRect(0,-eh*1.02,b,eh*1.02);for(const a of[.08,.6]){vindusrute(l,b*a,-h-eh*.1,b*.32,h,mål,1);l.strokeStyle='rgba(239,233,218,.8)';l.lineWidth=1*mål;for(const f of[.33,.66])l.stroke(poly([[b*(a+.32*f),-h-eh*.1],[b*(a+.32*f),-eh*.1]],false));lys?.(x+b*a,y-h-eh*.1,b*.32,h,1)}l.fillStyle='#4a2c1c';l.fill(rect(b*.44,-eh*.72,b*.12,eh*.72,1));vol(l,q=>{q.fillStyle=rgb(tone(butikk[1],.8));q.fill(rect(-1,-eh*1.06,b+2,eh*.24,1))},{r:1.6*mål,d:.35,l:.3});l.fillStyle='#e9cf86';l.font='700 '+eh*.15+'px Georgia,serif';l.textAlign='center';l.fillText(butikk[0],b*.5,-eh*.885)}}).sett(g,x,y)}
 // Klokketårnet. Viserne tegnes i luft(), så de går riktig
-function storklokken(g,lys,v){const S='#cdb27e',[x,Y]=LON.klokke;vol(g,l=>{const P=rect(x-22,-430,44,342);l.fillStyle=S;l.fill(P);atop(l,()=>{for(let i=0;i<7;i++)fold(l,[[x-18+i*6,-428],[x-18+i*6,-90]],1.1,'#5a4020',.42,.5);for(let y=-400;y<-90;y+=34)fold(l,[[x-22,y],[x+22,y]],1.6,'#fff0c8',.5,.5);korn(l,P,.14,.5)});l.fillStyle=rgb(tone(S,1.05));l.fill(rect(x-25,-482,50,54,1));l.fill(rect(x-28,-434,56,6,1));l.fill(rect(x-28,-486,56,6,1));l.fill(rect(x-21,-506,42,22));for(const s of[-1,1]){l.fill(poly([[x+s*25-3,-484],[x+s*25,-508],[x+s*25+3,-484]]))}},{r:4,d:.45,l:.38});
+function storklokken(g,lysUt,v){const S='#cdb27e',[x]=LON.klokke;stortTårn(g,LON.klokke,-456,1.55,lysUt,lys=>{vol(g,l=>{const P=rect(x-22,-430,44,342);l.fillStyle=S;l.fill(P);atop(l,()=>{for(let i=0;i<7;i++)fold(l,[[x-18+i*6,-428],[x-18+i*6,-90]],1.1,'#5a4020',.42,.5);for(let y=-400;y<-90;y+=34)fold(l,[[x-22,y],[x+22,y]],1.6,'#fff0c8',.5,.5);korn(l,P,.14,.5)});l.fillStyle=rgb(tone(S,1.05));l.fill(rect(x-25,-482,50,54,1));l.fill(rect(x-28,-434,56,6,1));l.fill(rect(x-28,-486,56,6,1));l.fill(rect(x-21,-506,42,22));for(const s of[-1,1]){l.fill(poly([[x+s*25-3,-484],[x+s*25,-508],[x+s*25+3,-484]]))}},{r:4,d:.45,l:.38});
   g.fillStyle='#4a3a2a';for(let i=0;i<5;i++)g.fill(rect(x-18+i*7.6,-502,5,16,2.5));
   vol(g,l=>{l.fillStyle=v?'#dfe7ee':'#56666a';l.fill(poly([[x-23,-506],[x-13,-530],[x+13,-530],[x+23,-506]]));l.fill(poly([[x-10,-540],[x,-572],[x+10,-540]]));l.fillStyle='#d9b45a';l.fill(rect(x-13,-541,26,11));l.fill(rect(x-1,-586,2,16));l.fill(el(x,-574,2.4,2.4))},{r:3,d:.45,l:.38});g.fillStyle='#4a3a2a';for(let i=0;i<4;i++)g.fill(rect(x-10.5+i*5.6,-539,3.6,8,1.6));
-  vol(g,l=>{l.fillStyle='#d9b45a';l.fill(el(x,Y,20.4,20.4))},{r:1.6,d:.4,l:.4});g.fillStyle='#f7f2e2';g.fill(el(x,Y,17,17));g.fillStyle='#2c2a30';for(let i=0;i<12;i++){g.save();g.translate(x,Y);g.rotate(i*pi/6);g.fillRect(-.6,-15.4,1.2,i%3?2.6:4.4);g.restore()}for(let y=-404;y<-110;y+=34)lys(x-2,y,4,13)}
+  for(let y=-404;y<-110;y+=34)lys(x-2,y,4,13)});tårnskive(g,LON.klokke)}
 function parlamentet(g,lys,v){const S='#c8ae7e',mur=(x,b,h)=>vol(g,l=>{const P=rect(x,-88-h,b,h);l.fillStyle=S;l.fill(P);atop(l,()=>{for(let X=x+3;X<x+b;X+=6)fold(l,[[X,-88-h],[X,-88]],.9,'#5a4020',.34,.5);for(let y=-88-h;y<-88;y+=30)fold(l,[[x,y],[x+b,y]],1.3,'#fff0c8',.45,.5);korn(l,P,.13,.5)})},{r:4,d:.42,l:.35}),spir=(x,y,h=20)=>{g.fillStyle=rgb(tone(S,.92));g.fill(rect(x-3,y-8,6,10));g.fillStyle=v?'#dfe7ee':'#6b7a78';g.fill(poly([[x-4,y-8],[x,y-8-h],[x+4,y-8]]))};
   mur(110,392,172);g.fillStyle=v?'#e6edf3':'#65747a';g.fill(poly([[112,-260],[120,-278],[492,-278],[500,-260]]));for(let x=120;x<500;x+=24)spir(x,-260,15);
   // Det åttekantede midttårnet, og det høye tårnet i enden
@@ -72,16 +72,15 @@ STEDER.london={...STEDER.oslo,ferge:['#f1f3f2','#27408a','#f1f3f2','#27408a','#c
   foran(D){return lagFlate(D)[0]},
   luft(g,E){const A=c=>hex(c).map((v,i)=>v*E.amb[i]/255),n=E.lampe,m=minutt();delete TING.snekke;
     // Hjulet står bak parlamentet, så bare det som er over taket vises
-    g.save();g.clip(poly([[112,-600],[900,-600],[900,-88],[546,-88],[546,-352],[486,-352],[486,-278],[319,-278],[298,-372],[277,-278],[112,-278]]));hjulet(g,E,A);g.restore();STEDER.by.luft(g,E);klaffer(g,A);
+    g.save();g.clip(poly([[130,-600],[900,-600],[900,-88],[546,-88],[546,-352],[486,-352],[486,-278],[319,-278],[298,-372],[277,-278],[130,-278]]));hjulet(g,E,A);g.restore();STEDER.by.luft(g,E);klaffer(g,A);
     // Steinen lyses opp nedenfra om kvelden
-    if(n>.05){g.save();g.globalCompositeOperation='lighter';for(const[x,y,b,h]of[[LON.klokke[0]-22,-482,44,394],[110,-260,166,172],[320,-260,166,172],[276,-293,44,205],[486,-350,58,262]]){const r=g.createLinearGradient(0,-88,0,y);r.addColorStop(0,rgb('#e8a040',.62*n));r.addColorStop(1,rgb('#e8a040',.26*n));g.fillStyle=r;g.fillRect(x,y,b,h)}g.restore()}
+    if(n>.05){g.save();g.globalCompositeOperation='lighter';for(const[x,y,b,h]of[[LON.klokke[0]-34,-428,68,340],[110,-260,166,172],[320,-260,166,172],[276,-293,44,205],[486,-350,58,262]]){const r=g.createLinearGradient(0,-88,0,y);r.addColorStop(0,rgb('#e8a040',.62*n));r.addColorStop(1,rgb('#e8a040',.26*n));g.fillStyle=r;g.fillRect(x,y,b,h)}g.restore()}
     if(n>.05){glød('gul',LON.bro.t[0],-168,40,n*.5);glød('gul',LON.bro.t[1],-168,40,n*.5);g.globalAlpha=1}
     // Bussen og drosjen kjører forbi bak leiren
-    const u=t%84,kjør=(T,x,flip)=>{if(!T||x>VX1+30||x+T.b<110)return;g.save();g.beginPath();g.rect(110,-560,VX1,480);g.clip();g.translate(flip?x+T.b:x,-80);if(flip)g.scale(-1,1);const l=lystSprite(T,E);g.drawImage(l.u,...T.mål);if(n>.05){g.globalCompositeOperation='lighter';for(const r of T.ruter){g.fillStyle=rgb('#ffdf9c',n*.45);g.fillRect(...r)}}g.restore()};
+    const u=t%84,kjør=(T,x,flip)=>{if(!T||x>VX1+30||x+T.b<110)return;g.save();g.beginPath();g.rect(130,-560,VX1,480);g.clip();g.translate(flip?x+T.b:x,-80);if(flip)g.scale(-1,1);const l=lystSprite(T,E);g.drawImage(l.u,...T.mål);if(n>.05){g.globalCompositeOperation='lighter';for(const r of T.ruter){g.fillStyle=rgb('#ffdf9c',n*.45);g.fillRect(...r)}}g.restore()};
     if(u<30)kjør(TING.buss,-320+u*62);else if(u<44)kjør(TING.drosje,VX1+30-(u-30)*98,1);else if(u<74)kjør(TING.bussV,VX1+30-(u-44)*62,1);else kjør(TING.drosje,-230+(u-74)*118);
     // Klokken går riktig, og lyser når det er mørkt
-    const[a,b,r]=LON.klokke;g.lineCap='round';g.strokeStyle=rgb(A('#23222a'));for(const[v,L,w]of[[m/720*2*pi,r*.5,2],[m/60*2*pi,r*.8,1.2]]){g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(a+sin(v)*L,b-cos(v)*L);g.stroke()}
-    if(n>.05){g.save();g.globalCompositeOperation='lighter';g.fillStyle=rgb('#ffe2a0',n*.42);g.fill(el(a,b,r,r));glød('gul',a,b,46,n*.5);g.restore();g.globalAlpha=1}},
+    tårnvisere(g,E,LON.klokke)},
   lys(g,E,n){STEDER.by.lys(g,E,n);glød('varm',688,-150,90,n*.7)},
   // Klokken slår hver hele time
   prat(vis){const m=minutt()%60;if(!HIST&&!spoler&&m<.25&&sin(t*2.6)>-.3)vis(LON.ord[NB()],LON.klokke[0],-512)}};
