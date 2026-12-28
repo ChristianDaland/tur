@@ -1,7 +1,7 @@
 # Tur
 
 En leir med bobil i skogen, der to personer og et kjæledyr lever sitt eget liv. Lyset følger klokken, solen og årstiden.
-Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene til stedet sendes med. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
+Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene til stedet sendes med. Overskriftene i nyhetene hentes fra [RSS-strømmene til NRK](https://www.nrk.no/rss/), vises uendret med lenke, og lagres ikke. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
 
 ## Filer
 
@@ -23,6 +23,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/rygg.js` | hunden på ryggen, for hver rase |
 | `tegn/klokke.js` | klokkestolpen i byene |
 | `vaer.js` | det virkelige været: henting, lys, skyer, tåke og temperatur |
+| `nyheter.js` | dagens nyheter: henting, siling, samtalen og kortet med overskriften |
 | `forteller.js` | spiller historiene |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |
@@ -50,6 +51,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
+| `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
