@@ -24,8 +24,8 @@ function vol(g,f,o={}){const{r=5,d=.5,l=.35,dark='#140c20',light='#fff2d8',drop=
   q.globalCompositeOperation='source-over';kast(L,dark,d,-r*.7*k,-r*.6*k,r*k);if(l)kast(L,light,l,r*.35*k,r*.4*k,r*.55*k);
   if(o.etter){q.globalCompositeOperation='destination-out';o.etter(q)}g.save();g.setTransform(1,0,0,1,0,0);if(drop){g.shadowColor='rgba(18,10,26,.45)';g.shadowBlur=drop*k*2;g.shadowOffsetX=drop*.6*k;g.shadowOffsetY=drop*k}g.drawImage(L,0,0);g.restore();return L}
 const atop=(l,f)=>{l.save();l.globalCompositeOperation='source-atop';f();l.restore()};
-const korn=(()=>{let c;return(l,path,a=.1,s=1)=>{if(!c){c=mk(256,256);const q=c.getContext('2d'),d=q.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=rnd()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0)}
-  l.save();l.globalCompositeOperation='source-atop';l.globalAlpha=a;l.clip(path);const p=l.createPattern(c,'repeat');p.setTransform(new DOMMatrix().scale(s));l.fillStyle=p;l.fillRect(-2000,-2000,4000,4000);l.restore()}})();
+const korn=(()=>{let c;const korn=(l,path,a=.1,s=1)=>{if(!c){const før=seed;c=mk(256,256);const q=c.getContext('2d'),d=q.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=rnd()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);seed=før}
+  l.save();l.globalCompositeOperation='source-atop';l.globalAlpha=a;l.clip(path);const p=l.createPattern(c,'repeat');p.setTransform(new DOMMatrix().scale(s));l.fillStyle=p;l.fillRect(-2000,-2000,4000,4000);l.restore()};korn.glem=()=>{c=null};return korn})();
 // Pels: korte strå som henter fargen fra det som alt er malt
 function pels(L,box,n,len,w,dir,o={}){const l=L.getContext('2d'),t=l.getTransform(),D=l.getImageData(0,0,L.width,L.height).data;l.save();l.lineCap='round';if(!o.ut)l.globalCompositeOperation='source-atop';
   for(let i=0;i<n;i++){const x=rr(box[0],box[2]),y=rr(box[1],box[3]),X=floor(t.a*x+t.e),Y=floor(t.d*y+t.f);if(X<0||Y<0||X>=L.width||Y>=L.height)continue;const j=(Y*L.width+X)*4;if(D[j+3]<200)continue;
