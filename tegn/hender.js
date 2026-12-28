@@ -1,6 +1,9 @@
 // Hender, kopp og sko
 function hånd(g,x,y,a,S,type,s=1){g.save();g.translate(x,y);g.rotate(a);g.scale(s,abs(s));vol(g,l=>{l.fillStyle=rgb(S);
     if(type==='grep'){l.fill(sm([[-4,-3],[3,-4.5],[7,-3],[7.6,3],[4,5],[-3,4]]));atop(l,()=>{for(const q of[-1.6,.6,2.8])fold(l,[[2.4,q],[7.6,q+.2]],.4,'#6a2a22',.6,.25)})}
+    // Hånd som skriver: håndbaken øverst, og fingrene krummet ned mot tastene. n er fingeren som trykker
+    else if(type[0]==='t'){const n=+type[1],F=q=>{const y=q===n?6.4:4.2;return tube([[6+q*.5,-1.6,1.7],[10.4+q*1.3,-2.6+q*.3,1.45],[13+q*1.35,.2+q*.3,1.25],[13.4+q*1.4,y,1]])};l.fill(F(2));l.fill(F(1));l.fill(sm([[-3,-2.8],[2,-3.8],[7,-3.9],[9.6,-2],[8,1.4],[4,2.8],[-3,2.8]]));l.fill(tube([[2,1.4,1.8],[6.4,3.6,1.45],[9.6,5.2,1.1]]));l.fill(F(0));
+      atop(l,()=>{for(const q of[1,2])fold(l,[[8.6+q*1.1,-3.4+q*.3],[11.6+q*1.3,-1.6+q*.3],[12.4+q*1.35,3]],.4,'#6a2a22',.6,.25);fold(l,[[3,2],[7,3.4],[9,4.4]],.4,'#6a2a22',.5,.3);blob(l,el(7.4,-2.8,1.6,.8),'#fff2dc',.3,.6)})}
     // En avslappet hånd: fingrene samlet og lett krummet, tommelen foran
     else{l.fill(tube([[2,1.6,1.9],[4.6,5.4,1.55],[5.3,9,1.25],[4.8,11.6,.95]]));l.fill(sm([[-2.7,-3],[2.7,-3],[3.3,1.5],[3.7,6],[3.3,9.6],[3.6,13],[3.2,16.4],[1.9,17.9],[.5,18.2],[-1.1,17.2],[-2.3,14.6],[-3.2,11],[-3.9,7],[-3.7,2.6]]));
       atop(l,()=>{for(const[x,y,e,z]of[[-1.9,9.6,-.6,16.4],[.1,9.2,1,17.4],[1.9,9.4,2.4,16.8]])fold(l,[[x,y],[(x+e)/2-.25,(y+z)/2],[e,z]],.38,'#6a2a22',.6,.2);fold(l,[[3.2,2.6],[3.6,6.2],[3.1,9.4]],.5,'#6a2a22',.5,.35);for(const[x,y]of[[-2.4,8.6],[-.6,8],[1.2,8.2]])blob(l,el(x,y,.8,.6),'#fff2dc',.3,.5);blob(l,el(2.4,17,.6,.8),'#fff',.25,.3)})}},{r:1.7,d:.4,l:.3,dark:'#4a1420'});g.restore()}
