@@ -1,7 +1,7 @@
 // Den store klokken i byene: en stolpe med urskive oppe til venstre. Den viser samme tid som den digitale klokken.
 // På smale skjermer reiser stolpen seg bak bilen. I Hongkong og London står de store klokketårnene der, så da er det ingen stolpe
 const UR={y:-430,r:52,fot:-50,vid:-250,
-  by:{m:'#2f5a4c',g:'#cfa64c',smal:110},oslo:{m:'#34393e',g:'#c9ccd0',smal:112},kobenhavn:{m:'#24443c',g:'#d8b050',romer:1,smal:112},hongkong:{m:'#a3302a',g:'#e0b552'},london:{m:'#22252b',g:'#cfa64c',romer:1}};
+  by:{m:'#2f5a4c',g:'#cfa64c',smal:110},oslo:{m:'#34393e',g:'#c9ccd0',smal:112},kobenhavn:{m:'#24443c',g:'#d8b050',smal:112},hongkong:{m:'#a3302a',g:'#e0b552'},london:{m:'#22252b',g:'#cfa64c'}};
 let SK=null;
 function lagUr(k,sted,vinter){SK=null;const o=UR[sted];if(!o)return;const{r}=UR,H=UR.fot-UR.y,metall=(g,f,z=3)=>vol(g,l=>{l.fillStyle=o.m;f(l)},{r:z,d:.5,l:.5}),gull=(g,f)=>vol(g,l=>{l.fillStyle=o.g;f(l)},{r:1.4,d:.4,l:.6});
   const stolpe=sprite(160,H+110,k,80,H+94,g=>{
@@ -13,7 +13,7 @@ function lagUr(k,sted,vinter){SK=null;const o=UR[sted];if(!o)return;const{r}=UR,
     gull(g,l=>{l.fill(el(0,-H,r+3.4,r+3.4));l.fill(el(0,-H-r-22,3.6,4.6))});if(vinter){vol(g,l=>{l.fillStyle='#f4f8fc';l.fill(sm([[-27,-H-r-3],[-13,-H-r-17],[0,-H-r-22],[13,-H-r-17],[27,-H-r-3],[12,-H-r-10],[0,-H-r-13],[-12,-H-r-10]]))},{r:2,d:.2,l:.3})}});
   const skive=sprite(r*2+4,r*2+4,k*1.3,r+2,r+2,g=>{const q=g.createRadialGradient(-r*.3,-r*.35,r*.1,0,0,r);q.addColorStop(0,'#fffdf4');q.addColorStop(.8,'#f6eed8');q.addColorStop(1,'#dccfae');g.fillStyle=q;g.fill(el(0,0,r,r));g.strokeStyle='#5a4a34';g.lineWidth=.7;g.stroke(el(0,0,r*.95,r*.95));g.fillStyle='#211c1c';
     for(let i=0;i<60;i++){g.save();g.rotate(i*pi/30);const tolv=i%5===0;g.fillRect(tolv?-1.1:-.4,-r*.94,tolv?2.2:.8,tolv?r*.09:r*.05);g.restore()}
-    g.textAlign='center';g.textBaseline='middle';g.font=o.romer?`600 ${r*.2}px Georgia,"Times New Roman",serif`:`700 ${r*.23}px system-ui,sans-serif`;for(let i=1;i<13;i++){const v=i*pi/6;if(o.romer){g.save();g.rotate(v);g.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],0,-r*.73);g.restore()}else g.fillText(i,sin(v)*r*.72,-cos(v)*r*.72+.6)}});
+    g.textAlign='center';g.textBaseline='middle';g.font=`700 ${r*.23}px system-ui,sans-serif`;for(let i=1;i<13;i++){const v=i*pi/6;g.fillText(i,sin(v)*r*.72,-cos(v)*r*.72+.6)}});
   SK={stolpe,skive,o}}
 // Der stolpen står på denne skjermen, eller null når det ikke er plass. Til venstre står den bare når den alltid er helt inne i bildet
 function urSted(){if(!SK)return null;const v=max(UR.vid,VX1-w/s0+UR.r+10);return v<=-172?v:SK.o.smal??null}
@@ -41,7 +41,7 @@ bilde(skive,skive.lys.u||skive.lys,x,y,r*2+4,r*2+4);
 // Klokketårnene er store, så tiden kan leses fra stolen. Tårnet er tegnet rundt sin egen skive y0, og forstørres z ganger rundt [x,y]
 function stortTårn(g,[x,y],y0,z,lys,f){g.save();g.beginPath();g.rect(x-200,-760,400,672);g.clip();g.translate(x,y);g.scale(z,z);g.translate(-x,-y0);f((X,Y,b,h)=>{const Q=y+(Y-y0)*z;if(Q+h*z<-92)lys(x+(X-x)*z,Q,b*z,h*z)});g.restore()}
 function tårnskive(g,[x,y,r]){const q=g.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);q.addColorStop(0,'#fffdf4');q.addColorStop(.8,'#f6eed8');q.addColorStop(1,'#dccfae');g.fillStyle='#3c302c';g.fill(el(x,y,r+3,r+3));g.fillStyle='#cfa64c';g.fill(el(x,y,r+1.4,r+1.4));g.fillStyle=q;g.fill(el(x,y,r,r));
-  g.save();g.translate(x,y);g.fillStyle='#211c1c';for(let i=0;i<60;i++){g.save();g.rotate(i*pi/30);const k=i%5===0;g.fillRect(k?-.8:-.3,-r*.95,k?1.6:.6,k?r*.1:r*.05);g.restore()}g.textAlign='center';g.textBaseline='middle';g.font=`600 ${r*.23}px Georgia,"Times New Roman",serif`;for(let i=1;i<13;i++){g.save();g.rotate(i*pi/6);g.fillText(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],0,-r*.71);g.restore()}g.restore();g.textBaseline='alphabetic'}
+  g.save();g.translate(x,y);g.fillStyle='#211c1c';for(let i=0;i<60;i++){g.save();g.rotate(i*pi/30);const k=i%5===0;g.fillRect(k?-.8:-.3,-r*.95,k?1.6:.6,k?r*.1:r*.05);g.restore()}g.textAlign='center';g.textBaseline='middle';g.font=`700 ${r*.25}px system-ui,sans-serif`;for(let i=1;i<13;i++){const v=i*pi/6;g.fillText(i,sin(v)*r*.72,-cos(v)*r*.72+.5)}g.restore();g.textBaseline='alphabetic'}
 // Viserne går riktig, og skiven lyser innenfra når det er mørkt
 function tårnvisere(g,E,[x,y,r]){const n=E.lampe,m=minutt();if(n>.02){g.save();g.globalAlpha=n*.92;tårnskive(g,[x,y,r]);g.globalCompositeOperation='lighter';glød('varm',x,y,r*2.4,n*.4);g.restore()}g.fillStyle=rgb(hex('#1c191c').map((v,i)=>v*lerp(E.amb[i]/255,1,n*.9)));
   for(const[v,L,b]of[[m/720*2*pi,r*.48,2.3],[m/60*2*pi,r*.76,1.5]]){g.save();g.translate(x,y);g.rotate(v);g.fill(poly([[-b,r*.16],[-b*.6,-L],[0,-L-b*1.6],[b*.6,-L],[b,r*.16]]));g.restore()}g.fill(el(x,y,2.8,2.8))}
