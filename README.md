@@ -1,7 +1,7 @@
 # Tur
 
 En leir med bobil i skogen, der to personer og et kjæledyr lever sitt eget liv. Lyset følger klokken, solen og årstiden.
-Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hentes fra eller sendes til andre nettsteder. Valg, navn og utseende lagres bare på enheten.
+Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene til stedet sendes med. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
 
 ## Filer
 
@@ -22,6 +22,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `tegn/fyret.js` | ting, stillinger og vær til historiene fra Fyret |
 | `tegn/rygg.js` | hunden på ryggen, for hver rase |
 | `tegn/klokke.js` | klokkestolpen i byene |
+| `vaer.js` | det virkelige været: henting, lys, skyer, tåke og temperatur |
 | `forteller.js` | spiller historiene |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |
@@ -48,6 +49,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Ingenting hent
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
+| `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 

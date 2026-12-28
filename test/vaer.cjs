@@ -1,0 +1,18 @@
+// Været: node test/vaer.cjs. Svarene fra værtjenesten er laget her, så testen trenger ikke nett
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');let feil=0;const sjekk=(n,v)=>{if(!v)feil++;console.log(v?'ok  ':'FEIL',n)};
+const S=http.createServer((q,r)=>{let p=R+decodeURI(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';try{const b=fs.readFileSync(p);r.setHeader('content-type',p.endsWith('.html')?'text/html':'text/javascript');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0,async()=>{const b=await chromium.launch();
+const en=async(navn,valg,svar,prøv)=>{const p=await b.newPage({viewport:{width:1000,height:700},locale:'nb-NO'}),sendt=[];p.on('pageerror',e=>{feil++;console.log('FEIL',navn,e.stack.slice(0,300))});
+  await p.route('https://api.open-meteo.com/**',r=>{sendt.push(r.request());const v=typeof svar==='function'?svar(r.request().url()):svar;return v?r.fulfill({headers:{'access-control-allow-origin':'*'},json:v}):r.abort()});
+  await p.addInitScript(v=>{if(!localStorage.getItem('tur-valg'))localStorage.setItem('tur-valg',JSON.stringify(v))},{historier:false,kjær:false,gjør:'jobb',...valg});await p.goto('http://localhost:'+S.address().port+'/');await p.waitForFunction(()=>typeof klarNå!=='undefined'&&klarNå,null,{timeout:80000});await p.waitForTimeout(3500);
+  await prøv(p,sendt,n=>v=>sjekk(navn+': '+n,v));await p.close()};
+const V=(kode,temp=5,sky=100)=>({current:{temperature_2m:temp,weather_code:kode,cloud_cover:sky,wind_speed_10m:4}}),se=p=>p.evaluate(()=>({...VNÅ,temp:$('temp').hidden?null:$('grader').textContent,ord:$('temp').getAttribute('aria-label'),akt:[A.p0.akt,A.p1.akt],regn,snør,nå}));
+await Promise.all([
+ en('regn i London',{plass:'london',sted:'Bergen'},V(65,7.6),async(p,q,s)=>{const r=await se(p),u=new URL(q[0].url());s('spør om London, én gang')(q.length===1&&u.searchParams.get('latitude')==='51.51');s('sender ingenting om brukeren')([...u.searchParams.keys()].join()==='latitude,longitude,current,wind_speed_unit'&&!q[0].headers().referer&&!q[0].headers().cookie);s('det regner, og er 8 grader')(r.regn>0&&!r.snør&&r.temp==='8°'&&/regn/.test(r.ord));s('de er under markisen')(!r.akt.some(a=>['male','foto','frisbee','gitar','slott','bål'].includes(a)));
+   await p.evaluate(()=>{$('valg').click();$('vær').click()});await p.waitForTimeout(300);const a=await se(p);s('kan skrus av')(a.temp===null&&(await p.textContent('#værnå'))==='Skrudd av.');await p.evaluate(()=>{for(let i=0;i<200;i++)draw(.05)});s('så slutter det å regne')((await se(p)).regn===0)}),
+ en('snø i skogen',{plass:'skog',sted:'Tromsø',år:'vinter'},u=>u.includes('69.65')?V(73,-6.2):null,async(p,q,s)=>{const r=await se(p);s('snø fra byen i menyen')(r.snø>0&&r.snør&&r.temp==='−6°')}),
+ en('klart i Oslo',{plass:'oslo'},V(0,-.3,0),async(p,q,s)=>{const r=await se(p);s('ingen skyer, og 0 uten minus')(r.dekke===0&&r.grå===0&&r.temp==='0°');await p.evaluate(()=>{$('t').value=1200;$('t').oninput();visVær()});s('temperaturen vises bare når tiden er nå')((await se(p)).temp===null)})]);
+await Promise.all([
+ en('uten nett',{plass:'skog'},null,async(p,q,s)=>{const r=await se(p);s('vanlig vær, uten temperatur')(r.dekke===null&&r.regn===0&&r.temp===null&&q.length===1)}),
+ en('rart svar',{plass:'by'},{current:{temperature_2m:'<b>',weather_code:null}},async(p,q,s)=>{const r=await se(p);s('blir ikke brukt')(r.temp===null&&r.dekke===null)}),
+ en('Mars',{plass:'mars'},V(65),async(p,q,s)=>{const r=await se(p);s('spøkevarsel uten å spørre nettet')(q.length===0&&r.temp==='−63°'&&r.regn===0)})]);
+console.log(feil?feil+' feil':'Alt i orden');await b.close();S.close();process.exitCode=feil?1:0});

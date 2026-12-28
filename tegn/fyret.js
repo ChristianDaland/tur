@@ -26,8 +26,8 @@ const ryggStill=(t,vink)=>{const a=HIST?.r.a;return{...HUNDSTILL.sitte(t),rygg:t
 // De som sover, sender opp noen z-er
 function tegnZ(q,x,y,snork){q.font='700 15px system-ui';q.lineWidth=3;q.lineJoin='round';for(let i=0;i<3;i++){const f=(t*.3+i/3)%1;q.globalAlpha=sin(f*pi)*.9;q.strokeStyle='rgba(24,34,52,.7)';q.fillStyle='#e8edff';const X=x+f*22+sin(f*7)*4,Y=y-f*44,s=snork?'Krr':'z';q.strokeText(s,X,Y);q.fillText(s,X,Y)}q.globalAlpha=1}
 // Regnet ebber ut av seg selv når historien er over eller blir stoppet. Om vinteren snør det i stedet
-let regn=0;function tegnRegn(q,dt,s){const mål=HIST?.regn?1:0;regn=mål>regn?min(mål,regn+dt/1.6):max(mål,regn-dt/1.8);if(regn<=0||REISE||påVei())return;
-  q.save();q.globalAlpha=1;q.fillStyle=`rgba(52,66,86,${.3*regn})`;q.fillRect(0,0,w,h);const snø=L.år==='vinter'||L.sted==='nordpol',n=(snø?150:210)*regn*min(1.5,max(.6,w/900));
+let regn=0,snør=false;function tegnRegn(q,dt,s){const hist=HIST&&(HIST.n==='radioen'||HIST.regn),mål=hist?HIST.regn?1:0:max(VNÅ.regn,VNÅ.snø);if(mål>0||hist)snør=hist?L.år==='vinter'||L.sted==='nordpol':VNÅ.snø>VNÅ.regn;regn=mål>regn?min(mål,regn+dt/1.6):max(mål,regn-dt/1.8);if(regn<=0||REISE||påVei())return;
+  q.save();q.globalAlpha=1;q.fillStyle=`rgba(52,66,86,${(HIST?.regn?.3:.1)*regn})`;q.fillRect(0,0,w,h);const snø=snør,n=(snø?HIST?.regn?150:260:210)*regn*min(1.5,max(.6,w/900));
   if(snø){q.fillStyle='rgba(250,252,255,.9)';for(let i=0;i<n;i++){const f=.35+hash(i,5)*.65,y=(hash(i,2)*h+t*(70+90*f))%(h+20)-10,x=((hash(i,1)*(w+60)+sin(t*1.3+i)*14-KAM.x*s*.2)%(w+60)+w+60)%(w+60)-30;q.beginPath();q.arc(x,y,1.1+f*1.9,0,2*pi);q.fill()}}
   else{q.lineCap='round';for(const[a,b,W]of[[0,.5,.8],[.5,1,1.3]]){q.strokeStyle=`rgba(214,228,242,${.34+b*.22})`;q.lineWidth=W;q.beginPath();for(let i=floor(n*a);i<n*b;i++){const L0=12+hash(i,3)*14*(b+.3),y=(hash(i,2)*(h+60)+t*(620+260*b))%(h+60)-30,x=((hash(i,1)*(w+80)-y*.12-KAM.x*s*.2)%(w+80)+w+80)%(w+80)-40;q.moveTo(x,y);q.lineTo(x-L0*.14,y+L0)}q.stroke()}}
   q.restore()}

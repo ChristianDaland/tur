@@ -27,6 +27,7 @@ function tegnUr(g,E){const x=urSted();if(x===null||!SET.klokke)return;const{stol
   // Stolpen er delt over foten, så den kan kortes inn
   {const c=stolpe.lys.u||stolpe.lys,H=UR.fot-UR.y+110,p=c.height/H,kutt=stolpe.oy-132,X=x-stolpe.ox,Y=UR.fot-stolpe.oy;g.drawImage(c,0,0,c.width,(kutt-ned)*p,X,Y+ned,160,kutt-ned);g.drawImage(c,0,kutt*p,c.width,c.height-kutt*p,X,Y+kutt,160,H-kutt)}
 bilde(skive,skive.lys.u||skive.lys,x,y,r*2+4,r*2+4);
+  tegnSkilt(g,x,y+r+46,E);
   // Skiven lyser innenfra når det blir mørkt
   if(n>.02){g.globalAlpha=n*.92;skive.sett(g,x,y);g.globalCompositeOperation='lighter';glød('varm',x,y,r*2.5,n*.42);g.globalCompositeOperation='source-over';g.globalAlpha=1}
   const viser=(v,L,b,b2,hale,f)=>{g.save();g.translate(x,y);g.rotate(v);g.fillStyle=rgb(f);g.fill(poly([[-b,hale],[-b2,-L],[0,-L-b*1.6],[b2,-L],[b,hale]]));g.restore()},sort=A('#1c191c');
