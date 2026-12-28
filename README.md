@@ -36,6 +36,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/hongkong.js` | Hongkong: skyskraperne, neonskiltene, trikken, løven og flyet på reisen |
 | `tegn/london.js` | London: broen, klokketårnet, hjulet, bussen, vakten og toget under havet |
 | `reise.js` | reisen: pakke, kjøre, tunnel, ferge, isbryter eller rakett og rigge opp |
+| `maane.js` | månen slik den ser ut fra stedet der enheten er: fase, helning, flekker og plass på himmelen |
 | `last.js` | henter alle filene i rekkefølge, og prøver igjen når en fil ikke kommer fram |
 | `ord.js` | all tekst på norsk og engelsk |
 | `meny.js` | menyen og avatar-generatoren |
@@ -53,6 +54,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |
+| `test/maane.cjs` | månen, mot fasit fra astronomiprogrammet PyEphem |
 | `test/posisjon.cjs` | at været og de lokale nyhetene følger enheten |
 | `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
