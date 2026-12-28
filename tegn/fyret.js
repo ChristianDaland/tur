@@ -6,7 +6,7 @@ const lagFyrting=k=>{const bok=(g,F)=>vol(g,l=>{l.fillStyle='#f3ecda';l.fill(pol
   TING.radio=sprite(36,44,k,18,40,g=>{g.lineWidth=.9;g.strokeStyle='#8a9096';g.stroke(ln([[9,-19],[15,-37]]));vol(g,l=>{l.fillStyle='#c8553a';l.fill(rect(-14,-20,28,20,3));l.fillStyle='#efe4cc';l.fill(rect(-11.6,-17.6,14,15,1.6));l.fillStyle='#2b2f34';l.fill(el(8.4,-6.6,3,3));l.fillStyle='#f3d58a';l.fill(rect(4.6,-17,7.6,4,.8));atop(l,()=>{for(let y=-16;y<-3;y+=2.1)fold(l,[[-11,y],[2,y]],.7,'#5a4632',.6,.2)})},{r:2,d:.4,l:.4})})};
 Object.assign(SETE,{lese:50,sovne:50,sitteTa:50,klø:0,kløSov:0});
 // Setter seg lavere når hunden er liten. Hendene styres av hvor magen er, i bevegelse.js
-const KLØ=t=>({vis:'side',h:[-10,-47],l:.4+sin(t*3)*.02,n:[38+sin(t*7)*6,-36],f:[46+sin(t*7+2.4)*5,-37],fn:[-46,-15.6],ff:[-40,-15.6],tå:[1.1,1.1],u:'latter'});
+const KLØ=t=>({vis:'side',h:[-12,-41],l:.52+sin(t*3)*.02,n:[38+sin(t*7)*6,-36],f:[46+sin(t*7+2.4)*5,-37],fn:[-46,-15.6],ff:[-40,-15.6],tå:[1.1,1.1],u:'latter'});
 Object.assign(STILL,{
   ringe:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:-.02,n:[13,-152],f:[13+sin(t*2.6)*2,-94],fn:[-7,-9],ff:[9,-9],hn:'mobil'}),
   mobilOpp:t=>({vis:'side',h:[0,-90],l:-.04,n:[22+sin(t*1.7)*5,-186],f:[10,-88],fn:[-7,-12],ff:[9,-9],tå:[.3,0],hn:'mobil',hr:-.24,u:'undring'}),
