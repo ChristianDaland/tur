@@ -15,11 +15,13 @@ function forhåndsvis(){clearTimeout(forsink);forsink=setTimeout(()=>{const a=SE
 function rediger(i){redNr=i;$('hoved').hidden=true;$('rediger').hidden=false;$('panel').scrollTop=0;skjema();$('tilbake').focus()}
 // Kroppen velges som klesstørrelser. Verdiene er de gamle, så lagrede figurer og koder virker som før
 const STR={slank:'S',vanlig:'M',kraftig:'L',stor:'XL'};
+// Alderen velges i intervaller, i stigende rekkefølge (nye verdier ligger sist i AV på grunn av koden)
+const ALDER={ung:'18–29',trettiåra:'30–39',voksen:'40–49',eldre:'50–59',sekstiåra:'60–69',syttiåra:'70+'};
 function skjema(){const a=SET.avatarer[redNr],f=$('felt');$('prøve').setAttribute('aria-label',a.navn||verdi(a.kjønn));
   const endret=()=>{husk();forhåndsvis();endretFolk=true},rader=[lag('div',{className:'rad'},lag('label',{for:'navn',textContent:O.navn}),lag('input',{id:'navn',maxLength:14,value:a.navn,autocomplete:'off',spellcheck:false,oninput:e=>{a.navn=rensNavn(e.target.value);endret()}}))];
   for(const k of REKKE){if(k==='skjerffarge'&&a.skjerf==='ingen'||k==='skjegg'&&a.kjønn!=='mann'||k==='alder'&&['gutt','jente'].includes(a.kjønn)||k==='plaggfarge'&&a.plagg==='ingen')continue;
     if(FARGER.includes(k))rader.push(lag('fieldset',{},lag('legend',{textContent:O.felt[k]}),...AV[k].map((v,n)=>{const b=lag('button',{type:'button',className:'farge','aria-pressed':a[k]===v,'aria-label':O.felt[k]+' '+(n+1),onclick:()=>{a[k]=v;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);endret()}});b.style.background=v;return b})));
-    else{const s=lag('select',{id:'a-'+k},...AV[k].filter(v=>!(k==='frisyre'&&v==='skallet'&&a.kjønn!=='mann')).map(v=>new Option(k==='bygning'?STR[v]:verdi(v),v)));s.value=a[k];s.onchange=()=>{a[k]=s.value;if(k==='kjønn'){if(a.kjønn!=='mann'&&a.frisyre==='skallet')a.frisyre='kort'}endret();if(k==='kjønn'||k==='plagg'||k==='skjerf'){skjema();$('a-'+k).focus()}};rader.push(lag('div',{className:'rad'},lag('label',{for:'a-'+k,textContent:O.felt[k]}),s))}}
+    else{const s=lag('select',{id:'a-'+k},...(k==='alder'?Object.keys(ALDER):AV[k]).filter(v=>!(k==='frisyre'&&v==='skallet'&&a.kjønn!=='mann')).map(v=>new Option(k==='bygning'?STR[v]:k==='alder'?ALDER[v]:verdi(v),v)));s.value=a[k];s.onchange=()=>{a[k]=s.value;if(k==='kjønn'){if(a.kjønn!=='mann'&&a.frisyre==='skallet')a.frisyre='kort'}endret();if(k==='kjønn'||k==='plagg'||k==='skjerf'){skjema();$('a-'+k).focus()}};rader.push(lag('div',{className:'rad'},lag('label',{for:'a-'+k,textContent:O.felt[k]}),s))}}
   f.replaceChildren(...rader);forhåndsvis()}
 let endretFolk=false;function lukkRediger(){$('rediger').hidden=true;$('hoved').hidden=false;tegnHvem();if(endretFolk){endretFolk=false;if(SET.med.includes(redNr))byggFolk()}}
 const valgliste=(id,l)=>{const e=$(id);e.replaceChildren(...l.map(([v,n])=>new Option(n,v)));e.value=SET[id]};
