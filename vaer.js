@@ -1,13 +1,14 @@
 // Været i leiren er det virkelige været på stedet, hentet fra Open-Meteo. Bare koordinatene til stedet sendes, aldri noe om den som bruker appen.
-// Skogen, stranden og byen har været fra byen som er valgt i menyen. Får vi ikke hentet noe, ser leiren ut som på en vanlig fin dag
+// Vanligvis er det været der enheten er (posisjon.js). Er en by valgt i menyen, har skogen, stranden og byen været derfra, og de andre stedene sitt eget. Får vi ikke hentet noe, ser leiren ut som på en vanlig fin dag
 if(typeof SET.vær!=='boolean')SET.vær=true;
 const VÆRSTED={oslo:BYER.Oslo,kobenhavn:BYER.København,hongkong:[22.3,114.17],london:[51.51,-.13],sydhav:[-17.53,-149.57],nordpol:[78.22,15.65]};
 const FERSK=20*6e4,GAMMELT=180*6e4,VDATA={};let vHenter=false,vPrøv=0,vFeil=0;
-const værNøkkel=p=>ROM(p)?null:VÆRSTED[p]?p:SET.sted,værPos=n=>VÆRSTED[n]||BYER[n];
+// 'her' er der enheten er. Får vi ikke vite det, brukes stedet i leiren, eller Oslo
+const værNøkkel=p=>ROM(p)?null:brukerHer()&&(POS||posStatus!=='nei')?'her':VÆRSTED[p]?p:brukerHer()?'Oslo':SET.sted,værPos=n=>n==='her'?POS&&[POS.la,POS.lo]:VÆRSTED[n]||BYER[n];
 const gyldigVær=v=>v&&['tid','temp','kode','sky','vind'].every(k=>Number.isFinite(v[k]))&&v.tid<=Date.now()+6e4&&abs(v.temp)<80;
 for(const[n,v]of Object.entries(les('tur-vær',{})||{}))if(værPos(n)&&gyldigVær(v))VDATA[n]=v;
 // Kalles jevnlig, og henter bare når det trengs
-async function hentVær(){const n=værNøkkel(SET.plass);if(!SET.vær||!n||vHenter||document.hidden||VDATA[n]&&Date.now()-VDATA[n].tid<FERSK||Date.now()<vPrøv)return;vHenter=true;
+async function hentVær(){const n=værNøkkel(SET.plass);if(!SET.vær||!n||!værPos(n)||n==='her'&&(!posStatus||posStatus==='venter')||vHenter||document.hidden||VDATA[n]&&Date.now()-VDATA[n].tid<FERSK||Date.now()<vPrøv)return;vHenter=true;
   const stopp=new AbortController,ur=setTimeout(()=>stopp.abort(),12000);
   try{const[a,b]=værPos(n),r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a}&longitude=${b}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m&wind_speed_unit=ms`,{credentials:'omit',signal:stopp.signal});if(!r.ok)throw 0;const c=(await r.json()).current,v={tid:Date.now(),temp:c.temperature_2m,kode:c.weather_code,sky:c.cloud_cover,vind:c.wind_speed_10m};if(!gyldigVær(v))throw 0;
     VDATA[n]=v;vFeil=0;vPrøv=0;try{localStorage.setItem('tur-vær',JSON.stringify(VDATA))}catch{}}
@@ -42,6 +43,6 @@ const grader=v=>{const n=Math.round(v)||0;return(n<0?'−':'')+abs(n)+'°'};
 const tempNå=()=>klarNå&&!REISE&&offset===null?været(L.sted):null;let vSist='';
 function tegnSkilt(q,x,y,E){const v=tempNå();if(!v)return;q.save();q.translate(x,y);q.fillStyle=rgb(hex(SK.o.g).map((c,i)=>c*E.amb[i]/255));q.fill(rect(-36,-15,72,30,6));const n=E.lampe;q.fillStyle=rgb([252,246,230].map((c,i)=>c*lerp(E.amb[i]/255,1,n*.9)));q.fill(rect(-33.6,-12.6,67.2,25.2,4.4));q.translate(-19,-.5);værtegn(q,v.type,LYS.dag<.3,false,.72);q.translate(19,.5);q.fillStyle='#211c1c';q.font='700 20px system-ui,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(grader(v.temp),12,1.2,42);q.restore()}
 function visVær(){const v=tempNå(),e=$('temp'),natt=LYS.dag<.3,n=v?[v.type,grader(v.temp),natt,document.documentElement.lang].join():'';e.hidden=!v;if(n!==vSist){vSist=n;if(v){const c=$('tegn'),q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,96,96);q.translate(46,44);værtegn(q,v.type,natt,true,2.5);$('grader').textContent=grader(v.temp);e.setAttribute('aria-label',grader(v.temp)+', '+O.vær[v.type])}}if(!$('panel').hidden)værlinje()}
-function værlinje(){const p=SET.plass,v=været(p),n=værNøkkel(p);$('værnå').textContent=!SET.vær?O.værAv:!v?O.værVent:ROM(p)?O.vær[v.type+'Lang'].replace('{}',grader(v.temp)):`${VÆRSTED[p]?O.steder[p]:n}: ${grader(v.temp)}, ${O.vær[v.type]}.`}
+function værlinje(){const p=SET.plass,v=været(p),n=værNøkkel(p);$('værnå').textContent=!SET.vær?O.værAv:!v?posStatus==='venter'?O.pos.venter:O.værVent:ROM(p)?O.vær[v.type+'Lang'].replace('{}',grader(v.temp)):`${n==='her'?nærmest()?O.pos.nær.replace('{}',nærmest().navn):O.pos.her:VÆRSTED[p]?O.steder[p]:n}: ${grader(v.temp)}, ${O.vær[v.type]}.`+(brukerHer()&&posStatus==='nei'?' '+O.pos.nei:'')}
 $('vær').checked=SET.vær;$('vær').onchange=()=>{SET.vær=$('vær').checked;husk();vPrøv=0;hentVær();visVær()};
 setInterval(()=>{hentVær();visVær()},3000);document.addEventListener('visibilitychange',hentVær);hentVær();
