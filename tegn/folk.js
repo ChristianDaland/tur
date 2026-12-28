@@ -7,13 +7,15 @@ const lokker=(l,H,P,r=5.4)=>{for(const[x,y]of P){l.fillStyle=rgb(tone(H,rr(.5,.8
 // Langt, bølgete hår: massen bak, og lokkene som faller foran skuldrene
 const bølge=(y,f)=>sin(y*.075+f)*3.6*min(1,max(0,y+30)/60);
 function bølgelag(g,H,sider,n,E,ut=0){vol(g,l=>{for(const s of sider){
-    const kant=y=>{const v=(y+34)/(E+34),t=kl(0,.42,v),b=kl(.66,1.04,v);let u,w;if(s){u=lerp(39,31+ut,t);w=39+4*t+9*sin(min(1,v)*pi*.62);const m=lerp(u,w,.45);u=lerp(u,m,b*.8);w=lerp(w,m,b*.8)}else{w=27+20*sin(min(1,v)*pi*.6)-14*b;u=-w}return[u*(s||1),w*(s||1)]};
+    const kant=y=>{const v=(y+34)/(E+34),t=kl(0,.42,v),b=kl(.66,1.04,v);let u,w;if(s){u=lerp(34,31+ut,t);w=35+8*t+9*sin(min(1,v)*pi*.62);const m=lerp(u,w,.45);u=lerp(u,m,b*.8);w=lerp(w,m,b*.8)}else{w=27+20*sin(min(1,v)*pi*.6)-14*b;u=-w}return[u*(s||1),w*(s||1)]};
     const a=[],b=[];for(let y=-34;y<=E-6;y+=8){const[u,w]=kant(y);a.push([u+bølge(y,s),y]);b.push([w+bølge(y,s+.6),y])}l.fillStyle=rgb(tone(H,.62));l.fill(sm([...a,...b.reverse()]));
     for(let i=0;i<n;i++){const k=rr(-.04,1.04),f=rnd()*1.3+s,e=rr(.66,1.02),t=rnd(),c=t<.45?tone(H,rr(.5,.92)):mix(H,'#fff2d6',rr(.05,.5)),y0=s?rr(-34,-6):-30;l.strokeStyle=rgb(c,rr(.45,.9));l.lineWidth=rr(.4,1.05);l.beginPath();for(let y=y0;y<=E*e;y+=6){const[u,w]=kant(y);l.lineTo(lerp(u,w,k)+bølge(y,f),y)}l.stroke()}}},{r:6,d:.42,l:.16,drop:sider[0]?1:0})}
 function forlokker(g,A){if(A.frisyre!=='bølger')return;const[f0]=FORM[A.form]||FORM.oval;g.save();g.scale(f0*(1+((A.bredde||1)-1.1)*.2),1);bølgelag(g,A.hår,[-1,1],520,106);g.restore()}
 function hårBak(g,A,side){const H=A.hår,F=A.frisyre;if(F==='bølger')bølgelag(g,H,[0],700,96);
   if(F==='lang')hårMasse(g,H,66);if(F==='bob')hårMasse(g,H,38,1.03);
   if(F==='hestehale'){const x=side?-1:1;vol(g,l=>{l.fillStyle=rgb(tone(H,.6));l.fill(tube([[x*26,-38,8],[x*44,-34,9],[x*52,-8,10],[x*47,24,7],[x*49,44,2]]));strå(l,[[x*26,-44],[x*46,-44],[x*61,-10],[x*54,24],[x*50,46]],[[x*26,-32],[x*40,-24],[x*42,-4],[x*41,24],[x*48,46]],260,H,.75,1.5);l.fillStyle='#b9483a';l.fill(el(x*33,-37,3.4,8))},{r:5,d:.5,l:.2})}
+  // I halvprofil ses bakhodet bak øret
+  if(side&&['kort','bustete','lugg','hestehale','fletter'].includes(F))vol(g,l=>{const p=sm([[-16,-52],[-32,-44],[-41,-26],[-42,-6],[-38,10],[-31,20],[-22,14],[-20,-20]]);l.fillStyle=rgb(tone(H,.62));l.fill(p);strå(l,[[-22,-50],[-38,-34],[-42,-8],[-34,18]],[[-16,-44],[-24,-28],[-26,-6],[-24,16]],260,H,.7,1.4)},{r:5,d:.45,l:.15});
   if(F==='krøller')vol(g,l=>{const P=[];for(let i=0;i<130;i++){const a=rnd()*6.3,q=sqrt(rnd());P.push([cos(a)*q*43,-8+sin(a)*q*46])}lokker(l,tone(H,.75),P.filter(p=>p[1]<34),7)},{r:8,d:.5,l:.12})}
 function hårForan(g,A,T,side){const H=A.hår,F=A.frisyre,p=T-6;
   const gardin=(E,b=1)=>vol(g,l=>{for(const s of[-1,1]){l.fillStyle=rgb(tone(H,.72));l.fill(sm(s<0?[[p,-55],[-22,-53],[-37,-34],[-41*b,-4],[-43*b,E*.5],[-39*b,E-6],[-30,E],[-27,E*.7],[-31,E*.3],[-32,-6],[-26,-26],[p-3,-43]]:[[p,-55],[18,-55],[36,-38],[41*b,-6],[43*b,E*.5],[39*b,E-6],[30,E],[27,E*.7],[32,E*.3],[33,-6],[28,-24],[14,-36],[p+2,-44]]));
@@ -56,7 +58,7 @@ function ansikt(g,A){
   // Barn har større øyne, lavere ansikt og høyere panne
   const Øy=barn?4:-3,Øs=barn?1.2:1,Ny=barn?5:0,Ns=(barn?.78:1)*({liten:.82,stor:1.2}[A.nese]||1),M=barn?34:32.6;
   g.save();g.scale(fx,1);if(!A.skjultHår)hårBak(g,A,side);
-  vol(g,l=>{const n=(barn?13:dame?14:19)*(1+fyll*.5);l.fillStyle=rgb(S);l.fill(poly([[-n,28],[-n,62],[-n-9,80],[n+9,80],[n,62],[n,28]]));atop(l,()=>{blob(l,el(4,43,30,17),mørk,.75,6)})},{r:8,d:.45,l:.2});
+  vol(g,l=>{const n=(barn?13:dame?14:19)*(1+fyll*.5);l.fillStyle=rgb(S);l.fill(poly([[-n,28],[-n,62],[-n-9,80],...(side?[[n-15,79],[n-6,72],[n-1,64]]:[[n+9,80],[n,62]]),[n,28]]));atop(l,()=>{blob(l,el(4,43,30,17),mørk,.75,6)})},{r:8,d:.45,l:.2});
   for(const s of side?[]:[-1,1])vol(g,l=>{const y=barn?4:0;l.fillStyle=rgb(mix(S,'#c8543c',.12));l.fill(sm([[s*31,-7+y],[s*37,-10+y],[s*39.5,-3+y],[s*37.5,7+y],[s*33,14+y],[s*30,10+y]]));atop(l,()=>fold(l,[[s*33,-4+y],[s*36.6,-5+y],[s*36,4+y],[s*33.5,8+y]],1.6,mørk,.6))},{r:2.4,d:.4,l:.3});
   const hode=spegl([[0,-50],[17,-47],[29,-34],[33.5,-14],[barn?34:33,barn?10:6],[J[0]+4,barn?25:21],[J[0]-2,(barn?37:35)+jh],[J[1]-3,(barn?46:46.5)+jh],[0,(barn?49.5:51)+jh]]);
   const nese=f=>l=>{l.save();l.translate(T,14+Ny);l.scale(Ns,Ns);l.translate(-T,-14);f(l);l.restore()};

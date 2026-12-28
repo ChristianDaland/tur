@@ -22,8 +22,8 @@ function kanskjeKjært(){if(!nå||nesteKjær===null)nesteKjær=t+rand(45,80);if(
 STILL.hånd=t=>({vis:'bak',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-20,-88],f:[20,-88],fn:[-9.5,-9],ff:[9.5,-9]});
 STILL.nær=STILL.kyss=t=>({vis:'side',profil:1,h:[0,-90+sin(t*1.5)*.2],l:.01,n:[18,-100],f:[20,-100],fn:[-6,-9],ff:[7,-9]});
 // Hånd i hånd: hendene møtes midt mellom skuldrene, så høyt at begge når ned til den andre
-function grep(a,o,side){const G={},my=(a.y+o.y)/2,f=fs(my);let y=1e9;for(const[p,q]of[[a,o],[o,a]]){const D=PERS[p.n],z=fs(p.y)*p.sk,u=p.x<q.x?1:-1,l=u*p.dir,k=side?p===HIST.r.b?'f':'n':l>0?'f':'n',s=(side?k==='n'?-5:9:k==='n'?-15.4:15.4)*D.bs;G[p.n]={k,u,z,g:4.6*f*min(a.sk,o.sk),x:p.x+s*z*p.dir,ut:side?0:(k==='n'?-19:19)*max(0,D.b-.95)}}
-  G.x=(G[a.n].x+G[o.n].x)/2;for(const p of[a,o]){const q=G[p.n],L=(OVER+UNDER)*.97,dx=min(L*.8,abs(G.x-q.u*q.g-q.x)/q.z);y=min(y,p.y-(136-sqrt(L*L-dx*dx))*q.z)}G.y=min(y,my-86*f*min(a.sk,o.sk));return G}
+function grep(a,o,side){const G={},my=(a.y+o.y)/2,f=fs(my);let y=1e9;for(const[p,q]of[[a,o],[o,a]]){const D=PERS[p.n],z=fs(p.y)*p.sk,u=p.x<q.x?1:-1,l=u*p.dir,k=side?p===HIST.r.b?'f':'n':l>0?'f':'n',s=skulderX(D,side,k==='n');G[p.n]={k,u,z,g:4.6*f*min(a.sk,o.sk),x:p.x+s*z*p.dir,ut:side?0:(k==='n'?-19:19)*max(0,D.b-.95)}}
+  G.x=(G[a.n].x+G[o.n].x)/2;for(const p of[a,o]){const q=G[p.n],L=(OVER+UNDER)*.97,dx=min(L*.8,abs(G.x-q.u*q.g-q.x)/q.z);y=min(y,p.y-(-SKULDER.y-sqrt(L*L-dx*dx))*q.z)}G.y=min(y,my-86*f*min(a.sk,o.sk));return G}
 // Hendene skal møtes (fingrene griper om hverandre), så de regnes ut fra hvor den andre står
 function kjærStill(a,P){const o=a===HIST.r.a?HIST.r.b:HIST.r.a,z=fs(a.y)*a.sk,lok=(X,Y)=>[(X-a.x)/z*a.dir,(Y-a.y)/z],mx=(a.x+o.x)/2,my=(a.y+o.y)/2,f=fs(my),lav=min(a.sk,o.sk),dx=abs(a.x-o.x);if(P.mot||dx>150)return P;
   if(a.still==='hånd'&&o.still==='hånd'){const G=grep(a,o,P.vis==='side'),q=G[a.n];P[q.k]=lok(G.x-q.u*q.g,G.y);P[q.k][0]-=q.ut;P['v'+q.k]=-q.u*a.dir*.95;return P}
