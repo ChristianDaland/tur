@@ -11,9 +11,9 @@ const KJÆRE={
     start:{a:{til:[x,112],dir:1,still:'stå'},b:{til:[x+d+44,112],dir:-1,still:'stå'},d:{til:[x+d+190,126],dir:-1,gjør:'sitte'}},
     steg:[{sek:.5,se:'b'},{b:{til:[x+d,112],dir:-1,still:'nær',fart:70},a:{still:'nær'},se:'b'},{sek:1.6,se:'b'},{skjer:'kyss',a:{still:'kyss'},b:{still:'kyss'},sek:2.8,se:'b'},{a:{still:'nær'},b:{still:'nær'},d:{gjør:'stå'},sek:2,se:'b'}]}},
   hånd(){const d=18+36*(PERS.p0.A.bredde+PERS.p1.A.bredde);return{
-    start:{a:{til:[62,108],dir:-1,still:'stå'},b:{til:[62+d,114],dir:-1,still:'stå'},d:{til:[210+d,128],dir:-1,gjør:'sitte'}},
-    steg:[{a:{still:'hånd'},b:{still:'hånd'},sek:.9,se:'b'},{a:{til:[-140,108],dir:1,fart:62},b:{til:[d-140,114],dir:1,fart:62},d:{til:[d-20,128],dir:-1,fart:66,gjør:'sitte'},se:'b'},{sek:6,se:'b'},
-      {a:{til:[62,108],dir:1,fart:62},b:{til:[62+d,114],dir:1,fart:62},d:{til:[200+d,128],dir:1,fart:76,gjør:'sitte'},se:'b'},{sek:1.2,se:'b'}]}}};
+    start:{a:{til:[62,117],dir:-1,still:'stå'},b:{til:[62+d,119],dir:-1,still:'stå'},d:{til:[210+d,128],dir:-1,gjør:'sitte'}},
+    steg:[{a:{still:'hånd'},b:{still:'hånd'},sek:.9,se:'b'},{a:{til:[-140,117],dir:1,fart:62},b:{til:[d-140,119],dir:1,fart:62},d:{til:[d-20,128],dir:-1,fart:66,gjør:'sitte'},se:'b'},{sek:6,se:'b'},
+      {a:{til:[62,117],dir:1,fart:62},b:{til:[62+d,119],dir:1,fart:62},d:{til:[200+d,128],dir:1,fart:76,gjør:'sitte'},se:'b'},{sek:1.2,se:'b'}]}}};
 function startKjært(n){if(!KJÆRE[n]||!klarNå||REISE||HIST||!erPar()||n==='kyss'&&ROM(L.sted))return false;
   begynn('',KJÆRE[n](),{a:mannen(),b:damen(),d:A.dyr});HIST.kjær=n;forrigeKjær=n;return true}
 // Første gang etter et minutt (også når de kommer fram til et nytt sted), og siden med noen minutter imellom
@@ -22,7 +22,7 @@ function kanskjeKjært(){if(!nå||nesteKjær===null)nesteKjær=t+rand(45,80);if(
 STILL.hånd=t=>({vis:'bak',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-20,-88],f:[20,-88],fn:[-9.5,-9],ff:[9.5,-9]});
 STILL.nær=STILL.kyss=t=>({vis:'side',profil:1,h:[0,-90+sin(t*1.5)*.2],l:.01,n:[18,-100],f:[20,-100],fn:[-6,-9],ff:[7,-9]});
 // Hånd i hånd: hendene møtes midt mellom skuldrene, så høyt at begge når ned til den andre
-function grep(a,o,side){const G={},my=(a.y+o.y)/2,f=fs(my);let y=1e9;for(const[p,q]of[[a,o],[o,a]]){const D=PERS[p.n],z=fs(p.y)*p.sk,u=p.x<q.x?1:-1,l=u*p.dir,k=side?p.y>q.y?'f':'n':l>0?'f':'n',s=(side?k==='n'?-5:9:k==='n'?-15.4:15.4)*D.bs;G[p.n]={k,u,z,g:4.6*f*min(a.sk,o.sk),x:p.x+s*z*p.dir,ut:side?0:(k==='n'?-19:19)*max(0,D.b-.95)}}
+function grep(a,o,side){const G={},my=(a.y+o.y)/2,f=fs(my);let y=1e9;for(const[p,q]of[[a,o],[o,a]]){const D=PERS[p.n],z=fs(p.y)*p.sk,u=p.x<q.x?1:-1,l=u*p.dir,k=side?p===HIST.r.b?'f':'n':l>0?'f':'n',s=(side?k==='n'?-5:9:k==='n'?-15.4:15.4)*D.bs;G[p.n]={k,u,z,g:4.6*f*min(a.sk,o.sk),x:p.x+s*z*p.dir,ut:side?0:(k==='n'?-19:19)*max(0,D.b-.95)}}
   G.x=(G[a.n].x+G[o.n].x)/2;for(const p of[a,o]){const q=G[p.n],L=(OVER+UNDER)*.97,dx=min(L*.8,abs(G.x-q.u*q.g-q.x)/q.z);y=min(y,p.y-(136-sqrt(L*L-dx*dx))*q.z)}G.y=min(y,my-86*f*min(a.sk,o.sk));return G}
 // Hendene skal møtes (fingrene griper om hverandre), så de regnes ut fra hvor den andre står
 function kjærStill(a,P){const o=a===HIST.r.a?HIST.r.b:HIST.r.a,z=fs(a.y)*a.sk,lok=(X,Y)=>[(X-a.x)/z*a.dir,(Y-a.y)/z],mx=(a.x+o.x)/2,my=(a.y+o.y)/2,f=fs(my),lav=min(a.sk,o.sk),dx=abs(a.x-o.x);if(P.mot||dx>150)return P;
