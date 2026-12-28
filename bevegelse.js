@@ -40,8 +40,8 @@ function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,dt=min(.1,max(0,t-(SIST[a.
   const N=a.går?'gå':a.akt==='frisbee'?FRSTILL[F0]||'stå':STILL[a.still]?a.still:'stå',G=(ux,uy)=>gange((a.c||0)+a.i*.3,ux,uy,a.uv?.[2],a.uv?.[3]??1);let P,mel=0;
   if(a.nede&&a.vei?.length&&!a.går){const u=a.reis?min(1,(t-a.reis)/REIS):0;if(a.nede.s){P=sittMellom(a.sittP||STILL.sitteKopp(t),1-u);mel=1}else P=STÅR.side(t)}
   else{P=N==='gå'?G(...(a.uv||[1,0])):STILL[N](t+Å,PERS[a.n]);if(!a.går&&(N==='bøye'||N==='ta')){const d=a.fr?.disk,M=N==='ta'?diskIMunn(A.dyr):d&&diskSted(d),z=fs(a.y)*a.sk;if(M)P=STILL.strekk(max(18,min(52,(M[0]-a.x)*a.dir/z-7)),(N==='ta'?M[1]:M[1]-M[2]-1)/z-a.y/z)}if(N==='sitteTa'){const M=diskIMunn(A.dyr),z=fs(a.y)*a.sk;P.n=[max(26,min(50,(M[0]-a.x)*a.dir/z-5)),max(-78,min(-34,(M[1]-a.y)/z))]}if(/^klø/.test(N)&&HUND.rygg){
-      // Hendene finner magen, uansett hvor stor hunden og den som klør er
-      const d=A.dyr,z=fs(a.y)*a.sk,f=fs(d.y)*HUND.cm,X=((d.x-d.dir*4*f-a.x)*a.dir)/z,Y=(d.y+HUND.rygg.o.kropp[4][1]*f-a.y)/z-1,T=t*(N==='klø'?7:3.1);P.n=[max(20,min(46,X-3))+sin(T)*5,Y];P.f=[max(24,min(52,X+6))+sin(T+2.4)*4.4,Y-1]}
+      // Fingrene klør oppå magen, uansett hvor stor hunden og den som klør er. Den bakerste armen tegnes før hunden, så den hånden når ned bak magen
+      const d=A.dyr,z=fs(a.y)*a.sk,f=fs(d.y)*HUND.cm,X=((d.x-d.dir*4*f-a.x)*a.dir)/z,Y=(d.y+HUND.rygg.o.kropp[4][1]*f-a.y)/z-1,T=t*(N==='klø'?7:3.1);P.flat=.12;P.n=[max(16,min(44,X-6))+sin(T)*4.4,Y-1+sin(T*2)*.7];P.f=[max(22,min(52,X+6))+sin(T+2.4)*4,Y-2.4+sin(T*2+1)*.7];P.tast=[0,1].map(i=>floor(T/1.6+i*1.5)%4)}
     if(a.går&&['mobil','lykt','bok'].includes(a.har)&&!P.mot)P.hn=a.har;if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';
     if(a.nede?.s&&P.sitter){const u=max(0,min(1,(t-a.nede.fra-.2)/.85));if(u<1){P=sittMellom(P,u);mel=1}else a.sittP=P}
     if(a.svar>t&&!mel)P=vink(P,t);if(a.akt==='male'&&MALER[a.nr].vent&&!a.går)P.u='latter';if(HIST?.kjær)P=kjærStill(a,P)}
