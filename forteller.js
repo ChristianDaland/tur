@@ -2,8 +2,9 @@
 let HIST=null,nesteHist=null,forrigeHist='';
 // Så mange minutter går det mellom historiene. Det velges i menyen
 const HISTTID=[1,2,3,5,10,15,30,60];if(!HISTTID.includes(SET.histtid))SET.histtid=5;
-// Tilfeldig rekkefølge, men alt som passer nå, kommer før noe gjentas. Det huskes til neste gang appen åpnes
-function trekk(nøkkel,l,sist){let sett=les(nøkkel,[]);if(!Array.isArray(sett))sett=[];let u=l.filter(n=>!sett.includes(n));if(!u.length){sett=sett.filter(n=>!l.includes(n));u=l.length>1?l.filter(n=>n!==sist):l}lagre(nøkkel,sett);return u[floor(Math.random()*u.length)]}
+// Tilfeldig rekkefølge, men alt som passer nå, kommer før noe gjentas. Det huskes til neste gang appen åpnes,
+// også hvilken som var den siste, så en ny runde ikke begynner med den samme
+function trekk(nøkkel,l,sist){let sett=les(nøkkel,[]);if(!Array.isArray(sett))sett=[];sist||=sett.at(-1);let u=l.filter(n=>!sett.includes(n));if(!u.length){sett=sett.filter(n=>!l.includes(n));u=l.length>1?l.filter(n=>n!==sist):l}lagre(nøkkel,sett);return u[floor(Math.random()*u.length)]}
 const merk=(nøkkel,n)=>{const l=les(nøkkel,[]);lagre(nøkkel,[...(Array.isArray(l)?l:[]).filter(q=>q!==n),n])};
 // Om vinteren og på Nordpolen snør det i historiene der det ellers regner
 const snøvær=()=>(L?.år??årstid())==='vinter'||SET.plass==='nordpol',navnet=h=>(snøvær()&&h.snønavn||h.navn)[NB()];
@@ -18,7 +19,7 @@ function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpill
 function begynn(n,h,r){if(HIST)ryddHistorie();sier=[];HIST={n,h,i:-1,fra:t,tid:0,r,bilde:null};for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
   if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);if(n)KAM.hånd=0}
 let tittelNr=0;function visTittel(s){const e=$('historie'),n=++tittelNr;e.textContent=s;e.style.opacity=1;setTimeout(()=>{if(n===tittelNr)e.style.opacity=0},4200)}
-function ryddHistorie(){if(L?.dekkeNå)L.dekkeNå=null;if(SLOTT.flat)SLOTT.p=SLOTT.flat=0;for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';if(a===A.dyr&&/^rygg/.test(a.gjør))a.gjør='ligge';a.løper=false}if(HIST.kjær){nesteKjær=t+rand(180,360);nesteHist=max(nesteHist??0,t+20)}else{nesteHist=HIST.n?t+SET.histtid*60:max(nesteHist??0,t+15);nesteKjær=max(nesteKjær??0,t+40)}if(HIST.r.k)ryddKunde();nesteNytt=HIST.nytt?t+rand(100,180):max(nesteNytt??0,t+25);HIST=null;sier=[];$('historie').style.opacity=0}
+function ryddHistorie(){if(L?.dekkeNå)L.dekkeNå=null;if(SLOTT.flat)SLOTT.p=SLOTT.flat=0;for(const a of[A.p0,A.p1,A.dyr]){a.fart=0;a.har=a.bærer=null;a.z=a.zm=0;a.akt=a===A.dyr?undefined:'';if(a===A.dyr&&/^rygg/.test(a.gjør))a.gjør='ligge';a.løper=false}if(HIST.kjær){nesteKjær=t+rand(KJÆRPAUSE,KJÆRPAUSE*1.75);nesteHist=max(nesteHist??0,t+20)}else{nesteHist=HIST.n?t+SET.histtid*60:max(nesteHist??0,t+15);nesteKjær=max(nesteKjær??0,t+40)}if(HIST.r.k)ryddKunde();nesteNytt=HIST.nytt?t+rand(100,180):max(nesteNytt??0,t+25);HIST=null;sier=[];$('historie').style.opacity=0}
 function stoppHistorie(){if(!HIST)return;ryddHistorie();nyPlan(planlagt(minutt(),LYS),false)}
 function rolleSteg(S,start){for(const k of['a','b','d','k']){const o=S[k],a=HIST.r[k];if(!o)continue;for(const q of['still','har','gjør','bærer'])if(q in o)a[q]=o[q];if(o.til||'z'in o)a.zm=o.z||0;if(k==='d')a.løper=!!o.løp;
     if(o.til){const F=o.til==='fang'&&fangplass(HIST.r.b);if(F){a.zm=F[2];HIST.fang=true}const[X,Y]=F?F:o.til==='disk'?[HIST.disk.b[0]-rekkevidde(dyrStill(HUND,'plukke',0),HIST.disk.b[1]),HIST.disk.b[1]]:o.til;a.sluttdir=o.dir||0;a.fart=o.fart||(k==='d'?(o.løp?270:110):start?118:104);if(hypot(a.x-X,a.y-Y)<3&&!a.borte){a.x=X;a.y=Y;if(o.dir)a.dir=o.dir;a.vei=[]}else a.vei=k==='d'&&!a.borte&&a.y>40?[[X,Y]]:rute(a,X,Y)}else if(o.dir)a.dir=o.dir}}

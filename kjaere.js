@@ -1,7 +1,9 @@
 // Mannen og damen er glad i hverandre: innimellom kysser de, eller går hånd i hånd og ser på utsikten.
 // Små øyeblikk uten tittel og replikker. De spilles av forteller.js, på samme måte som historiene.
 // Kommer bare når en mann og en dame er med på tur, og kan slås av i menyen (SET.kjær).
-let nesteKjær=null,forrigeKjær='';
+// Det siste øyeblikket huskes til neste gang appen åpnes, så de ikke gjør det samme hver gang vi ser innom
+const KJÆRPAUSE=1200,sistKjær=les('tur-kjaer',{});let nesteKjær=null,forrigeKjær=['kyss','hånd'].includes(sistKjær?.n)?sistKjær.n:'';
+const pauseIgjen=()=>{const s=les('tur-kjaer',{})?.tid;return s>0&&s<=Date.now()?KJÆRPAUSE-(Date.now()-s)/1000:0};
 const erPar=()=>AVT.map(a=>a.kjønn).sort().join()==='dame,mann';
 const mannen=()=>A['p'+AVT.findIndex(a=>a.kjønn==='mann')],damen=()=>A['p'+AVT.findIndex(a=>a.kjønn==='dame')];
 // Så langt fra hverandre står de når de skal kysse. Runde mager trenger litt mer plass
@@ -15,9 +17,10 @@ const KJÆRE={
     steg:[{a:{still:'hånd'},b:{still:'hånd'},sek:.9,se:'b'},{a:{til:[-140,117],dir:1,fart:62},b:{til:[d-140,119],dir:1,fart:62},d:{til:[d-20,128],dir:-1,fart:66,gjør:'sitte'},se:'b'},{sek:6,se:'b'},
       {a:{til:[62,117],dir:1,fart:62},b:{til:[62+d,119],dir:1,fart:62},d:{til:[200+d,128],dir:1,fart:76,gjør:'sitte'},se:'b'},{sek:1.2,se:'b'}]}}};
 function startKjært(n){if(!KJÆRE[n]||!klarNå||REISE||HIST||!erPar()||n==='kyss'&&ROM(L.sted))return false;
-  begynn('',KJÆRE[n](),{a:mannen(),b:damen(),d:A.dyr});HIST.kjær=n;forrigeKjær=n;return true}
-// Første gang etter et minutt (også når de kommer fram til et nytt sted), og siden med noen minutter imellom
-function kanskjeKjært(){if(!nå||nesteKjær===null)nesteKjær=t+rand(45,80);if(SET.kjær===false||spoler||t<nesteKjær||!erPar()||nå==='natt'||!$('panel').hidden)return;if(opptatteNå()){nesteKjær=t+5;return}
+  begynn('',KJÆRE[n](),{a:mannen(),b:damen(),d:A.dyr});HIST.kjær=n;forrigeKjær=n;lagre('tur-kjaer',{n,tid:Date.now()});return true}
+// Første gang etter et minutt (også når de kommer fram til et nytt sted), men alltid minst tjue minutter etter forrige,
+// så historiene og nyhetene er det vi ser mest av
+function kanskjeKjært(){if(!nå||nesteKjær===null)nesteKjær=t+max(rand(45,80),pauseIgjen());if(SET.kjær===false||spoler||t<nesteKjær||!erPar()||nå==='natt'||!$('panel').hidden)return;if(opptatteNå()){nesteKjær=t+5;return}
   startKjært(ROM(L.sted)||forrigeKjær==='kyss'?'hånd':forrigeKjær?'kyss':['kyss','hånd'][floor(Math.random()*2)])}
 STILL.hånd=t=>({vis:'bak',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-20,-88],f:[20,-88],fn:[-9.5,-9],ff:[9.5,-9]});
 STILL.nær=STILL.kyss=t=>({vis:'side',profil:1,h:[0,-90+sin(t*1.5)*.2],l:.01,n:[18,-100],f:[20,-100],fn:[-6,-9],ff:[7,-9]});
