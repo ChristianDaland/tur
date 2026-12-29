@@ -55,6 +55,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |
 | `test/maane.cjs` | månen, mot fasit fra astronomiprogrammet PyEphem |
+| `test/vakt.cjs` | at bilen kjører foran vakten i London |
 | `test/tapt.cjs` | at leiren tegnes på nytt når enheten har kastet de ferdige bildene |
 | `test/posisjon.cjs` | at været og de lokale nyhetene følger enheten |
 | `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
