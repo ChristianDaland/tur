@@ -148,5 +148,5 @@ function bordglass(q){if(!HIST?.bordglass)return;const f=fs(47);REDSKAP.glassFul
 // Nedtellingen de siste ti sekundene
 function nedtelling(q){const T=nyttårstid();if(!HIST?.nyttår||T===null||T<-10||T>=0)return;const n=Math.ceil(-T),f=1-(-T-floor(-T)||0),S=min(w*.42,h*.3)*(1+.16*(1-min(1,f*4)));q.save();q.globalAlpha=min(1,f*8)*(1-kl(.7,1,f));q.textAlign='center';q.textBaseline='middle';q.font=`800 ${S}px system-ui,sans-serif`;q.shadowColor='rgba(255,170,60,.8)';q.shadowBlur=S*.16;q.fillStyle='#ffe9ae';q.fillText(n,w/2,h*.27);q.restore()}
 // Menyen: knappen for å se det på forhånd vises i desember og de første dagene i januar
-function nyttårsknapp(){const d=klokkeNå(),r=$('nyttårrad');r.hidden=!(d.getMonth()===11||d.getMonth()===0&&d.getDate()<8);$('nyttårhjelp').textContent=NYT().hjelp;$('nyttårnå').textContent=NYT()[nyDemo!==null?'stopp':'knapp']}
+function nyttårsknapp(){$('nyttårhjelp').textContent=NYT().hjelp;$('nyttårnå').textContent=NYT()[nyDemo!==null?'stopp':'knapp']}
 $('nyttårnå').onclick=()=>{if(nyDemo!==null){stoppNyttår();nyttårsknapp()}else if(startDemo())vis(false)};

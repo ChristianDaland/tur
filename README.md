@@ -33,6 +33,9 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/lemmer.js` | armer og bein, med omriss, klær og myk bøy i leddene |
 | `kjaere.js` | mannen og damen kysser og går hånd i hånd innimellom |
 | `nyttar.js` | nyttårsaften: raketter utover kvelden, nedtelling, champagne og fyrverkeri ved midnatt |
+| `hoytid.js` | juletreet, juleaften, 17. mai og bursdager, og listen over bursdager i menyen |
+| `natt.js` | de kommer ut i pysjamas når noen trykker på bilen om natten, og uglen på taket |
+| `tegn/fest.js` | juletre, pakker, kake, flagg, ballonger, luer, tøffel og ugle |
 | `tegn/mars.js` | Mars: fjellene, basen, romdraktene, varmeovnen og raketten |
 | `tegn/nordpol.js` | Nordpolen: isen, verkstedet, isbjørnen, nordlyset og selve polen |
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
@@ -64,6 +67,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/posisjon.cjs` | at været følger enheten |
 | `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
+| `test/hoytid.cjs` | festene, bursdagslisten, og at bildet ikke strekkes når appen startes liggende |
+| `test/natt.cjs` | pysjamas, hvor sinte de blir, og uglen |
 | `test/skjermbilder.cjs` | tar bilder av appen med Playwright |
 
 Bakgrunnen tegnes én gang i tre lag. Etterpå er det bare folk, hund, vann, ild og lys som tegnes på nytt.
