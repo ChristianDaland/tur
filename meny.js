@@ -58,7 +58,7 @@ for(const id of['gjør','år','sted','språk'])$(id).onchange=()=>{SET[id]=$(id)
 $('klokke').checked=SET.klokke;$('klokke').onchange=()=>{SET.klokke=$('klokke').checked;husk()};
 $('kjær').checked=SET.kjær!==false;$('kjær').onchange=()=>{SET.kjær=$('kjær').checked;husk()};
 $('autohist').checked=SET.historier!==false;$('autohist').onchange=()=>{SET.historier=$('autohist').checked;husk();tidsrader()};
-const vis=på=>{if(!på&&!$('rediger').hidden)lukkRediger();$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);if(på){værlinje();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier()}(på?$('lukk'):$('valg')).focus()};
+const vis=på=>{if(!på&&!$('rediger').hidden)lukkRediger();$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);if(på){værlinje();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier();nyttårsknapp()}(på?$('lukk'):$('valg')).focus()};
 $('valg').onclick=()=>vis($('panel').hidden);$('lukk').onclick=()=>vis(false);$('tilbake').onclick=()=>{lukkRediger();$('folk').children[redNr].lastChild.focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)$('rediger').hidden?vis(false):$('tilbake').click()});
 $('overrask').onclick=()=>{const a=SET.avatarer[redNr],n=tilfeldigAvatar(a.kjønn);n.navn=a.navn;SET.avatarer[redNr]=n;endretFolk=true;husk();skjema()};

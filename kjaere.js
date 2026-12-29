@@ -7,7 +7,7 @@ const pauseIgjen=()=>{const s=les('tur-kjaer',{})?.tid;return s>0&&s<=Date.now()
 const erPar=()=>AVT.map(a=>a.kjønn).sort().join()==='dame,mann';
 const mannen=()=>A['p'+AVT.findIndex(a=>a.kjønn==='mann')],damen=()=>A['p'+AVT.findIndex(a=>a.kjønn==='dame')];
 // Så langt fra hverandre står de når de skal kysse. Runde mager trenger litt mer plass
-const kyssAvstand=()=>{const[a,b]=[mannen(),damen()];return(41+13*max(0,PERS[a.n].A.bredde+PERS[b.n].A.bredde-2.3))*fs(112)*(a.sk+b.sk)/2};
+const kyssAvstand=(a=mannen(),b=damen())=>{return(41+13*max(0,PERS[a.n].A.bredde+PERS[b.n].A.bredde-2.3))*fs(112)*(a.sk+b.sk)/2};
 const KJÆRE={
   kyss(){const x=[20,70,130][floor(Math.random()*3)],d=kyssAvstand();return{
     start:{a:{til:[x,112],dir:1,still:'stå'},b:{til:[x+d+44,112],dir:-1,still:'stå'},d:{til:[x+d+190,126],dir:-1,gjør:'sitte'}},

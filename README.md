@@ -32,6 +32,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `zoom.js` | zoom og flytting med fingrene |
 | `tegn/lemmer.js` | armer og bein, med omriss, klær og myk bøy i leddene |
 | `kjaere.js` | mannen og damen kysser og går hånd i hånd innimellom |
+| `nyttar.js` | nyttårsaften: raketter utover kvelden, nedtelling, champagne og fyrverkeri ved midnatt |
 | `tegn/mars.js` | Mars: fjellene, basen, romdraktene, varmeovnen og raketten |
 | `tegn/nordpol.js` | Nordpolen: isen, verkstedet, isbjørnen, nordlyset og selve polen |
 | `tegn/manen.js` | Månen: kratrene, landingsfartøyet, månebilen, jorden og osten |
