@@ -82,7 +82,7 @@ function tegnDyr(g,D,P){if(P.rygg)return tegnRygg(g,D,P);const G=D.ledd||LEDD,m=
   fram(P.ff,'F');bak(P.bf,'F');if(D.katt){const p=vri(-50,-88);if(!P.foran)kjede(p[0],p[1],...(P.kjede||[-2.2+P.hale,.05]))}else inni(D.hale,...G.hale,P.hale);
   const kr=vri(0,-m);g.save();g.translate(kr[0],kr[1]);g.rotate(P.v);D.kropp.sett(g,0,m);g.restore();bak(P.bn,'');const n=vri(...hf);if(P.vask){hode(n[0],n[1],P.v+P.hode);fram(P.fn,'')}else{fram(P.fn,'');hode(n[0],n[1],hv+P.hode)}
   if(D.katt&&P.foran)kjede(-46,-8,.5,-.035,18);g.restore()}
-const HVIL=t=>({ligg:t,øre:.1,u:'blunk'});
+const HVIL=t=>({ligg:t||.001,øre:.1,u:'blunk'});
 // Katten går mykere, setter seg med halen rundt potene, og vasker seg når den har lyst
 const KATTSTILL={stå:t=>({...HUNDSTILL.stå(t*.7),kjede:[-1.95+sin(t*1.7)*.12,.05+sin(t*1.1)*.04]}),gå:(t,c=t*1.1)=>({...HUNDSTILL.gå(t,c),kjede:[-1.8+sin(t*3)*.08,.04+sin(t*2)*.03]}),løpe:(t,c)=>({...HUNDSTILL.løpe(t,c),kjede:[-2.9+sin(t*9)*.14,.01]}),
   snuse:t=>({...HUNDSTILL.snuse(t*.6),hode:.7,kjede:[-2.6+sin(t*2)*.1,.08]}),sitte:t=>({...HUNDSTILL.sitte(t),v:-.6,hode:.56+sin(t*.6)*.05,foran:1,u:t%5.2<.5?'blunk':''}),

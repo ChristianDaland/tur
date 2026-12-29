@@ -1,0 +1,23 @@
+# DR lar ikke nettlesere hente RSS-strømmene fra andre sider. Denne jobben kopierer dem uendret (uten bilder) til grenen «dr»,
+# og appen leser dem derfra. Grenen har alltid bare én innsjekking, så gamle nyheter blir ikke liggende
+name: Nyheter fra DR
+on:
+  schedule: [{cron: '13,43 * * * *'}]
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: dr
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir ut && cd ut && ok=0
+          for f in kultur musik viden vejret penge indland regionale/kbh regionale/sjaelland regionale/fyn regionale/nord regionale/oestjylland regionale/bornholm; do
+            if curl -fsSL -m 20 "https://www.dr.dk/nyheder/service/feeds/$f" | sed '/<media:content/d' > t && grep -q '</rss>' t; then mv t "$(basename $f).xml"; ok=$((ok+1)); fi
+          done
+          rm -f t; echo "$ok av 12 strømmer"; [ "$ok" -ge 6 ]
+          git init -q -b dr && git add . && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Strømmer fra DR'
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" dr

@@ -22,7 +22,7 @@ Object.assign(STILL,{
   klø:t=>HUND.cm<.5?{...KLØ(t),h:[-15,-36],l:.62+sin(t*3)*.02}:KLØ(t),
   kløSov:t=>({...STILL.klø(t*.45),l:STILL.klø(0).l+.08+sin(t*1.5)*.03,hr:.16,u:'blunk'})});
 // Hunden på ryggen er tegnet i rygg.js. rull går fra 0 (på magen) til 1 (på ryggen), og klø er på mens noen klør den
-const ryggStill=(t,vink)=>{const a=HIST?.r.a;return{...HUNDSTILL.sitte(t),rygg:t,rull:1,vink:vink?1:0,klø:a&&!a.går&&/^klø/.test(a.still)?1:0}};
+const ryggStill=(t,vink)=>{const a=HIST?.r.a;return{...HUNDSTILL.sitte(t),rygg:t||.001,rull:1,vink:vink?1:0,klø:a&&!a.går&&/^klø/.test(a.still)?1:0}};
 // De som sover, sender opp noen z-er
 function tegnZ(q,x,y,snork){q.font='700 15px system-ui';q.lineWidth=3;q.lineJoin='round';for(let i=0;i<3;i++){const f=(t*.3+i/3)%1;q.globalAlpha=sin(f*pi)*.9;q.strokeStyle='rgba(24,34,52,.7)';q.fillStyle='#e8edff';const X=x+f*22+sin(f*7)*4,Y=y-f*44,s=snork?'Krr':'z';q.strokeText(s,X,Y);q.fillText(s,X,Y)}q.globalAlpha=1}
 // Regnet ebber ut av seg selv når historien er over eller blir stoppet. Om vinteren snør det i stedet

@@ -1,4 +1,4 @@
-// Posisjonen: node test/posisjon.cjs. Været og de lokale nyhetene skal følge enheten. Stedene og svarene er laget her
+// Posisjonen: node test/posisjon.cjs. Været skal følge enheten. Stedene og svarene er laget her
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');let feil=0;const sjekk=(n,v)=>{if(!v)feil++;console.log(v?'ok  ':'FEIL',n)};
 const S=http.createServer((q,r)=>{let p=R+decodeURI(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';try{const b=fs.readFileSync(p);r.setHeader('content-type',p.endsWith('.html')?'text/html':'text/javascript');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0,async()=>{const b=await chromium.launch(),U='http://localhost:'+S.address().port;
 const en=async(navn,valg,pos,prøv,lagret)=>{const c=await b.newContext({viewport:{width:1000,height:700},locale:'nb-NO',...(pos?{geolocation:pos,permissions:['geolocation']}:{})}),p=await c.newPage(),sendt=[];p.on('pageerror',e=>{feil++;console.log('FEIL',navn,e.stack.slice(0,300))});
@@ -7,7 +7,7 @@ const en=async(navn,valg,pos,prøv,lagret)=>{const c=await b.newContext({viewpor
   await prøv(p,sendt,(n,v)=>sjekk(navn+': '+n,v),c);await c.close()};
 const linje=p=>p.evaluate(()=>{$('panel').hidden&&$('valg').click();visVær();return $('værnå').textContent}),sted=q=>q.map(u=>u.get('latitude')+','+u.get('longitude')).join(' ');
 await Promise.all([
- en('i Tønsberg, leir i London',{plass:'london',sted:'Oslo'},{latitude:59.271234,longitude:10.408765},async(p,q,s)=>{s('været er der enheten er, rundet av',sted(q)==='59.27,10.41');s('menyen sier hvor',/^Nær Tønsberg: 4°/.test(await linje(p)));s('lokale nyheter fra Vestfold',await p.evaluate(()=>fylke()==='vestfold'));s('bare avrundet posisjon lagres',await p.evaluate(()=>{const l=JSON.stringify(localStorage);return l.includes('59.27')&&!l.includes('59.271')}))}),
+ en('i Tønsberg, leir i London',{plass:'london',sted:'Oslo'},{latitude:59.271234,longitude:10.408765},async(p,q,s)=>{s('været er der enheten er, rundet av',sted(q)==='59.27,10.41');s('menyen sier hvor',/^Nær Tønsberg: 4°/.test(await linje(p)));s('bare avrundet posisjon lagres',await p.evaluate(()=>{const l=JSON.stringify(localStorage);return l.includes('59.27')&&!l.includes('59.271')}))}),
  en('flytter seg',{plass:'skog'},{latitude:59.27,longitude:10.41},async(p,q,s,c)=>{await c.setGeolocation({latitude:69.65,longitude:18.96});await p.evaluate(()=>{POS.tid=0;posStart()});await p.waitForFunction(()=>POS.la>69);await p.waitForTimeout(800);s('henter været på nytt',sted(q)==='59.27,10.41 69.65,18.96'&&/Tromsø/.test(await linje(p)));s('solen følger med',await p.evaluate(()=>solsted()[0]===69.65))}),
  en('langt fra alt',{plass:'skog'},{latitude:-40,longitude:-120},async(p,q,s)=>s('sier bare «der du er»',/^Der du er:/.test(await linje(p))))]);
 await Promise.all([
