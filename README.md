@@ -1,7 +1,7 @@
 # Tur
 
 En leir med bobil i skogen, der to personer og et kjæledyr lever sitt eget liv. Lyset følger klokken, solen og årstiden.
-Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene sendes med, avrundet til omtrent en kilometer. På norsk hentes nyhetene fra [RSS-strømmene til NRK](https://www.nrk.no/rss/) og [DR](https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed), og på engelsk fra [The New York Times](https://www.nytimes.com/rss). Bare hyggelige saker er med. Strømmene fra DR kopieres to ganger i timen til grenen `dr` av `.github/workflows/dr.yml`, fordi nettleseren ikke får hente dem direkte. De brukes uendret og merket i samtalen, har lenker i menyen, og lagres ikke. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
+Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene sendes med, avrundet til omtrent en kilometer. På norsk hentes nyhetene fra [RSS-strømmene til NRK](https://www.nrk.no/rss/) og [DR](https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed), og på engelsk fra [The New York Times](https://www.nytimes.com/rss). Bare hyggelige saker er med. Strømmene fra DR kopieres to ganger i timen til grenen `dr` av `.github/workflows/dr.yml`, fordi nettleseren ikke får hente dem direkte. De brukes uendret, den som forteller, sier hvem som har skrevet saken, og de lagres ikke. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
 
 ## Filer
 
