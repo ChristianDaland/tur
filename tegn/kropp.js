@@ -84,7 +84,7 @@ function tegnPerson(g,D,P){
   if(P.del==='bak'){arm(false);return}
   if(s){if(P.del!=='foran')arm(false);if(P.sitter){kropp();bein(false);bein(true)}else{bein(false);bein(true);kropp()}
     // Kragen, håret og hodet ligger utenpå skulderen, så sant ikke hånden er oppe ved ansiktet
-    const ved=P.n[1]<(P.sitter?-94:-128);if(ved)hode();else if(D.A.skjerf){krage();skjerf('skjerf')}if(P.gitar)sett(g,REDSKAP.gitar,P.gitar[0],P.gitar[1],P.gitar[2]);arm(true);if(!ved)hode(true)}
+    const ved=P.n[1]<(P.sitter?-94:-128);if(ved)hode();else if(D.A.skjerf){krage();skjerf('skjerf')}if(P.gitar)sett(g,REDSKAP.gitar,P.gitar[0],P.gitar[1],P.gitar[2]);if(P.skuffe)tegnSkuffe(g,null,P);P.fang?.();arm(true);if(!ved)hode(true)}
   else{const foran=P.fn[1]>P.ff[1];bein(!foran);bein(foran);for(const n of[true,false])if(bakom(n))arm(n);kropp();const sist=n=>n?P.nf:P.ff_;for(const n of[true,false])if(!bakom(n)&&!sist(n))arm(n);hode();for(const n of[true,false])if(!bakom(n)&&sist(n))arm(n)}
 }
 // Stillingene. t er sekunder, og tall mellom to stillinger glir over i hverandre

@@ -4,11 +4,12 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'luft' (ikke Mars og månen), 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København, Hongkong og London), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen', 'hongkong' eller 'london'. 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'luft' (ikke Mars og månen), 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København, Hongkong og London), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen', 'hongkong', 'london' eller 'snø' (vinter på jorden). 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
-// viser: ting som må være framme. liker: den som liker dette best, blir a. når: delene av døgnet den kan komme av seg selv.
+// viser: ting som må være framme. liker: den som liker dette best, blir a. måker: den voksne mannen blir a. drikk: hva a og b har i koppen. barn: replikken når det er et barn som sier den.
+// når: delene av døgnet den kan komme av seg selv.
 // start og steg: til [x,y], dir (1 er mot høyre), still (se STILL), fart, har, og for dyret gjør, løp, z (høyde) og bærer.
 // Et steg varer til alle har gått ferdig, og minst sek sekunder. si er [hvem, norsk, engelsk], bare ['d'] er en dyrelyd.
 // skjer er en hendelse i forteller.js. se er hvem kameraet følger på smale skjermer.
@@ -351,5 +352,27 @@ const HISTORIER={
    {b:{til:[424,50],dir:-1,still:'sitteUndre',fart:170},d:{gjør:'sitte'},se:326},
    {b:{still:'sittePrat'},si:['b','Kneet mitt sa noe helt annet.','My knee said otherwise.'],sek:2.6,se:326},
    {b:{still:'sitteLe'},a:{still:'sittePrat'},si:['a','Da hører vi på kneet i morgen.','Then we ask the knee tomorrow.'],sek:2.8,se:326},
-   {skjer:'opphold',a:{still:'sitteLe'},sek:3,se:326}]}
+   {skjer:'opphold',a:{still:'sitteLe'},sek:3,se:326}]},
+
+ brøytebilen:{navn:['Brøytebilen','The snowplough'],når:['kaffe','jobb','tur'],krav:'snø',måker:true,drikk:['melk','te'],
+  idé:'Brøytebilen kjører forbi og sprøyter snø over hele leiren',vending:'Den ene måker bort alt, mens den andre drikker te med dyret på fanget',poeng:'Når alt er borte, er det endelig tid for kaffe med melk',
+  start:{a:{til:[226,50],dir:1,still:'sitteKopp'},b:{til:[424,50],dir:-1,still:'sitteKopp'},d:{til:[330,126],dir:1,gjør:'ligge'}},
+  steg:[{sek:.6,se:326},
+   {skjer:'brøyt',sek:1,se:326},
+   {a:{still:'sitteUndre'},sek:3.6,se:326},
+   {sek:.9,se:326},
+   {skjer:'ristB',b:{still:'sitteLe'},si:['b','Der kom visst brøytebilen.','That was the snowplough.'],se:326},
+   {skjer:'ristA',a:{til:[240,96],dir:1,still:'snakke'},si:['a','Da er det bare å måke.','Time to start shovelling, then.'],se:'a'},
+   {skjer:'hentSkuffe',a:{still:'skuffeHvil'},d:{gjør:'stå'},sek:.8,se:300},
+   {a:{til:[96,114],dir:-1,still:'skuffe',fart:138},d:{til:[392,96],dir:-1,gjør:'stå'},se:'a'},
+   {skjer:'rydd1',b:{still:'fangTe'},d:{til:'fang',dir:-1,løp:1,gjør:'ligge'},sek:2.2,se:'a'},
+   {a:{til:[262,114],dir:1,still:'skuffe',fart:138},se:326},
+   {skjer:'rydd2',b:{still:'fangPrat'},si:['b','Så flink du er!','You are so good at it!'],sek:2.2,se:326},
+   {a:{til:[535,114],dir:1,still:'skuffe',fart:138},b:{still:'fangTe'},se:'a'},
+   {skjer:'rydd3',sek:2.3,se:'a'},
+   {skjer:'settSkuffe',a:{still:'snakke'},si:['a','Sånn. Da var alt borte.','There. All gone.'],se:'a'},
+   {a:{til:[226,50],dir:1,still:'sitteKopp',fart:138},se:326},
+   {a:{still:'sittePrat'},b:{still:'fangLe'},si:['a','Kaffe med melk. Endelig!','Coffee with milk. At last!'],barn:['Noe varmt å drikke. Endelig!','Something warm. At last!'],se:326},
+   {a:{still:'sitteDrikk'},b:{still:'fangTe'},sek:2.2,se:326},
+   {a:{still:'sitteLe'},d:{til:[330,112],dir:-1,gjør:'sitte'},sek:.8,se:326}]}
 };

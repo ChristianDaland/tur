@@ -26,6 +26,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `vaer.js` | det virkelige været: henting, lys, skyer, tåke og temperatur |
 | `nyheter.js` | dagens nyheter: henting, siling og samtalen |
 | `forteller.js` | spiller historiene |
+| `tegn/broyte.js` | brøytebilen, snøen den sprøyter over leiren, og snøskuffen |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |
 | `tegn/lemmer.js` | armer og bein, med omriss, klær og myk bøy i leddene |
@@ -51,6 +52,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/strand.js` | stranden: hav, bølger, fyr, klitter og sandslott |
 | `test/app.cjs` | prøver menyen og kjører tilfeldige turer i hurtigtempo |
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
+| `test/broyte.cjs` | snøen fra brøytebilen dekker leiren og blir måket bort, og den voksne mannen måker |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |
