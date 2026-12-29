@@ -8,7 +8,7 @@
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
-// viser: ting som må være framme. liker: den som liker dette best, blir a. måker: den voksne mannen blir a. drikk: hva a og b har i koppen. barn: replikken når det er et barn som sier den.
+// viser: ting som må være framme. liker: den som liker dette best, blir a. måker: den voksne mannen blir a. drikk: hva a og b har i koppen. barn: replikken når det er et barn som sier den. snø og snønavn: replikken og navnet når det snør i stedet for å regne.
 // når: delene av døgnet den kan komme av seg selv.
 // start og steg: til [x,y], dir (1 er mot høyre), still (se STILL), fart, har, og for dyret gjør, løp, z (høyde) og bærer.
 // Et steg varer til alle har gått ferdig, og minst sek sekunder. si er [hvem, norsk, engelsk], bare ['d'] er en dyrelyd.
@@ -354,8 +354,8 @@ const HISTORIER={
    {b:{still:'sitteLe'},a:{still:'sittePrat'},si:['a','Da hører vi på kneet i morgen.','Then we ask the knee tomorrow.'],sek:2.8,se:326},
    {skjer:'opphold',a:{still:'sitteLe'},sek:3,se:326}]},
 
- regnbildet:{navn:['Regnværsbildet','The rain painting'],når:['kaffe','jobb','tur'],krav:'regn',viser:'staffeli',liker:'male',dame:true,kunde:true,
-  idé:'Et ferdig maleri blir stående ute når det begynner å regne',vending:'Fargene renner sammen, og en mann på vei forbi stopper og stirrer',poeng:'Han kjøper det, og nå håper de på mer regn',
+ regnbildet:{navn:['Regnværsbildet','The rain painting'],snønavn:['Snøværsbildet','The snow painting'],når:['kaffe','jobb','tur'],krav:'luft',viser:'staffeli',liker:'male',dame:true,kunde:true,
+  idé:'Et ferdig maleri blir stående ute når det begynner å regne eller snø',vending:'Fargene renner sammen, og en mann på vei forbi stopper og stirrer',poeng:'Han kjøper det, og nå håper de på mer regn',
   start:{a:{til:[-150,76],dir:-1,still:'male'},b:{til:[424,50],dir:-1,still:'sitteKopp'},d:{til:[86,124],dir:-1,gjør:'sitte'}},
   steg:[{skjer:'maler',sek:4,se:'a'},
    {skjer:'renner',a:{still:'vente'},si:['a','Å nei! Bildet mitt!','Oh no! My picture!'],sek:2,se:'a'},
@@ -366,7 +366,7 @@ const HISTORIER={
    {k:{still:'jubel'},a:{still:'stå'},si:['k','For et mesterverk!','What a masterpiece!'],sek:2.4},
    {skjer:'penger',k:{still:'snakke'},si:['k','Jeg kjøper det for 1000,-','I will buy it for 1000,-'],sek:3},
    {skjer:'selg',k:{til:[-600,118],dir:-1,still:'stå'},a:{dir:1,still:'jubel'},d:{til:[40,122],dir:-1,gjør:'sitte'},se:-222},
-   {b:{still:'sittePrat'},a:{still:'stå'},si:['b','Da håper vi på mer regn.','Now we hope for more rain.'],sek:3.4,se:'b'}]},
+   {b:{still:'sittePrat'},a:{still:'stå'},si:['b','Da håper vi på mer regn.','Now we hope for more rain.'],snø:['Da håper vi på mer snø.','Now we hope for more snow.'],sek:3.4,se:'b'}]},
 
  brøytebilen:{navn:['Brøytebilen','The snowplough'],når:['kaffe','jobb','tur'],krav:'snø',måker:true,drikk:['melk','te'],
   idé:'Brøytebilen kjører forbi og sprøyter snø over hele leiren',vending:'Den ene måker bort alt, mens den andre drikker te med dyret på fanget',poeng:'Når alt er borte, er det endelig tid for kaffe med melk',

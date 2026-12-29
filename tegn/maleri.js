@@ -1,4 +1,4 @@
-// Regnværsbildet: et maleri som renner ut i regnet, og en mann som går forbi og kjøper det.
+// Regnværsbildet: et maleri som renner ut i regnet eller snøen, og en mann som går forbi og kjøper det.
 // Kjøperen er en tredje figur. Han lages når historien begynner, og er borte igjen når den er slutt
 A.kunde={n:'kunde',i:0,x:-600,y:118,dir:1,sk:1,borte:true,vei:[]};
 function lagKunde(){const før=seed,k=s0*dpr*tett,T=tolk(rens({kjønn:'mann',alder:'syttiåra',form:'smal',hud:HUDER[0],øyne:ØYNE[2],nese:'stor',frisyre:'skallet',hår:HÅRF[8],skjegg:'bart',briller:'runde',bygning:'slank',høyde:'middels',klær:'skalljakke',jakke:'#5a3d63',bukse:BUKSEF[1],sko:SKOF[1],skjerf:'skjerf',skjerffarge:'#d9a13b'}),L.år==='vinter',KLIMA[L.sted]||'');T.jakke='#5a3d63';T.skjerf='#d9a13b';seed=57;PERS.kunde=lagPerson(T,min(4*tett,k*1.4));seed=før;delete blend.kunde;delete SIST.kunde;delete VEND.kunde;
@@ -16,7 +16,12 @@ function rennBildet(){const H=HIST,p=rent();if(!H?.ren||H.rent===p)return;H.rent
   for(let i=0;i<N;i+=2){const u=.5+.27*sin(i*.115+1)+.23*sin(i*.31+4)*sin(i*.047),q=p*(.25+1.5*u*u);x.drawImage(H.ren,i,0,2,N/(1+q),i,0,2,N)}
   l.clearRect(0,0,14,24);l.drawImage(H.bilde,0,0,14,24);x.globalAlpha=p*.5;x.imageSmoothingQuality='high';x.drawImage(H.lite,0,0,N,N);
   // Renner: en farge høyt oppe følger med helt ned
-  for(let i=0;i<30;i++){const X=(i*.618%1)*N,Y=(i*.381%1)*N*.6,L=p*N*(.35+.6*(i*.271%1)),b=3+i%4*2;x.globalAlpha=.75*min(1,p*3);x.drawImage(H.ren,X,Y,2,3,X+sin(i)*2,Y,b,L);x.beginPath();x.save();x.beginPath();x.arc(X+sin(i)*2+b/2,Y+L,b*.75,0,2*pi);x.clip();x.drawImage(H.ren,X,Y,2,3,X-8,Y+L-8,24,20);x.restore()}x.globalAlpha=1}
+  for(let i=0;i<30;i++){const X=(i*.618%1)*N,Y=(i*.381%1)*N*.6,L=p*N*(.35+.6*(i*.271%1)),b=3+i%4*2;x.globalAlpha=.75*min(1,p*3);x.drawImage(H.ren,X,Y,2,3,X+sin(i)*2,Y,b,L);x.beginPath();x.save();x.beginPath();x.arc(X+sin(i)*2+b/2,Y+L,b*.75,0,2*pi);x.clip();x.drawImage(H.ren,X,Y,2,3,X-8,Y+L-8,24,20);x.restore()}x.globalAlpha=1;if(snøvær())snøPåBildet(x,p,N)}
+// Våt snø: klumper som fester seg, noen smelter til bleke striper, og en liten fonn legger seg langs kanten øverst
+function snøPåBildet(x,p,N){x.fillStyle='#f6faff';for(let i=0;i<90;i++){const u=(p*1.25-i/90)*4;if(u<=0)continue;const X=hash(i,31)*N,Y=(.05+hash(i,32)*.9)*N,r=(2+hash(i,33)**2*10)*min(1,u),l=i%3===0?min(1,u*.5)*(26+hash(i,35)*80):0;
+    if(l){const g=x.createLinearGradient(0,Y,0,Y+l);g.addColorStop(0,'rgba(240,247,255,.75)');g.addColorStop(1,'rgba(240,247,255,0)');x.fillStyle=g;x.fill(sm([[X-r*.7,Y],[X+r*.7,Y],[X+r*.25+1,Y+l*.6],[X,Y+l],[X-r*.25-1,Y+l*.6]]));x.fillStyle='#f6faff'}
+    x.globalAlpha=.5;x.fill(el(X,Y,r*1.35,r*1.25));x.globalAlpha=.9;for(let j=0;j<5;j++){const v=hash(i,40+j)*2*pi,d=r*.6*hash(i,50+j);x.fill(el(X+cos(v)*d,Y+sin(v)*d,r*(.4+.4*hash(i,60+j)),r*(.35+.35*hash(i,70+j))))}x.globalAlpha=1}
+  const P=[[0,0]];for(let i=0;i<=12;i++)P.push([i/12*N,p*(9+13*hash(i,36))]);P.push([N,0]);x.fill(poly(P))}
 // Fargene drypper videre fra kanten og ned på bakken. Tegnes i målene til staffeliet
 const DRYPP=['#1f86a8','#4fa34a','#d2352b','#6a55a8','#ff8a2b','#ff5c8a','#4fa34a','#ffd23c'];
 function drypp(q){const p=rent();if(!p)return;q.lineCap='round';DRYPP.forEach((f,i)=>{const x=-25+i*7,l=max(0,p*1.3-(i*.37%1)*.4)*(12+i*5%17);q.strokeStyle=f;q.globalAlpha=.85;q.lineWidth=1.5+i%3*.5;if(l>1){q.beginPath();q.moveTo(x,-76);q.lineTo(x,-76+l);q.stroke()}if(!HIST.tørr){const u=(t*.9+i*.29)%1;q.fillStyle=f;q.fill(el(x,-76+l+(76-l)*u*u,1.3,2))}q.globalAlpha=.55*p;q.fillStyle=f;q.fill(el(x*1.3,2+i%3*2,5+i%3*2,1.6))});q.globalAlpha=1}

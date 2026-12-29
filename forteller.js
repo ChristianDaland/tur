@@ -5,13 +5,15 @@ const HISTTID=[1,2,3,5,10,15,30,60];if(!HISTTID.includes(SET.histtid))SET.histti
 // Tilfeldig rekkefølge, men alt som passer nå, kommer før noe gjentas. Det huskes til neste gang appen åpnes
 function trekk(nøkkel,l,sist){let sett=les(nøkkel,[]);if(!Array.isArray(sett))sett=[];let u=l.filter(n=>!sett.includes(n));if(!u.length){sett=sett.filter(n=>!l.includes(n));u=l.length>1?l.filter(n=>n!==sist):l}lagre(nøkkel,sett);return u[floor(Math.random()*u.length)]}
 const merk=(nøkkel,n)=>{const l=les(nøkkel,[]);lagre(nøkkel,[...(Array.isArray(l)?l:[]).filter(q=>q!==n),n])};
+// Om vinteren og på Nordpolen snør det i historiene der det ellers regner
+const snøvær=()=>(L?.år??årstid())==='vinter'||SET.plass==='nordpol',navnet=h=>(snøvær()&&h.snønavn||h.navn)[NB()];
 const NB=()=>document.documentElement.lang==='nb'?0:1;
-const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='regn'?!ROM(SET.plass)&&SET.plass!=='nordpol'&&!ÅRSTID[L?.år??årstid()].snø:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
+const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
 // Den voksne mannen måker. Er det ingen eller to av dem, tar den som er størst det, eller hvem som helst
 const hvemMåker=()=>{const v=[0,1].map(i=>barnet(i)?AVT[i].kjønn==='gutt'?1:0:AVT[i].kjønn==='mann'?3:2);return v[0]===v[1]?floor(Math.random()*2):v[0]>v[1]?0:1};
 function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h))return false;
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),D=h.dame?[0,1].filter(i=>['dame','jente'].includes(AVT[i].kjønn)):[],i=D.length===1?D[0]:l?(k[0]??r[0]??0):h.måker?hvemMåker():floor(Math.random()*2);
-  begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr,...(h.kunde?{k:lagKunde()}:{})});forrigeHist=n;merk('tur-historier',n);visTittel(h.navn[NB()]);return true}
+  begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr,...(h.kunde?{k:lagKunde()}:{})});forrigeHist=n;merk('tur-historier',n);visTittel(navnet(h));return true}
 // Setter i gang en historie, eller et av øyeblikkene i kjaere.js
 function begynn(n,h,r){if(HIST)ryddHistorie();sier=[];HIST={n,h,i:-1,fra:t,tid:0,r,bilde:null};for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
   if(A.dyr.borte&&A.dyr.x>200)A.dyr.x=250,A.dyr.y=24;rolleSteg(h.start,true);if(n)KAM.hånd=0}
@@ -21,7 +23,7 @@ function stoppHistorie(){if(!HIST)return;ryddHistorie();nyPlan(planlagt(minutt()
 function rolleSteg(S,start){for(const k of['a','b','d','k']){const o=S[k],a=HIST.r[k];if(!o)continue;for(const q of['still','har','gjør','bærer'])if(q in o)a[q]=o[q];if(o.til||'z'in o)a.zm=o.z||0;if(k==='d')a.løper=!!o.løp;
     if(o.til){const F=o.til==='fang'&&fangplass(HIST.r.b);if(F){a.zm=F[2];HIST.fang=true}const[X,Y]=F?F:o.til==='disk'?[HIST.disk.b[0]-rekkevidde(dyrStill(HUND,'plukke',0),HIST.disk.b[1]),HIST.disk.b[1]]:o.til;a.sluttdir=o.dir||0;a.fart=o.fart||(k==='d'?(o.løp?270:110):start?118:104);if(hypot(a.x-X,a.y-Y)<3&&!a.borte){a.x=X;a.y=Y;if(o.dir)a.dir=o.dir;a.vei=[]}else a.vei=k==='d'&&!a.borte&&a.y>40?[[X,Y]]:rute(a,X,Y)}else if(o.dir)a.dir=o.dir}}
 function nesteSteg(){const s=HIST.h.steg[++HIST.i];if(!s){stoppHistorie();return}if(s.skjer)HENDER[s.skjer]();rolleSteg(s);HIST.se=s.se??s.si?.[0]??HIST.se;let sek=s.sek||0;
-  if(s.si){const[k,...l]=s.barn&&barnet(HIST.r[s.si[0]].i)?[s.si[0],...s.barn]:s.si,a=HIST.r[k],T=k==='d'?HUND.katt?O.sier.katt[0]:O.sier.hund[0]:l[NB()],M=T.tekst?T:null,ord=M?(M.intro||'')+M.tekst:T;sek=max(sek,1.5+ord.length*(M?.065:.055));if(k==='d')a.svar=t+min(sek,1.5);sier=[{a:a.n,tekst:ord,stor:M,til:t+sek}]}HIST.til=t+sek}
+  if(s.si){const[k,...l]=s.barn&&barnet(HIST.r[s.si[0]].i)?[s.si[0],...s.barn]:s.snø&&snøvær()?[s.si[0],...s.snø]:s.si,a=HIST.r[k],T=k==='d'?HUND.katt?O.sier.katt[0]:O.sier.hund[0]:l[NB()],M=T.tekst?T:null,ord=M?(M.intro||'')+M.tekst:T;sek=max(sek,1.5+ord.length*(M?.065:.055));if(k==='d')a.svar=t+min(sek,1.5);sier=[{a:a.n,tekst:ord,stor:M,til:t+sek}]}HIST.til=t+sek}
 function fortell(dt){for(const k of['a','b','d','k']){const a=HIST.r[k];if(!a)continue;if(!(a.svar>t))flytt(a,dt,a.fart||90);a.z=(a.z||0)+((a.zm||0)-(a.z||0))*min(1,dt*7)}const d=HIST.disk;if(d&&d.t<1){d.t=min(1,d.t+dt/d.tid);if(d.t>=1&&d.treff)kurvRist=t+1.2}
   if(HIST.i<0&&HIST.r.d.vei.length===0&&!HIST.r.a.vei.length&&!HIST.r.b.vei.length){HIST.spilt=t;nesteSteg();return}
   if(HIST.i>=0&&t>=HIST.til&&!['a','b','d','k'].some(k=>HIST.r[k]?.vei.length)&&!(d&&d.t<1))nesteSteg()}
