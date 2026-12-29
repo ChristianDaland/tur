@@ -117,7 +117,7 @@ function hent(a,dt){const e=a.ærend,p=e.til,d=e.d,fram=(x,y,dir,fart)=>{a.løpe
 const FRSTILL={sikte:'sikte',svinge:'svinge',kaste:'kaste',jubel:'jubel',bøye:'bøye',ta:'ta',ser:'se',bom:'se',venter:'se',hent:'se',tilbake:'se'};
 function diskSted(d){const f=d.t,x=lerp(d.a[0],d.b[0],f),y=lerp(d.a[1],d.b[1],f)+sin(f*pi)*d.sving;return[x,y,lerp(d.a[2],d.b[2],f)+sin(f*pi)*d.bue]}
 const rand=(a,b)=>a+(b-a)*Math.random();
-function liv(dt,E,m){if(REISE){reiseliv(dt);return}if(nyttårsliv(dt))return;if(HIST){fortell(dt);return}if(!nyttårsro()){kanskjeHistorie();if(!HIST)kanskjeKjært();if(!HIST)kanskjeNytt()}if(HIST)return;const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler,m);else if((G==='jobb'||G==='tur')&&oppgaver(G,m).join()!==opptatt)nyPlan(G,spoler,m);
+function liv(dt,E,m){if(nyttårsliv(dt))return;if(REISE){reiseliv(dt);return}if(HIST){fortell(dt);return}if(rekker(HISTLENGDE)){kanskjeHistorie();if(!HIST)kanskjeKjært();if(!HIST)kanskjeNytt()}if(HIST)return;const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler,m);else if((G==='jobb'||G==='tur')&&oppgaver(G,m).join()!==opptatt)nyPlan(G,spoler,m);
   for(const n of['p0','p1']){const a=A[n];if(a.svar>t){a.går=false;if(a.fr?.disk?.t<1)frisbee({...a,vei:[]},dt);continue}if(a.akt==='frisbee'&&(a.fr||!a.vei?.length)){frisbee(a,dt);continue}flytt(a,dt,98);if(!a.vei?.length){if(a.akt==='inne')a.borte=true;if(a.akt==='tur'){if(!a.borte){a.borte=true;a.hjem=t+7}else if(t>a.hjem){a.vei=[[250,118],[-600,118]];a.sluttdir=-1}}}}
   dyreliv(dt)}
 
@@ -217,13 +217,17 @@ function draw(dt){const m=minutt(),E=LYS=finnLys(m);t+=dt;værliv(dt);liv(dt,E,m
 
 // ---- Skjerm, berøring og valg ----
 let maksTetthet=2,treg=0,antall=0; // blir bildene for trege, tegnes de litt grovere
-function mål(){dpr=min(devicePixelRatio||1,maksTetthet);w=innerWidth;h=innerHeight;s0=max(h/800,w/(VX1-VX0));zoom=max(minZoom(),min(maxZoom,zoom));s=s0*zoom;klem();c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);return s0*dpr}
-let bygdFor=0,vent;addEventListener('resize',()=>{const q=mål();clearTimeout(vent);vent=setTimeout(()=>{if(q>bygdFor*1.25||q<bygdFor*.6){bygdFor=q;bygg()}},300)});
+// iPad kan oppgi målene for stående skjerm når appen startes liggende. Derfor måles lerretet slik det faktisk vises
+const skjerm=()=>[c.clientWidth||innerWidth,c.clientHeight||innerHeight];
+function mål(){dpr=min(devicePixelRatio||1,maksTetthet);[w,h]=skjerm();s0=max(h/800,w/(VX1-VX0));zoom=max(minZoom(),min(maxZoom,zoom));s=s0*zoom;klem();c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);return s0*dpr}
+let bygdFor=0,vent;const målIgjen=()=>{const q=mål();clearTimeout(vent);vent=setTimeout(()=>{if(q>bygdFor*1.25||q<bygdFor*.6){bygdFor=q;bygg()}},300)};addEventListener('resize',målIgjen);
+// Kommer det ingen beskjed om nye mål, oppdages det her, før bildet rekker å bli strukket
+const sjekkMål=()=>{const[b,y]=skjerm();if(b!==w||y!==h)målIgjen()};
 const replikk=n=>{const S=O.sier,v=l=>l[floor(Math.random()*l.length)];if(n==='dyr')return v(HUND.katt?S.katt:S.hund);const V=tempNå();if(V&&Math.random()<.3)return v(O.vær.sier[V.temp<=-8&&V.type!=='mars'&&V.type!=='manen'?'kaldt':V.temp>=26&&V.type!=='manen'?'varmt':V.type]);const a=AVT[A[n].i];if(a.navn&&Math.random()<.3)return S.navn(a.navn);return v(S[A[n].akt]&&Math.random()<.65?S[A[n].akt]:barnet(A[n].i)?S.barn:S.voksen).replace('{}',O.v[a.drikker].toLowerCase())};
 function svar(n){if(HIST||REISE)return;const a=A[n];a.svar=t+2.6;sier=[...sier.filter(q=>q.a!==n),{a:n,tekst:replikk(n),til:t+2.6}]}
 function trykk(px,py){const[X,Y]=iVerden(px,py);for(const n of['dyr','p1','p0']){const a=A[n],f=fs(a.y);if(!a.borte&&abs(X-a.x-(n==='dyr'?0:a.dir*10))<(n==='dyr'?max(40,110*HUND.cm):38)*f&&Y<a.y+14&&Y>a.y-(n==='dyr'?max(50,160*HUND.cm):182*a.sk)*f){svar(n);break}}}
 const spol=på=>{spoler=på;if(på&&offset===null)offset=minutt();$('spol').setAttribute('aria-pressed',på)};$('t').oninput=()=>{spol(false);offset=+$('t').value};$('nå').onclick=()=>{spol(false);offset=null};$('spol').onclick=()=>spol(!spoler);
-let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå){treg=antall=0;return}treg+=dt;if(++antall===90){if(treg/90>.036&&dpr>1){maksTetthet=max(1,dpr-.5);mål()}treg=antall=0}if(spoler)offset=(offset+dt*24)%1440;if(!REISE&&(L.år!==årstid(L.sted)||L.sted!==SET.plass||L.kjt!==SET.bil)){if(L.år!==årstid(L.sted)||L.kjt!==SET.bil||!startReise()){bygg();return}}draw(dt);
+let sist=0,tekst='';function løkke(ts){requestAnimationFrame(løkke);sjekkMål();const dt=min(.05,(ts-sist)/1000||0);sist=ts;if(!klarNå){treg=antall=0;return}treg+=dt;if(++antall===90){if(treg/90>.036&&dpr>1){maksTetthet=max(1,dpr-.5);mål()}treg=antall=0}if(spoler)offset=(offset+dt*24)%1440;if(!REISE&&(L.år!==årstid(L.sted)||L.sted!==SET.plass||L.kjt!==SET.bil)){if(L.år!==årstid(L.sted)||L.kjt!==SET.bil||!startReise()){bygg();return}}draw(dt);
   const m=floor(minutt());videre();const x=String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(x!==tekst){tekst=x;$('tid').textContent=x;$('tv').textContent=x;$('t').value=m}$('tid').hidden=!SET.klokke;$('tid').classList.toggle('borte',urSynlig());$('temp').classList.toggle('borte',skiltSynlig())}
 // Reiser av seg selv til et tilfeldig sted, så ofte som det er valgt i menyen. Alle stedene kommer før noen gjentas.
 // Tiden går også når appen er lukket. Om natten, midt i en historie og mens menyen er åpen, venter de

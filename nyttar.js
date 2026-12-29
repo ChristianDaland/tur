@@ -8,7 +8,12 @@ const SHOW=300,KVELD=6*3600,ETTER=2400,NYTEKST={
     klar:['Any minute now!','I have the glasses!'],klarBarn:['Any minute now!','I have the glasses!'],tell:['Three!','Two!','One!'],godt:'Happy New Year!',skål:['Cheers!','Here is to the new year!','Cheers with apple juice!'],se:['Oooh!','Look at that one!','So pretty!','That was a big one!','Oh wow!','That one was gold!','So many colours!','Look, here come more!','This is magical','Bang!'],gjemt:['{Dyr} is safe in the car'],slutt:['What a show!','It will be a good year'],knapp:'See New Year’s Eve now',stopp:'Stop New Year’s Eve',hjelp:'The rockets come on their own on New Year’s Eve, and the fireworks start at 00:00. Here you can see it in advance.'}};
 const NYT=()=>NYTEKST[NB()?'en':'nb'];
 let nesteRakett=null,nySist=null,RAK=[],nySi=[];
-const nyttårstid=()=>{if(nyDemo!==null)return t-nyDemo;if(offset!==null||spoler)return null;const d=klokkeNå(),s=d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000;return d.getMonth()===11&&d.getDate()===31?s-86400:d.getMonth()===0&&d.getDate()===1?s:null};
+const nyttårstid=()=>{if(nyDemo!==null)return t-nyDemo;const T=ekteNyttår();if(T===null)return null;
+  // Er tiden stilt for hånd, går klokken tilbake til den ekte like før midnatt, så ingen går glipp av rakettene
+  if(offset!==null||spoler){if(T<-600||T>SHOW||!$('panel').hidden)return null;spol(false);offset=null}return T};
+const ekteNyttår=()=>{const d=klokkeNå(),s=d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000;return d.getMonth()===11&&d.getDate()===31?s-86400:d.getMonth()===0&&d.getDate()===1?s:null};
+// Rekker noe som varer i sek sekunder å bli ferdig før festen begynner? Festen begynner FØRFEST sekunder før midnatt
+const FØRFEST=70,rekker=sek=>{const T=nyttårstid();return T===null||T>=SHOW||T+sek<-FØRFEST};
 const nyttåret=()=>{const d=klokkeNå();return d.getFullYear()+(d.getMonth()===11?1:0)};
 // Like før og under fyrverkeriet starter ingen historier, nyheter eller reiser av seg selv
 const nyttårsro=(før=180)=>{const T=nyttårstid();return T!==null&&T>-før&&T<SHOW};
@@ -76,7 +81,7 @@ function fest(dt,T){const H=HIST,{a,b,d}=H.r,S=NYT(),u=T-H.skift,gang=(n,f)=>{if
   // Har de mistet starten, hopper de over nedtellingen, men ikke skålen
   gang('plass',()=>{still('flaske','glassTo');gå(a,X,112,1);gå(b,X+festAvst(a,b),112,-1)});
   if(T>-45)gang('klar',()=>T<-12&&nyKort(a,S.klar[0]));if(T>-38)gang('klar2',()=>T<-12&&nyKort(b,S.klar[1]));for(const i of[0,1,2])if(T>-3+i)gang('tell'+i,()=>T<0&&nyKort(i%2?b:a,S.tell[i],1));
-  if(T>=0){if(d.redd===undefined||!d.redd&&!d.borte){d.redde=1e9;skrem()}smellene(T,H)}
+  if(T>=0&&!d.redd&&!d.borte){d.redde=1e9;skrem()}
   if(T<0)return;
   const klemmer=voksne(),kysser=klemmer&&erPar()&&SET.kjær!==false&&!ROM(L.sted);
   if(u>=0)gang('sprett',()=>{still('sprett','glassJubel');H.kork=t;nyKort(a,S.godt,3.4);visTittel(S.godt)});if(u>1.2)gang('godt',()=>nyKort(b,S.godt,3));
@@ -97,14 +102,20 @@ function stoppNyttår(){const dm=nyDemo!==null;nyDemo=null;if(HIST?.nyttår){HIS
 const BOLK=[['peon','peon','ring'],['palme','palme','krysantemum'],['glitter','peon'],['krysantemum','ring','peon'],['palme','glitter'],['peon','krysantemum','palme','ring']];
 // Der den store klokken står, kommer årstallet ved siden av den, eller under den på smale skjermer
 const årstall=om=>{const ur=urSynlig();rakett('tall',{fra:t+om,x:ur&&w>=700?.62:.5,y:ur&&w<700?.55:.24,r:ur&&w>=700?1:1.2,f:'#ffe08a'})};
-function smellene(T,H){if(H.skift<2&&T>=0&&!H.gjort.has('åpning')){H.gjort.add('åpning');[.12,.32,.68,.88].forEach((x,i)=>rakett(i%2?'peon':'krysantemum',{fra:t-STIG*.75+i*.12,x,y:.34+.1*(i%3===0),r:1}));årstall(1.6);H.nesteSmell=t+3.4}
+// Rakettene går etter klokken alene, og venter aldri på noen: de kommer også om festen skulle være forsinket.
+// Den første smeller nøyaktig klokken 00:00:00
+let SHOWET=null;
+function rakettklokke(T){if(T===null||T<0||T>=SHOW){SHOWET=null;return}SHOWET??={sent:T>2,gjort:new Set,nesteSmell:0};smellene(T,SHOWET)}
+function smellene(T,H){if(!H.sent&&!H.gjort.has('åpning')){H.gjort.add('åpning');[.12,.32,.68,.88].forEach((x,i)=>rakett(i%2?'peon':'krysantemum',{fra:t-T-STIG+[0,.24,.12,.36][i],x,y:.34+.1*(i%3===0),r:1}));årstall(1.6);H.nesteSmell=t+3.4}
   if(t<H.nesteSmell||T>SHOW-2)return;const finale=T>SHOW-34,l=BOLK[floor(T/22)%BOLK.length];rakett(finale&&Math.random()<.45?'palme':ettAvdem(l));if(!finale&&Math.random()<.22){const x=rand(.12,.36),y=rand(.16,.4),f=ettAvdem(FYRFARGER);rakett('peon',{x,y,f,r:.85});rakett('peon',{x:1-x,y,f,r:.85})}
   if(T>SHOW-9&&!H.gjort.has('tall2')){H.gjort.add('tall2');årstall(0)}
   // Det puster litt innimellom, så røyken får legge seg
   H.nesteSmell=t+(finale?rand(.28,.55):T%22>18.5?rand(1.6,2.3):rand(.5,1.2))}
 // Kalles først i liv(). Svarer ja når festen styrer figurene
-function nyttårsliv(dt){const T=nyttårstid();if(T===null||T<-KVELD||T>ETTER){if(HIST?.nyttår)stoppHistorie();nesteRakett=null;return false}
-  kveldsraketter(T);if(HIST?.nyttår){fest(dt,T);return true}if(HIST||T<-70||T>SHOW-20)return false;if(!nå)return false;begynnFest(T);return true}
+function nyttårsliv(dt){const T=nyttårstid();rakettklokke(T);if(T===null||T<-KVELD||T>ETTER){if(HIST?.nyttår)stoppHistorie();nesteRakett=null;return false}
+  kveldsraketter(T);if(HIST?.nyttår){fest(dt,T);return true}if(T<-FØRFEST||T>SHOW-20)return false;
+  // Er noe annet i gang når festen skal begynne, må det vike
+  if(REISE){hoppReise();return false}if(HIST)stoppHistorie();if(!nå)return false;begynnFest(T);return true}
 function startDemo(){if(REISE||!klarNå)return false;if(HIST)stoppHistorie();nyDemo=t+18;return true}
 
 // ---- Tingene de holder, og stillingene ----

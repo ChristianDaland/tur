@@ -12,7 +12,9 @@ const NB=()=>document.documentElement.lang==='nb'?0:1;
 const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
 // Den voksne mannen måker. Er det ingen eller to av dem, tar den som er størst det, eller hvem som helst
 const hvemMåker=()=>{const v=[0,1].map(i=>barnet(i)?AVT[i].kjønn==='gutt'?1:0:AVT[i].kjønn==='mann'?3:2);return v[0]===v[1]?floor(Math.random()*2):v[0]>v[1]?0:1};
-function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h))return false;
+// Den lengste historien varer i omtrent 45 sekunder, og de skal rekke å gå på plass også. På nyttårsaften starter ingen som ikke rekker å bli ferdig
+const HISTLENGDE=150;
+function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h)||!rekker(HISTLENGDE))return false;
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),D=h.dame?[0,1].filter(i=>['dame','jente'].includes(AVT[i].kjønn)):[],i=D.length===1?D[0]:l?(k[0]??r[0]??0):h.måker?hvemMåker():floor(Math.random()*2);
   begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr,...(h.kunde?{k:lagKunde()}:{})});forrigeHist=n;merk('tur-historier',n);visTittel(navnet(h));return true}
 // Setter i gang en historie, eller et av øyeblikkene i kjaere.js
