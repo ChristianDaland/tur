@@ -30,7 +30,7 @@ const tema=(i,l=i.språk)=>{const f=s=>TEMA[l].find(([,r])=>r.test(s))?.[0];retu
 const DØDE=/(?<![a-zæøå])(?:død|døde|dør)(?![a-zæøå])|\bdies\b|\bdead\b|\bdied\b|obituar/i,minnes=l=>new Set(l.filter(i=>DØDE.test([i.tittel,...i.emner].join(' | '))).flatMap(i=>i.tittel.match(/[A-ZÆØÅ][\wæøåéü’-]+ [A-ZÆØÅ][\wæøåéü’-]+/g)||[]));
 // Hele setninger fra teksten til saken, akkurat slik de står. Løse sitater uten navn på den som sier det, hoppes over
 const setninger=s=>s.split(/\n+|(?<=[.!?»”]|[.!?]['’])(?<!\b[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|vs|No|Rev|Jr|Sr)\.)\s+(?=[A-ZÆØÅ«–“‘’'])/).map(x=>x.trim()).filter(x=>x.length>=20&&x.length<=190&&/[.!?»”]['’]?$/.test(x)&&(!/^[–-]/.test(x)||/(?:sier|seier|skriver|skriv|opplyser|melder|forteller|fortel|ifølge|meiner|mener|siger|skriver|fortæller)/.test(x))&&!/^(?:les også|sjå også|se også|læs også|foto|plus[,:]|by )/i.test(x));
-const DØGN=864e5,NYTT={nøkkel:'',tid:0,saker:[]},lestNytt=new Set;let nesteNytt=null,nyttHenter=null;
+const DØGN=864e5,NYTT={nøkkel:'',tid:0,saker:[]},lestNytt=new Set;let nesteNytt=null,nyttHenter=null,nyttIgjen=0;
 const renTekst=s=>s.replace(/[\u00ad\u200b]/g,'').trim();
 function lesStrøm(s,språk,strøm){const K=KILDER[språk];const d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))return[];return[...d.querySelectorAll('item')].map(e=>{const g=n=>[...e.children].find(c=>c.nodeName===n)?.textContent||'';return{tittel:renTekst(g('title')),lenke:g('link').trim(),tekst:renTekst(g('description')),dato:Date.parse(g('pubDate')),emner:[...e.children].filter(c=>c.nodeName==='category').map(c=>c.textContent),kilde:K.navn,språk,strøm}}).filter(i=>K.lenke.test(i.lenke)&&Number.isFinite(i.dato)&&i.dato<Date.now()+36e5)}
 // Sakene ligger bare i minnet, og hentes på nytt etter et kvarter
@@ -60,9 +60,10 @@ HENDER.nytt=()=>{lestNytt.add(HIST.h.steg[HIST.i].sak.lenke)};
 // Vanlig snakkeboble, men med flere linjer når det som sies, er langt
 function nyttBoble(q,X,y,a){const W=min(w-28,h<500?420:360)-26,L=[];let l='';for(const o of q.tekst.split(' ')){const n=l?l+' '+o:o;if(l&&g.measureText(n).width>W){L.push(l);l=o}else l=n}L.push(l);
   const b=max(...L.map(l=>g.measureText(l).width))/2+13,H=L.length*21+11,x=max(b+8,min(w-b-8,X)),bunn=max(y+8,H+8);g.globalAlpha=a;g.fillStyle='rgba(255,253,246,.95)';g.beginPath();g.roundRect(x-b,bunn-H,b*2,H,16);g.moveTo(X-6,bunn-1);g.lineTo(X,bunn+7);g.lineTo(X+6,bunn-1);g.fill();g.fillStyle='#22302f';L.forEach((l,i)=>g.fillText(l,x,bunn-H+22+i*21));g.globalAlpha=1}
-// Av seg selv: oftest når de har kaffepause, ellers sjeldnere
-function kanskjeNytt(){nesteNytt??=t+rand(35,60);if(!SET.nyheter||spoler||offset!==null||t<nesteNytt||nå==='natt'||!$('panel').hidden)return;if(opptatteNå()){nesteNytt=t+5;return}nesteNytt=t+(nå==='kaffe'?rand(200,330):rand(480,720));
-  hentNytt().then(l=>{const kan=!HIST&&!REISE&&klarNå&&$('panel').hidden&&!opptatteNå()&&nå!=='natt'&&SET.nyheter;if(!l.length)return;if(kan)startNytt(velgSaker(l));else nesteNytt=t+10}).catch(()=>{nesteNytt=t+rand(300,420)})}
+// Av seg selv: et par minutter etter forrige samtale, så nyhetene fyller tiden mellom historiene. Er en historie like om hjørnet, får den gå først.
+// Da snakker de om én eller to saker om gangen. Når alle sakene er fortalt, går det lenger tid før de tar dem opp igjen
+function kanskjeNytt(){nesteNytt??=t+rand(20,40);if(!SET.nyheter||spoler||offset!==null||t<nesteNytt||nå==='natt'||!$('panel').hidden)return;if(opptatteNå()||SET.historier!==false&&nesteHist!==null&&nesteHist-t<20){nesteNytt=t+5;return}nesteNytt=t+60;
+  hentNytt().then(l=>{const kan=!HIST&&!REISE&&klarNå&&$('panel').hidden&&!opptatteNå()&&nå!=='natt'&&SET.nyheter;if(!l.length)return;if(!kan){nesteNytt=t+10;return}if(l.every(i=>lestNytt.has(i.lenke))&&t<(nyttIgjen||=t+rand(420,600))){nesteNytt=t+30;return}nyttIgjen=0;startNytt(velgSaker(l,Math.random()<.5?1:2))}).catch(()=>{nesteNytt=t+rand(300,420)})}
 const nyttRader=()=>{for(const e of document.querySelectorAll('.nyttrad'))e.hidden=!SET.nyheter;$('typerad').hidden=!SET.nyheter||NB()};
 function nyttSpråk(){if(HIST?.nytt)stoppHistorie();$('nyhetstype').replaceChildren(...['norge','danmark','verden'].map(k=>new Option(O.nytt[k],k)));$('nyhetstype').value=SET.nyhetstype;nyttRader()}
 $('nyheter').checked=SET.nyheter;$('nyheter').onchange=()=>{SET.nyheter=$('nyheter').checked;if(!SET.nyheter&&HIST?.nytt)stoppHistorie();husk();nyttRader()};

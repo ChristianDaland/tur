@@ -7,7 +7,15 @@ function tegnHvem(){const h=$('folk');h.replaceChildren(...SET.avatarer.map((a,i
 function tegnDyrvalg(){const h=$('dyrene');h.replaceChildren(...DYRSLAG.map((s,i)=>lag('div',{className:'kort'},lag('button',{className:'velg','aria-pressed':SET.dyr===s,onclick:()=>{SET.dyr=s;husk();tegnDyrvalg();tegnHistorier();byggFolk();h.children[i].firstChild.focus()}},dyrMini(s),lag('span',{textContent:O.slag[s]})))))}
 function tegnSteder(){$('stedene').replaceChildren(...Object.keys(STEDER).map(n=>lag('button',{'aria-pressed':SET.plass===n,onclick:()=>{if(SET.plass===n)return;SET.plass=n;husk();værlinje();tegnSteder();tegnHistorier();lerretTekst();if(!startReise())bygg();$('stedene').querySelector('[aria-pressed=true]').focus()}},O.steder[n])))}
 function tegnBiler(){$('bilene').replaceChildren(...Object.keys(KJT).map(n=>lag('button',{'aria-pressed':SET.bil===n,onclick:()=>{if(SET.bil===n)return;SET.bil=n;husk();tegnBiler();lerretTekst();if(REISE)hoppReise();else if(HIST)stoppHistorie();$('bilene').querySelector('[aria-pressed=true]').focus()}},O.biler[n])))}
-$('hopp').onclick=hoppReise;$('videre').checked=!!SET.videre;$('videre').onchange=()=>{SET.videre=$('videre').checked;husk()};
+$('hopp').onclick=hoppReise;
+// Hvor ofte de reiser av seg selv, og hvor lenge det er mellom historiene
+const tidstekst=m=>m===1440?O.døgn:m%60?m===1?O.minutt:O.minutter.replace('{}',m):m===60?O.time:O.timer.replace('{}',m/60);
+function tidsvalg(){$('reisevalg').replaceChildren(new Option(O.reisManuelt,'manuelt'),new Option(O.reisAuto,'auto'));$('reisevalg').value=SET.reis?'auto':'manuelt';$('reisetid').replaceChildren(...REISETID.map(m=>new Option(tidstekst(m),m)));$('reisetid').value=SET.reis||60;$('histtid').replaceChildren(...HISTTID.map(m=>new Option(tidstekst(m),m)));$('histtid').value=SET.histtid;tidsrader()}
+const tidsrader=()=>{$('reiserad').hidden=$('reisehjelp').hidden=!SET.reis;$('histrad').hidden=SET.historier===false};
+// Tiden til neste reise regnes fra da valget ble gjort
+const settReis=m=>{SET.reis=m;ANKOMST={sted:SET.plass,tid:Date.now()};lagre('tur-reise',ANKOMST);husk();tidsrader()};
+$('reisevalg').onchange=()=>settReis($('reisevalg').value==='auto'?+$('reisetid').value:0);$('reisetid').onchange=()=>settReis(+$('reisetid').value);
+$('histtid').onchange=()=>{SET.histtid=+$('histtid').value;if(!HIST)nesteHist=t+SET.histtid*60;husk()};
 const lerretTekst=()=>c.setAttribute('aria-label',O.lerret[SET.plass].replace('{}',O.medBil[SET.bil]));
 function tegnHistorier(){$('historiene').replaceChildren(...Object.entries(HISTORIER).map(([n,h])=>{const kan=kanSpille(h),på=HIST?.n===n;return lag('button',{'aria-pressed':på,disabled:!kan,onclick:()=>{if(på){stoppHistorie();tegnHistorier();return}if(startHistorie(n))vis(false)}},h.navn[NB()],...(kan?[]:[lag('small',{textContent:O.krav[h.krav]})]))}))}
 let redNr=0,forsink;const FARGER=['hud','øyne','hår','jakke','bukse','sko','plaggfarge','skjerffarge'];
@@ -45,11 +53,11 @@ function skjema(){const a=SET.avatarer[redNr],f=$('felt');$('prøve').setAttribu
 let endretFolk=false;function lukkRediger(){clearTimeout(forsink);cancelAnimationFrame(snurrer);FIG=null;$('panel').classList.remove('stor');$('rediger').hidden=true;$('hoved').hidden=false;tegnHvem();if(endretFolk){endretFolk=false;if(SET.med.includes(redNr))byggFolk()}}
 const valgliste=(id,l)=>{const e=$(id);e.replaceChildren(...l.map(([v,n])=>new Option(n,v)));e.value=SET[id]};
 function språk(){const s=TEKST[SET.språk]?SET.språk:'nb';O=TEKST[s];document.documentElement.lang=s;document.title=O.tittel;for(const e of document.querySelectorAll('[data-t]'))e.textContent=O[e.dataset.t];$('valg').setAttribute('aria-label',O.valg);$('snuV').setAttribute('aria-label',O.snuV);$('snuH').setAttribute('aria-label',O.snuH);lerretTekst();
-  valgliste('gjør',[['auto',O.auto],...Object.entries(O.plan)]);valgliste('år',[['auto',O.kalender],...['vår','sommer','høst','vinter'].map(k=>[k,O[k]])]);valgliste('sted',[['her',O.pos.valg],...Object.keys(BYER).map(k=>[k,k])]);valgliste('språk',[['nb','Norsk'],['en','English']]);$('språk').value=s;nyttSpråk()}
+  valgliste('gjør',[['auto',O.auto],...Object.entries(O.plan)]);valgliste('år',[['auto',O.kalender],...['vår','sommer','høst','vinter'].map(k=>[k,O[k]])]);valgliste('sted',[['her',O.pos.valg],...Object.keys(BYER).map(k=>[k,k])]);valgliste('språk',[['nb','Norsk'],['en','English']]);$('språk').value=s;tidsvalg();nyttSpråk()}
 for(const id of['gjør','år','sted','språk'])$(id).onchange=()=>{SET[id]=$(id).value;husk();if(id==='gjør'&&HIST)stoppHistorie();if(id==='år')bygg().then(tegnHistorier);if(id==='sted'){if(SET.sted==='her')finnPos();vPrøv=0;hentVær()}visVær();nyttRader();if(id==='språk'){språk();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier()}};
 $('klokke').checked=SET.klokke;$('klokke').onchange=()=>{SET.klokke=$('klokke').checked;husk()};
 $('kjær').checked=SET.kjær!==false;$('kjær').onchange=()=>{SET.kjær=$('kjær').checked;husk()};
-$('autohist').checked=SET.historier!==false;$('autohist').onchange=()=>{SET.historier=$('autohist').checked;husk()};
+$('autohist').checked=SET.historier!==false;$('autohist').onchange=()=>{SET.historier=$('autohist').checked;husk();tidsrader()};
 const vis=på=>{if(!på&&!$('rediger').hidden)lukkRediger();$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);if(på){værlinje();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier()}(på?$('lukk'):$('valg')).focus()};
 $('valg').onclick=()=>vis($('panel').hidden);$('lukk').onclick=()=>vis(false);$('tilbake').onclick=()=>{lukkRediger();$('folk').children[redNr].lastChild.focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)$('rediger').hidden?vis(false):$('tilbake').click()});

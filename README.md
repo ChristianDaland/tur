@@ -27,6 +27,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `nyheter.js` | dagens nyheter: henting, siling og samtalen |
 | `forteller.js` | spiller historiene |
 | `tegn/broyte.js` | brøytebilen, snøen den sprøyter over leiren, og snøskuffen |
+| `tegn/maleri.js` | maleriet som renner ut i regnet, og mannen som går forbi og kjøper det |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `zoom.js` | zoom og flytting med fingrene |
 | `tegn/lemmer.js` | armer og bein, med omriss, klær og myk bøy i leddene |

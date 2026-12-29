@@ -12,7 +12,7 @@ function zoomSteg(dt){if(REISE)KAM.hel=true;if(KAM.hel){if(!fri()){zoom=1;s=s0;K
   if(HIST&&fri()&&!(KAM.hånd>t)){KAM.y+=(VY1-(-62+h/s/2)-KAM.y)*min(1,dt*1.6)}else if(!fri()&&!(KAM.hånd>t))KAM.y*=1-min(1,dt*1.6);klem()}
 const helt=()=>{KAM.hel=true;KAM.hånd=0};
 {const F=new Map;let ned=null,klyp=null;
-  const begynn=()=>{const p=[...F.values()];if(p.length===1)ned={x:p[0].x,y:p[0].y,kx:KAM.x,ky:KAM.y,flyttet:!!klyp};if(p.length===2){const[a,b]=p,m=[(a.x+b.x)/2,(a.y+b.y)/2];klyp={d:max(20,hypot(a.x-b.x,a.y-b.y)),z:zoom,sted:iVerden(...m)};ned=null;KAM.hel=false}if(!p.length)ned=klyp=null};
+  const begynn=()=>{const p=[...F.values()];if(p.length===1)ned={x:p[0].x,y:p[0].y,kx:KAM.x,ky:KAM.y,flyttet:!!klyp};if(p.length===2){const[a,b]=p,m=[(a.x+b.x)/2,(a.y+b.y)/2];klyp={d:max(20,hypot(a.x-b.x,a.y-b.y)),z:zoom,sted:iVerden(...m)};ned=null;KAM.hel=false;KAM.hånd=t+20}if(!p.length)ned=klyp=null};
   c.addEventListener('pointerdown',e=>{if(F.size>1)return;F.set(e.pointerId,{x:e.clientX,y:e.clientY});try{c.setPointerCapture(e.pointerId)}catch{}begynn()});
   c.addEventListener('pointermove',e=>{const f=F.get(e.pointerId);if(!f)return;f.x=e.clientX;f.y=e.clientY;if(REISE)return;
     if(F.size===2){const[a,b]=[...F.values()];settZoom(klyp.z*hypot(a.x-b.x,a.y-b.y)/klyp.d,(a.x+b.x)/2,(a.y+b.y)/2,klyp.sted);KAM.hånd=t+20;skarpere()}
