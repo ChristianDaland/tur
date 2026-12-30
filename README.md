@@ -66,6 +66,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/camping.cjs` | utflukten til campingplassen med alle dyr, språk og barn, og at den kan avbrytes når som helst |
 | `test/sykkeltur.cjs` | sykkelturen med alle dyr og språk, små dyr i kurven, og at den kan avbrytes når som helst |
 | `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fire sekunder |
+| `test/dybde.cjs` | bålet og dampen skinner ikke gjennom dem som går foran |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |
