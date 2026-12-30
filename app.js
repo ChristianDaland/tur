@@ -120,7 +120,7 @@ function hent(a,dt){const e=a.ærend,p=e.til,d=e.d,fram=(x,y,dir,fart)=>{a.løpe
 const FRSTILL={sikte:'sikte',svinge:'svinge',kaste:'kaste',jubel:'jubel',bøye:'bøye',ta:'ta',ser:'se',bom:'se',venter:'se',hent:'se',tilbake:'se'};
 function diskSted(d){const f=d.t,x=lerp(d.a[0],d.b[0],f),y=lerp(d.a[1],d.b[1],f)+sin(f*pi)*d.sving;return[x,y,lerp(d.a[2],d.b[2],f)+sin(f*pi)*d.bue]}
 const rand=(a,b)=>a+(b-a)*Math.random();
-function liv(dt,E,m){ugleliv();festliv(dt);if(nyttårsliv(dt))return;if(REISE){reiseliv(dt);return}if(HIST){fortell(dt);return}if(rekker(HISTLENGDE)){kanskjeFest();if(!HIST)kanskjeHistorie();if(!HIST)kanskjeKjært();if(!HIST)kanskjeNytt()}if(HIST)return;const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler,m);else if((G==='jobb'||G==='tur'||G==='bål')&&oppgaver(G,m).join()+kveldsbolk(G,m)!==opptatt)nyPlan(G,spoler,m);
+function liv(dt,E,m){ugleliv();festliv(dt);if(nyttårsliv(dt))return;if(REISE){reiseliv(dt);return}if(HIST){fortell(dt);return}if(rekker(HISTLENGDE)){kanskjeFest();if(!HIST)kanskjeHistorie();if(!HIST)kanskjeKjært();if(!HIST)kanskjeNytt()}if(HIST)return;const G=planlagt(m,E);if(G!==nå)nyPlan(G,!nå||spoler,m);else if((G==='jobb'||G==='tur'||G==='bål'&&!A.p0.vei?.length&&!A.p1.vei?.length)&&oppgaver(G,m).join()+kveldsbolk(G,m)!==opptatt)nyPlan(G,spoler,m);
   for(const n of['p0','p1']){const a=A[n];if(a.svar>t){a.går=false;if(a.fr?.disk?.t<1)frisbee({...a,vei:[]},dt);continue}if(a.akt==='frisbee'&&(a.fr||!a.vei?.length)){frisbee(a,dt);continue}flytt(a,dt,98);if(!a.vei?.length){if(a.akt==='inne')a.borte=true;if(a.akt==='tur'){if(!a.borte){a.borte=true;a.hjem=t+7}else if(t>a.hjem){a.vei=[[250,118],[-600,118]];a.sluttdir=-1}}}}
   dyreliv(dt)}
 
