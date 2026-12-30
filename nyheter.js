@@ -1,15 +1,15 @@
 // Dagens nyheter: de to snakker seg gjennom noen saker. Den ene forteller hva som står der, og den andre spør og svarer.
 // På norsk kommer sakene fra NRK, for Danmark fra DR (på dansk), og på engelsk fra The New York Times. Alle gir ut RSS-strømmer til privat bruk: tekst og titler er uendret,
-// den som forteller, sier hvem som har skrevet saken, og ingenting lagres
+// den som forteller, sier hvem som har skrevet saken, og ingenting av det lagres. Appen husker bare noen tall som viser hvilke saker som er fortalt
 if(typeof SET.nyheter!=='boolean')SET.nyheter=true;if(!['norge','danmark','verden'].includes(SET.nyhetstype))SET.nyhetstype='norge';delete SET.fylke;
 // NRK har en egen strøm med hyggelige historier, valgt av redaksjonen, og en for hvert land
 const LAND=['usa','storbritannia','sverige','danmark','frankrike','spania','tyskland','kina','urix/toppsaker','romfart','arkeologi'],HYGGELIG='hyggelige-historier',UTENFOR=/^(?:danmark|sverige|finland|island|storbritannia|england|irland|frankrike|italia|spania|portugal|tyskland|nederland|polen|hellas|europa|usa|canada|japan|kina|india|australia|asia|afrika|midtøsten|sør-amerika|urix|utenriks|verden|paven.*|vatikanet)$/i;
-const NRK={norge:[HYGGELIG,'toppsaker','nyheter/siste','kultur/siste','kultur/toppsaker','musikk','film'],verden:[...LAND,HYGGELIG,'toppsaker','kultur/siste','musikk','film']};
+const NRK={norge:[HYGGELIG,'toppsaker','nyheter/siste','kultur/siste','kultur/toppsaker','musikk','film','kunst','mat','natur','teknologi','arkitektur',...['vestland','rogaland','sorlandet','nordland','troms','trondelag','mr','innlandet','buskerud','ostfold'].map(f=>f+'/siste')],verden:[...LAND,HYGGELIG,'toppsaker','kultur/siste','musikk','film','kunst','mat','natur','teknologi','arkitektur']};
 // Strømmene, og hva sakene i dem handler om når overskriften ikke sier det
-const KILDER={nb:{navn:'NRK',url:f=>`https://www.nrk.no/${f}.rss`,lenke:/^https:\/\/www\.nrk\.no\//,strømmer:()=>NRK[SET.nyhetstype],tema:{[HYGGELIG]:'folk',romfart:'teknologi',arkeologi:'teknologi','kultur/siste':'kultur','kultur/toppsaker':'kultur',musikk:'kultur',film:'kultur'}},
+const KILDER={nb:{navn:'NRK',url:f=>`https://www.nrk.no/${f}.rss`,lenke:/^https:\/\/www\.nrk\.no\//,strømmer:()=>NRK[SET.nyhetstype],tema:{[HYGGELIG]:'folk',romfart:'teknologi',arkeologi:'teknologi','kultur/siste':'kultur','kultur/toppsaker':'kultur',musikk:'kultur',film:'kultur',kunst:'kultur',mat:'mat',teknologi:'teknologi',arkitektur:'bygg'}},
   // DR lar ikke nettlesere hente strømmene rett fra andre sider. En jobb på GitHub (.github/workflows/dr.yml) legger dem derfor på en egen gren
-  da:{navn:'DR',url:f=>`https://raw.githubusercontent.com/ChristianDaland/tur/dr/${f}.xml`,lenke:/^https:\/\/www\.dr\.dk\//,strømmer:()=>Object.keys(KILDER.da.tema),tema:{kultur:'kultur',musik:'kultur',viden:'teknologi',vejret:'vær',penge:'',indland:'',kbh:'',sjaelland:'',fyn:'',nord:'',oestjylland:'',bornholm:''}},
-  en:{navn:'The New York Times',url:f=>`https://rss.nytimes.com/services/xml/rss/nyt/${f}.xml`,lenke:/^https:\/\/(?:www\.)?nytimes\.com\//,strømmer:()=>Object.keys(KILDER.en.tema),tema:{Music:'kultur',Movies:'kultur',ArtandDesign:'kultur',Dance:'kultur',Travel:'reise',DiningandWine:'mat',RealEstate:'bygg',Science:'teknologi',Space:'teknologi',PersonalTech:'teknologi',Economy:'penger',Weather:'vær',Soccer:'sport'}}};
+  da:{navn:'DR',url:f=>`https://raw.githubusercontent.com/ChristianDaland/tur/dr/${f}.xml`,lenke:/^https:\/\/www\.dr\.dk\//,strømmer:()=>Object.keys(KILDER.da.tema),tema:{kultur:'kultur',musik:'kultur',viden:'teknologi',vejret:'vær',penge:'',indland:'',kbh:'',sjaelland:'',fyn:'',nord:'',oestjylland:'',bornholm:'',syd:'',trekanten:'',vest:'',senestenyt:'',sporten:''}},
+  en:{navn:'The New York Times',url:f=>`https://rss.nytimes.com/services/xml/rss/nyt/${f}.xml`,lenke:/^https:\/\/(?:www\.)?nytimes\.com\//,strømmer:()=>Object.keys(KILDER.en.tema),tema:{Music:'kultur',Movies:'kultur',ArtandDesign:'kultur',Dance:'kultur',Travel:'reise',DiningandWine:'mat',RealEstate:'bygg',Science:'teknologi',Space:'teknologi',PersonalTech:'teknologi',Economy:'penger',Weather:'vær',Soccer:'sport',Arts:'kultur',Television:'kultur',Theater:'kultur','Books/Review':'kultur',FashionandStyle:'',tmagazine:''}}};
 const nyttMål=()=>NB()?'en':SET.nyhetstype==='danmark'?'da':'nb',kilden=()=>KILDER[nyttMål()];
 // Bare hyggelige saker. En sak med et eneste ord herfra i overskriften, emnene eller teksten blir ikke brukt. Det gjelder krig, politikk, kriminalitet, ulykker, sykdom, nød, sorg og sure anmeldelser.
 // Ordlistene er strenge med vilje: heller én fin sak for lite enn én trist for mye
@@ -30,42 +30,54 @@ const tema=(i,l=i.språk)=>{const f=s=>TEMA[l].find(([,r])=>r.test(s))?.[0];retu
 const DØDE=/(?<![a-zæøå])(?:død|døde|dør)(?![a-zæøå])|\bdies\b|\bdead\b|\bdied\b|obituar/i,minnes=l=>new Set(l.filter(i=>DØDE.test([i.tittel,...i.emner].join(' | '))).flatMap(i=>i.tittel.match(/[A-ZÆØÅ][\wæøåéü’-]+ [A-ZÆØÅ][\wæøåéü’-]+/g)||[]));
 // Hele setninger fra teksten til saken, akkurat slik de står. Løse sitater uten navn på den som sier det, hoppes over
 const setninger=s=>s.split(/\n+|(?<=[.!?»”]|[.!?]['’])(?<!\b[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|vs|No|Rev|Jr|Sr)\.)\s+(?=[A-ZÆØÅ«–“‘’'])/).map(x=>x.trim()).filter(x=>x.length>=20&&x.length<=190&&/[.!?»”]['’]?$/.test(x)&&(!/^[–-]/.test(x)||/(?:sier|seier|skriver|skriv|opplyser|melder|forteller|fortel|ifølge|meiner|mener|siger|skriver|fortæller)/.test(x))&&!/^(?:les også|sjå også|se også|læs også|foto|plus[,:]|by )/i.test(x));
-const DØGN=864e5,NYTT={nøkkel:'',tid:0,saker:[]},lestNytt=new Set;let nesteNytt=null,nyttHenter=null,nyttIgjen=0;
+const DØGN=864e5,NYTT={nøkkel:'',tid:0,saker:[]},MINNE=60;let nesteNytt=null,nyttHenter=null;
 const renTekst=s=>s.replace(/[\u00ad\u200b]/g,'').trim();
 function lesStrøm(s,språk,strøm){const K=KILDER[språk];const d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))return[];return[...d.querySelectorAll('item')].map(e=>{const g=n=>[...e.children].find(c=>c.nodeName===n)?.textContent||'';return{tittel:renTekst(g('title')),lenke:g('link').trim(),tekst:renTekst(g('description')),dato:Date.parse(g('pubDate')),emner:[...e.children].filter(c=>c.nodeName==='category').map(c=>c.textContent),kilde:K.navn,språk,strøm}}).filter(i=>K.lenke.test(i.lenke)&&Number.isFinite(i.dato)&&i.dato<Date.now()+36e5)}
-// Sakene ligger bare i minnet, og hentes på nytt etter et kvarter
+// Sakene ligger bare i minnet, og hentes på nytt etter fem minutter, eller etter ett når noen ber om nyheter selv
 const nyttNøkkel=()=>nyttMål()+(NB()?'':SET.nyhetstype);
-async function hentNytt(){const n=nyttNøkkel(),l0=nyttMål(),K=kilden(),F=K.strømmer(),hvor=l0==='en'?'':SET.nyhetstype;if(NYTT.nøkkel===n&&Date.now()-NYTT.tid<9e5)return NYTT.saker;if(nyttHenter?.n===n)return nyttHenter.p;
-  const p=(async()=>{const l=await Promise.all(F.map(async f=>{const stopp=new AbortController,ur=setTimeout(()=>stopp.abort(),12000);try{const r=await fetch(K.url(f),{credentials:'omit',signal:stopp.signal});return r.ok?lesStrøm(await r.text(),l0,f):null}catch{return null}finally{clearTimeout(ur)}}));if(l.every(x=>!x))throw 0;
-    // Helst fra den siste uken. Er det få saker, går vi lenger tilbake. Det NRK selv har merket som hyggelig, kommer først, og for verden det som skjer i andre land
-    const rå=l.flatMap(x=>x||[]),navn=[...minnes(rå)],sett=new Set,fine=rå.filter(i=>egnet(i,l0)&&tema(i)&&!(hvor==='norge'&&i.emner.some(e=>UTENFOR.test(e.trim())))&&!navn.some(x=>alt(i).includes(x))&&!sett.has(i.lenke)&&sett.add(i.lenke)),ny=i=>i.dato>Date.now()-7*DØGN,rang=i=>i.dato+(hvor==='verden'&&LAND.includes(i.strøm)?30*DØGN:0)+(i.strøm===HYGGELIG||/hyggelige historier/i.test(i.emner.join())?2*DØGN:0);
-    const nok=fine.filter(ny).length>=6,saker=fine.filter(i=>i.dato>Date.now()-(hvor==='verden'&&LAND.includes(i.strøm)?50:nok?7:21)*DØGN).sort((a,b)=>rang(b)-rang(a));
+async function hentNytt(alder=3e5){const n=nyttNøkkel(),l0=nyttMål(),K=kilden(),F=K.strømmer(),hvor=l0==='en'?'':SET.nyhetstype;if(NYTT.nøkkel===n&&Date.now()-NYTT.tid<alder)return NYTT.saker;if(nyttHenter?.n===n)return nyttHenter.p;
+  const p=(async()=>{const l=await Promise.all(F.map(async f=>{const stopp=new AbortController,ur=setTimeout(()=>stopp.abort(),12000);try{const r=await fetch(K.url(f),{credentials:'omit',cache:'no-cache',signal:stopp.signal});return r.ok?lesStrøm(await r.text(),l0,f):null}catch{return null}finally{clearTimeout(ur)}}));if(l.every(x=>!x))throw 0;
+    // Det NRK selv har merket som hyggelig, kommer først, og for verden det som skjer i andre land
+    const rå=l.flatMap(x=>x||[]),navn=[...minnes(rå)],sett=new Set,fine=rå.filter(i=>egnet(i,l0)&&tema(i)&&!(hvor==='norge'&&i.emner.some(e=>UTENFOR.test(e.trim())))&&!navn.some(x=>alt(i).includes(x))&&!sett.has(i.lenke)&&sett.add(i.lenke)),rang=i=>i.dato+(hvor==='verden'&&LAND.includes(i.strøm)?30*DØGN:0)+(i.strøm===HYGGELIG||/hyggelige historier/i.test(i.emner.join())?2*DØGN:0);
+    const saker=fine.filter(i=>i.dato>Date.now()-(hvor==='verden'&&LAND.includes(i.strøm)?50:21)*DØGN).sort((a,b)=>rang(b)-rang(a));
     if(n===nyttNøkkel())Object.assign(NYTT,{nøkkel:n,tid:Date.now(),saker});return saker})();
   nyttHenter={n,p};try{return await p}finally{if(nyttHenter?.p===p)nyttHenter=null}}
-// Tre ferske saker som ikke handler om det samme. Når alt er fortalt, begynner de på nytt
+// Den samme saken fortelles aldri to ganger, heller ikke etter at appen er lukket, og heller ikke når den kommer i en annen strøm eller med ny overskrift.
+// Det som lagres, er dagen og et tall for lenken og hvert av ordene i overskriften, ikke noe av teksten. Etter to måneder glemmes de, og da er sakene for gamle til å komme igjen
+const talltegn=s=>{let n=7;for(const c of s)n=(n*31+c.codePointAt(0))>>>0;return n.toString(36)},sakstall=i=>talltegn(i.lenke.match(/-(1\.\d+)\/?$/)?.[1]||i.lenke.split(/[?#]/)[0]);
+const ordtall=i=>[...new Set((i.tittel.toLowerCase().match(/[a-zæøåéäöü0-9]{4,}/g)||[]).map(o=>talltegn(o.slice(0,7))))];
+let fortalt=(l=>Array.isArray(l)?l.filter(f=>Array.isArray(f)&&Number.isFinite(f[0])&&f[0]>Date.now()/DØGN-MINNE&&Array.isArray(f[2])):[])(les('tur-fortalt',[]));
+const sammeOrd=(a,b)=>{const n=a.filter(o=>b.includes(o)).length;return n>=2&&n>=min(a.length,b.length)*.6},erFortalt=i=>{const k=sakstall(i),o=ordtall(i);return fortalt.some(f=>f[1]===k||sammeOrd(o,f[2]))};
+const merkFortalt=i=>{if(erFortalt(i)&&fortalt.some(f=>f[1]===sakstall(i)))return;fortalt=[...fortalt.slice(-999),[floor(Date.now()/DØGN),sakstall(i),ordtall(i)]];lagre('tur-fortalt',fortalt)};
+// Det som er igjen å fortelle: helst fra den siste uken, og lenger tilbake når det er få
+const uhørt=l=>{const u=l.filter(i=>!erFortalt(i)),ny=u.filter(i=>i.dato>Date.now()-7*DØGN);return ny.length>=6?ny:u};
+// Tre ferske saker som ikke handler om det samme
 const ordene=i=>new Set(i.tittel.toLowerCase().match(/[a-zæøåé]{4,}/g)||[]),like=(a,b)=>{const B=ordene(b);return[...ordene(a)].some(o=>o.length>5&&B.has(o))};
-function velgSaker(l,n=3){let u=l.filter(i=>!lestNytt.has(i.lenke));if(!u.length&&l.length){for(const i of l)lestNytt.delete(i.lenke);u=[...l]}const ut=[],samme=[];while(ut.length<n&&u.length){const i=u.splice(floor(Math.random()*min(4,u.length)),1)[0];if(ut.some(o=>like(o,i)))continue;if(ut.some(o=>tema(o)===tema(i)))samme.push(i);else ut.push(i)}while(ut.length<n&&samme.length)ut.push(samme.shift());return ut}
-let sistSagt=[];const ettAv=l=>{const k=l.filter(x=>!sistSagt.includes(x)),v=(k.length?k:l)[floor(Math.random()*(k.length||l.length))];sistSagt=[...sistSagt.slice(-14),v];return v};
+function velgSaker(l,n=3){const u=uhørt(l),ut=[],samme=[];while(ut.length<n&&u.length){const i=u.splice(floor(Math.random()*min(4,u.length)),1)[0];if(ut.some(o=>like(o,i)||sammeOrd(ordtall(o),ordtall(i))))continue;if(ut.some(o=>tema(o)===tema(i)))samme.push(i);else ut.push(i)}while(ut.length<n&&samme.length)ut.push(samme.shift());return ut}
+// Jo færre saker som er igjen, jo lenger tid mellom hver gang, så de rekker utover dagen: fra fem minutter til et kvarter
+const nyttPause=()=>max(150,min(900,21600/(NYTT.saker.filter(i=>!erFortalt(i)).length+1)))*rand(.8,1.2);
+// Det de nettopp har sagt, sier de ikke igjen. Er alt brukt, tar de det som er lengst siden
+let sistSagt=[];const ettAv=l=>{const k=l.filter(x=>!sistSagt.includes(x)),v=k.length?k[floor(Math.random()*k.length)]:l.reduce((a,b)=>sistSagt.lastIndexOf(b)<sistSagt.lastIndexOf(a)?b:a);sistSagt=[...sistSagt.slice(-119),v];return v};
 // Samtalen: overskriften, et spørsmål, det som står i saken, og litt prat, før de går videre til neste. De bytter på å fortelle
 function samtale(saker){const S=O.nytt,steg=[],P={a:{f:'ipad',l:'ipad'},b:{f:'sittePrat',l:'sitteKopp'}},si=(k,T,o={})=>steg.push({si:[k,T,T],[k]:{still:P[k].f},[k==='a'?'b':'a']:{still:P[k==='a'?'b':'a'].l},se:'b',...o});
   saker.forEach((i,n)=>{const x=n%2?'b':'a',y=n%2?'a':'b',s=setninger(i.tekst).slice(0,2),R=S.tema[tema(i)];
     steg.push({skjer:'nytt',sak:i,sek:.1,se:'b'});si(x,{intro:ettAv(n?S.videre:S.hørt).replace('{}',i.kilde)+' ',tekst:i.tittel,tittel:true,kilde:i.kilde});
-    if(s[0]){si(y,ettAv(R.spør));si(x,{tekst:s[0],kilde:i.kilde})}si(y,ettAv(R.svar));if(s[1]){si(x,{tekst:s[1],kilde:i.kilde});si(y,ettAv(S.nikk))}si(x,ettAv(R.slutt));steg.push({b:{still:'sitteDrikk'},a:{still:'ipad'},sek:2.4,se:'b'})});
+    if(s[0]){si(y,ettAv(R.spør));si(x,{tekst:s[0],kilde:i.kilde})}si(y,ettAv(R.svar));if(s[1]){si(x,{tekst:s[1],kilde:i.kilde});si(y,ettAv(S.nikk))}if(Math.random()<.5){const p=ettAv(R.par);si(x,p[0]);si(y,p[1])}else si(x,ettAv(R.slutt));steg.push({b:{still:'sitteDrikk'},a:{still:'ipad'},sek:2.4,se:'b'})});
   if(saker.length)si('b',ettAv(S.ferdig).replace('{}',O.v[AVT[1-nyttB].drikker].toLowerCase()),{b:{still:'sitteLe'}});else{si('a',S.ingen);si('b',S.ingenSvar,{b:{still:'sitteLe'}})}steg.push({sek:1.6,se:'b'});return steg}
 let nyttB=1;
 const NYTTSTART={a:{til:[226,50],dir:1,still:'ipad'},b:{til:[424,50],dir:-1,still:'sitteKopp'},d:{til:[128,112],dir:1,gjør:'sitte'}};
 function startNytt(saker){if(!klarNå||REISE||HIST)return false;const i=[0,1].find(i=>AVT[i].liker==='ipad')??[0,1].find(i=>AVT[i].også==='ipad')??floor(Math.random()*2);nyttB=1-i;
   begynn('',{start:NYTTSTART,steg:samtale(saker)},{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr});HIST.nytt=true;return true}
-HENDER.nytt=()=>{lestNytt.add(HIST.h.steg[HIST.i].sak.lenke)};
+HENDER.nytt=()=>{merkFortalt(HIST.h.steg[HIST.i].sak)};
 // Vanlig snakkeboble, men med flere linjer når det som sies, er langt
 function nyttBoble(q,X,y,a){const W=min(w-28,h<500?420:360)-26,L=[];let l='';for(const o of q.tekst.split(' ')){const n=l?l+' '+o:o;if(l&&g.measureText(n).width>W){L.push(l);l=o}else l=n}L.push(l);
   const b=max(...L.map(l=>g.measureText(l).width))/2+13,H=L.length*21+11,x=max(b+8,min(w-b-8,X)),bunn=max(y+8,H+8);g.globalAlpha=a;g.fillStyle='rgba(255,253,246,.95)';g.beginPath();g.roundRect(x-b,bunn-H,b*2,H,16);g.moveTo(X-6,bunn-1);g.lineTo(X,bunn+7);g.lineTo(X+6,bunn-1);g.fill();g.fillStyle='#22302f';L.forEach((l,i)=>g.fillText(l,x,bunn-H+22+i*21));g.globalAlpha=1}
-// Av seg selv: et par minutter etter forrige samtale, så nyhetene fyller tiden mellom historiene. Er en historie like om hjørnet, får den gå først.
-// Da snakker de om én eller to saker om gangen. Når alle sakene er fortalt, går det lenger tid før de tar dem opp igjen
+// Av seg selv, så nyhetene fyller tiden mellom historiene. Er en historie like om hjørnet, får den gå først.
+// Da snakker de om én eller to saker om gangen. Når alle sakene er fortalt, sier de ingenting om nyheter før det har kommet en ny
 function kanskjeNytt(){nesteNytt??=t+rand(20,40);if(!SET.nyheter||spoler||offset!==null||t<nesteNytt||nå==='natt'||!$('panel').hidden)return;if(opptatteNå()||SET.historier!==false&&nesteHist!==null&&nesteHist-t<20){nesteNytt=t+5;return}nesteNytt=t+60;
-  hentNytt().then(l=>{const kan=!HIST&&!REISE&&klarNå&&$('panel').hidden&&!opptatteNå()&&nå!=='natt'&&SET.nyheter;if(!l.length)return;if(!kan){nesteNytt=t+10;return}if(l.every(i=>lestNytt.has(i.lenke))&&t<(nyttIgjen||=t+rand(420,600))){nesteNytt=t+30;return}nyttIgjen=0;startNytt(velgSaker(l,Math.random()<.5?1:2))}).catch(()=>{nesteNytt=t+rand(300,420)})}
+  hentNytt().then(l=>{const kan=!HIST&&!REISE&&klarNå&&$('panel').hidden&&!opptatteNå()&&nå!=='natt'&&SET.nyheter;if(!l.length)return;if(!kan){nesteNytt=t+10;return}const u=uhørt(l).length;if(!u){nesteNytt=t+rand(300,420);return}startNytt(velgSaker(l,u<10||Math.random()<.5?1:2))}).catch(()=>{nesteNytt=t+rand(300,420)})}
 const nyttRader=()=>{for(const e of document.querySelectorAll('.nyttrad'))e.hidden=!SET.nyheter;$('typerad').hidden=!SET.nyheter||NB()};
 function nyttSpråk(){if(HIST?.nytt)stoppHistorie();$('nyhetstype').replaceChildren(...['norge','danmark','verden'].map(k=>new Option(O.nytt[k],k)));$('nyhetstype').value=SET.nyhetstype;nyttRader()}
 $('nyheter').checked=SET.nyheter;$('nyheter').onchange=()=>{SET.nyheter=$('nyheter').checked;if(!SET.nyheter&&HIST?.nytt)stoppHistorie();husk();nyttRader()};
 $('nyhetstype').onchange=()=>{SET.nyhetstype=$('nyhetstype').value;husk();nyttRader()};
-$('lesnå').onclick=async()=>{const b=$('lesnå');if(b.disabled)return;b.disabled=true;$('nyttsvar').textContent='';try{const s=velgSaker(await hentNytt());if(REISE||!klarNå)$('nyttsvar').textContent=O.nytt.reise;else{if(HIST)stoppHistorie();if(startNytt(s))vis(false)}}catch{$('nyttsvar').textContent=O.nytt.feil}b.disabled=false};
+$('lesnå').onclick=async()=>{const b=$('lesnå');if(b.disabled)return;b.disabled=true;$('nyttsvar').textContent='';try{const s=velgSaker(await hentNytt(6e4));if(REISE||!klarNå)$('nyttsvar').textContent=O.nytt.reise;else{if(HIST)stoppHistorie();if(startNytt(s))vis(false)}}catch{$('nyttsvar').textContent=O.nytt.feil}b.disabled=false};

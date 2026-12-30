@@ -1,7 +1,7 @@
 # Tur
 
 En leir med bobil i skogen, der to personer og et kjæledyr lever sitt eget liv. Lyset følger klokken, solen og årstiden.
-Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene sendes med, avrundet til omtrent en kilometer. På norsk hentes nyhetene fra [RSS-strømmene til NRK](https://www.nrk.no/rss/) og [DR](https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed), og på engelsk fra [The New York Times](https://www.nytimes.com/rss). Bare hyggelige saker er med. Strømmene fra DR kopieres to ganger i timen til grenen `dr` av `.github/workflows/dr.yml`, fordi nettleseren ikke får hente dem direkte. De brukes uendret, den som forteller, sier hvem som har skrevet saken, og de lagres ikke. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
+Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes fra [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), og bare koordinatene sendes med, avrundet til omtrent en kilometer. På norsk hentes nyhetene fra [RSS-strømmene til NRK](https://www.nrk.no/rss/) og [DR](https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed), og på engelsk fra [The New York Times](https://www.nytimes.com/rss). Bare hyggelige saker er med. Strømmene fra DR kopieres fire ganger i timen til grenen `dr` av `.github/workflows/dr.yml`, fordi nettleseren ikke får hente dem direkte. De brukes uendret, den som forteller, sier hvem som har skrevet saken, og de lagres ikke. Appen husker bare noen tall for hver sak som er fortalt, så den samme saken ikke kommer to ganger. Ellers hentes ingenting fra andre nettsteder, og ingenting sendes. Valg, navn og utseende lagres bare på enheten.
 
 ## Filer
 
@@ -24,6 +24,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/klokke.js` | klokkestolpen i byene |
 | `posisjon.js` | hvor enheten er, og nærmeste sted |
 | `vaer.js` | det virkelige været: henting, lys, skyer, tåke og temperatur |
+| `svar.js` | det de svarer når de snakker om nyhetene |
 | `nyheter.js` | dagens nyheter: henting, siling og samtalen |
 | `forteller.js` | spiller historiene |
 | `tegn/broyte.js` | brøytebilen, snøen den sprøyter over leiren, og snøskuffen |
