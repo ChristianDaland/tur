@@ -20,7 +20,7 @@ function skyvedør(g,x,åpen){const[,y,w,h]=ÅPNING;vol(g,l=>{l.fillStyle=SØLV;
 const lukketDør=g=>skyvedør(g,ÅPNING[0]);
 // andre: den siden vi ikke ser i leiren, uten skyvedør, trinn og markise. Tegnes speilvendt, og lukene ligger i tegn/camping.js
 function bobil(g,andre){
-  sykkel(g,-30,-112,'#c8502e');g.strokeStyle='#8f9498';g.lineWidth=3;for(const y of[-150,-80])g.stroke(poly([[10,y],[-36,y]],false));
+  sykkel(g,-52,-112,'#2f6fa8');sykkel(g,-30,-112,'#c8502e');g.strokeStyle='#8f9498';g.lineWidth=3;for(const y of[-150,-80])g.stroke(poly([[10,y],[-58,y]],false));
   g.fillStyle='#17191c';g.fill(rect(20,-46,690,22,6));for(const x of[140,628])g.fill(el(x,-38,52,52));
   const K=new Path2D('M9 -34L7 -130Q8 -226 19 -272Q23 -288 40 -289L420 -292Q470 -292 506 -276Q536 -262 560 -240L634 -170Q690 -158 712 -134Q727 -114 728 -80L729 -44Q727 -27 710 -26L676 -26Q672 -84 628 -84Q584 -84 580 -26L188 -30Q184 -82 140 -82Q96 -82 92 -30L16 -30Z');
   vol(g,l=>{l.fillStyle=SØLV;l.fill(K);atop(l,()=>{lakk(l,0,740);

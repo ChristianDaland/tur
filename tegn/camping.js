@@ -9,7 +9,7 @@ const CDØR=240,CKRAN=[405,-31],CLUKE=[506,-106],CPÅFYLL=[705,-116],CPOST=838,C
 // Skiltet, praten på veien, og det de sier på plassen
 const CAMPORD=[['CAMPING','Gråvannstanken er full.','Og vannet er tomt. Vi svinger inn!','Tømmetid! Hvem gjør hva?','Jeg tar gråvannet. Det er lett.','Da får jeg det fine oppdraget.','Ikke stikk snuta borti der!','Rent vann til kaffen!','Nå er den visst full.','Tomt der det skal være tomt.','Og fullt der det skal være fullt!'],
   ['CAMPING','The grey water tank is full.','And the water is out. Pulling in!','Time to empty! Who does what?','I’ll take the grey water. Easy.','So I get the glamorous job.','Keep your nose out of that!','Fresh water for the coffee!','I think it is full now.','Empty where it should be empty.','And full where it should be full!']];
-function startUtflukt(n){if(!klarNå||REISE||!kanSpille(UTFLUKT[n])||!startReise(n))return false;forrigeHist=n;merk('tur-historier',n);return true}
+function startUtflukt(n){if(!klarNå||REISE||!kanSpille(UTFLUKT[n])||!(n==='sykkel'?startSykkeltur():startReise(n)))return false;forrigeHist=n;merk('tur-historier',n);return true}
 // Velger noen noe annet i menyen, eller er det tid for en fest, bryter de av utflukten
 const avbrytUtflukt=()=>{if(REISE?.tøm)hoppReise()};
 

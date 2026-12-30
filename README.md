@@ -29,8 +29,10 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `forteller.js` | spiller historiene |
 | `tegn/broyte.js` | brøytebilen, snøen den sprøyter over leiren, og snøskuffen |
 | `tegn/camping.js` | utflukten til campingplassen: bilen fra den andre siden, gråvann, toalettkassett og rent vann |
+| `tegn/sykkeltur.js` | sykkelturen: syklene bak på bilen, de som sykler, og bakken opp og ned |
 | `tegn/maleri.js` | maleriet som renner ut i regnet eller snøen, og mannen som går forbi og kjøper det |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
+| `gange.js` | hvordan hver av dem går, myke veier rundt i leiren, og mannen som er stiv i ryggen |
 | `zoom.js` | zoom og flytting med fingrene |
 | `tegn/lemmer.js` | armer og bein, med omriss, klær og myk bøy i leddene |
 | `kjaere.js` | mannen og damen kysser og går hånd i hånd innimellom |
@@ -62,6 +64,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/historier.cjs` | stopper historier som bryter reglene, og spiller alle med alle dyr |
 | `test/broyte.cjs` | snøen fra brøytebilen dekker leiren og blir måket bort, og den voksne mannen måker |
 | `test/camping.cjs` | utflukten til campingplassen med alle dyr, språk og barn, og at den kan avbrytes når som helst |
+| `test/sykkeltur.cjs` | sykkelturen med alle dyr og språk, små dyr i kurven, og at den kan avbrytes når som helst |
+| `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fire sekunder |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |
