@@ -72,7 +72,7 @@ Object.assign(STILL,{
   // Et skuffetak: ned i snøen, løfte, og kaste. kast går fra 0 til 1
   skuffe:t=>{const u=(t*1.12)%1,ned=1-kl(.08,.34,u)+kl(.7,1,u),opp=kl(.3,.46,u)*(1-kl(.6,.95,u));return{vis:'side',h:[-5+ned*3,-86+ned*7],l:.12+ned*.26-opp*.1,n:[lerp(17,13,ned)+opp*4,lerp(-93,-84,ned)-opp*8],f:[lerp(48,41,ned)+opp*2,lerp(-86,-60,ned)-opp*26],fn:[-17,-9],ff:[19,-9],skuffe:1,kast:u,u:t%9>7.6?'blunk':'ned'}},
   skuffeHvil:t=>({vis:'side',h:[0,-90+sin(t*2.6)*.6],l:.04+sin(t*2.6)*.01,n:[25,-116],f:[27,-113],fn:[-7,-9],ff:[9,-9],u:'latter'}),
-  fangTe:t=>{const u=t%6.4,q=kl(0,.8,u)*(1-kl(2,3,u));return{vis:'side',sitter:1,h:[-6,-50],l:-.05-q*.07,n:[17-q*23,-92-q*17],f:[24+sin(t*2)*7,-74],fn:[36,-9],ff:[43,-9],hn:'kopp',u:q>.6?'blunk':'latter'}},
+  fangTe:t=>{const u=t%6.4,q=kl(0,.8,u)*(1-kl(2,3,u));return{vis:'side',sitter:1,h:[-6,-50],l:-.05-q*.07,n:[17-q*9.8,-92-q*21],f:[24+sin(t*2)*7,-74],fn:[36,-9],ff:[43,-9],hn:'kopp',u:q>.6?'blunk':'latter'}},
   fangPrat:t=>({...STILL.fangTe(3.5),u:''}),fangLe:t=>({...STILL.fangTe(3.5),u:'latter'})});
 // Der dyret ligger på fanget: [x, y, høyde over bakken]
 const fangplass=b=>{const f=fs(b.y),z=f*b.sk;return[b.x+b.dir*(13+HUND.cm*9)*z,b.y+2,58*z+50*(1-b.sk)*f+2]},påFanget=a=>!!HIST?.fang&&a===HIST.r.b&&!A.dyr.vei.length&&!A.dyr.går&&!a.går;
