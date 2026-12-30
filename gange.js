@@ -61,7 +61,9 @@ function mykvei(a,x,y,X,Y){const dx=X-x,dy=(Y-y)*1.6,d=hypot(dx,dy);if(d<26)retu
   const fram=dx>0?0:pi,mot=(u,v,k)=>u+vinkelfor(v-u)*k,kurs=(p,q)=>atan2((q[1]-p[1])*1.6,q[0]-p[0]);
   for(let i=0;i<70;i++){const W=[lerp(x,X,rand(.2,.8)),rand(110,131)],v=fram+rand(-.18,.18),k1=kurs(S,W),k2=kurs(W,M),P=[...bue(S,W,vinkelfor(mot(k1,pi/2,rand(0,1))-k1),vinkelfor(v-k1),0,0),...bue(W,M,vinkelfor(v-k2),vinkelfor(mot(k2,-pi/2,Y<100?rand(0,1):0)-k2),0,0).slice(1)];if(friVei(P,H))return P.slice(1)}
   // Og er det helt trangt: rett ut, langs plassen, og inn igjen, med runde hjørner
-  const g=rand(118,128),til=sign(dx)||1,L=min(46,abs(dx)*.34),ned=(x,y)=>y<g-8?[[x,lerp(y,g,.75)]]:[];return rund([S,...ned(x,y),[x+til*L,g],[X-til*L,g+rand(-3,3)],...ned(X,Y),M]).slice(1)}
+  const g=rand(118,128),til=sign(dx)||1,L=min(46,abs(dx)*.34),ned=(x,y)=>y<g-8?[[x,lerp(y,g,.75)]]:[],bak=y<76&&abs(x-624)<84;
+  // Den som står bak bålet, går først ut til høyre for det
+  return rund([S,...(bak?[[x,min(y,54)],[708,min(y,54)],[708,lerp(y,g,.75)],[708-L*(til<0),g]]:[...ned(x,y),[x+til*L,g]]),[X-til*L,g+rand(-3,3)],...ned(X,Y),M]).slice(1)}
 // Runder av hjørnene
 function rund(R,n=3){for(let j=0;j<n;j++)R=[R[0],...R.slice(1).flatMap((q,i)=>{const p=R[i];return[[lerp(p[0],q[0],.25),lerp(p[1],q[1],.25)],[lerp(p[0],q[0],.75),lerp(p[1],q[1],.75)]]}),R.at(-1)];return R.filter((p,i)=>!i||i===R.length-1||hypot(p[0]-R[i-1][0],p[1]-R[i-1][1])>2)}
 // På lange turer stopper de av og til litt og ser seg om

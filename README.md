@@ -70,6 +70,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/camping.cjs` | utflukten til campingplassen med alle dyr, språk og barn, og at den kan avbrytes når som helst |
 | `test/sykkeltur.cjs` | sykkelturen med alle dyr og språk, små dyr i kurven, og at den kan avbrytes når som helst |
 | `test/stopp.cjs` | turene til kiosken, museet og kunstmuseet med alle dyr, språk og kjøretøy, hvem som søler, og at de kan avbrytes når som helst |
+| `test/bakbaal.cjs` | ingen går gjennom bålet, uansett hvor de står når de får noe nytt å gjøre |
 | `test/hopp.cjs` | «Hopp over» vises bare på reiser til et nytt sted, og utfluktene stoppes fra menyen |
 | `test/kveld.cjs` | en vinterkveld ved bålet: historiene kommer tett, og de bytter på hva de gjør |
 | `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fire sekunder |
