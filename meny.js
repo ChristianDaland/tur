@@ -1,8 +1,14 @@
 // Valgene: hvem som er med, avatar-generatoren, dyret og koden som flytter figurene
 const lag=(n,o={},...b)=>{const e=document.createElement(n);for(const k in o)k.startsWith('aria-')||k==='for'||k==='role'?e.setAttribute(k,o[k]):e[k]=o[k];e.append(...b);return e};
 const portrett=(c,a)=>{const g=c.getContext('2d'),d=c.width;seed=11;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,d,d);g.fillStyle='#cfd8c4';g.fillRect(0,0,d,d);g.setTransform(d/150,0,0,d/150,d/2,d*.52);const T=tolk(a);ansikt(g,{...T,vend:2.5});forlokker(g,T)};
-const bilder={};function minibilde(a){const n=JSON.stringify(a);if(!bilder[n]){const c=mk(144,144);portrett(c,a);bilder[n]=c}const u=mk(144,144);u.getContext('2d').drawImage(bilder[n],0,0);u.setAttribute('aria-hidden','true');return u}
-const dyrebilde={};function dyrMini(s){if(!dyrebilde[s]){seed=5;const D=lagDyr(s,1.4,.35),c=mk(144,144),g=c.getContext('2d');g.fillStyle='#cfd8c4';g.fillRect(0,0,144,144);const X=s==='dachs',z=(X?.66:.82)/D.cm;g.translate(X?62:60,X?122:134);g.scale(z,z);tegnDyr(g,D,dyrStill(D,D.katt?'stå':'sitte',1));dyrebilde[s]=c}dyrebilde[s].setAttribute('aria-hidden','true');return dyrebilde[s]}
+// Bildene i menyen lages ett og ett mens ingen venter. Åpnes menyen før de er ferdige, vises den med en gang, og bildene kommer etter hvert
+const bilder={},dyrebilde={},blankt=()=>{const c=mk(144,144),g=c.getContext('2d');g.fillStyle='#cfd8c4';g.fillRect(0,0,144,144);c.setAttribute('aria-hidden','true');return c};let venter=[],fyller=0;
+const lagFolkebilde=a=>{const n=JSON.stringify(a);if(!bilder[n]){const før=seed,c=mk(144,144);portrett(c,a);bilder[n]=c;seed=før}return bilder[n]};
+function lagDyrebilde(s){if(dyrebilde[s])return dyrebilde[s];const før=seed;seed=5;const D=lagDyr(s,1.1,.35,true),c=blankt(),g=c.getContext('2d'),X=s==='dachs',z=(X?.66:.82)/D.cm;g.translate(X?62:60,X?122:134);g.scale(z,z);tegnDyr(g,D,dyrStill(D,D.katt?'stå':'sitte',1));seed=før;return dyrebilde[s]=c}
+function fyllBilder(){fyller=0;const[c,lag]=venter.shift()||[];if(!c)return;if(c.isConnected)c.getContext('2d').drawImage(lag(),0,0);if(venter.length)fyller=setTimeout(fyllBilder,c.isConnected?30:0)}
+function iMenyen(ferdig,lag){const c=blankt();if(ferdig)c.getContext('2d').drawImage(ferdig,0,0);else{venter.push([c,lag]);fyller||=setTimeout(fyllBilder,60)}return c}
+const minibilde=a=>iMenyen(bilder[JSON.stringify(a)],()=>lagFolkebilde(a)),dyrMini=s=>iMenyen(dyrebilde[s],()=>lagDyrebilde(s));
+let menykø=0;function forberedMeny(){if(++menykø%15||!klarNå||REISE)return;const a=SET.avatarer.find(a=>!bilder[JSON.stringify(a)]);if(a){lagFolkebilde(a);return}const s=DYRSLAG.find(s=>!dyrebilde[s]);if(s)lagDyrebilde(s);else if(!mlSist)månelinje()}
 function tegnHvem(){const h=$('folk');h.replaceChildren(...SET.avatarer.map((a,i)=>{const på=SET.med.includes(i),n=a.navn||verdi(a.kjønn);return lag('div',{className:'kort'},lag('button',{className:'velg','aria-pressed':på,'aria-label':n,onclick:()=>{if(på)return;SET.med=[SET.med[1],i];husk();tegnHvem();byggFolk();h.children[i].firstChild.focus()}},minibilde(a),lag('span',{textContent:n})),lag('button',{className:'blyant',textContent:'✎ '+O.endre,'aria-label':O.endre+' '+n,onclick:()=>rediger(i)}))}))}
 function tegnDyrvalg(){const h=$('dyrene');h.replaceChildren(...DYRSLAG.map((s,i)=>lag('div',{className:'kort'},lag('button',{className:'velg','aria-pressed':SET.dyr===s,onclick:()=>{SET.dyr=s;husk();tegnDyrvalg();tegnHistorier();byggFolk();h.children[i].firstChild.focus()}},dyrMini(s),lag('span',{textContent:O.slag[s]})))))}
 function tegnSteder(){$('stedene').replaceChildren(...Object.keys(STEDER).map(n=>lag('button',{'aria-pressed':SET.plass===n,onclick:()=>{if(SET.plass===n)return;SET.plass=n;husk();værlinje();tegnSteder();tegnHistorier();lerretTekst();if(!startReise())bygg();$('stedene').querySelector('[aria-pressed=true]').focus()}},O.steder[n])))}
@@ -58,9 +64,13 @@ for(const id of['gjør','år','sted','språk'])$(id).onchange=()=>{SET[id]=$(id)
 $('klokke').checked=SET.klokke;$('klokke').onchange=()=>{SET.klokke=$('klokke').checked;husk()};
 $('kjær').checked=SET.kjær!==false;$('kjær').onchange=()=>{SET.kjær=$('kjær').checked;husk()};
 $('autohist').checked=SET.historier!==false;$('autohist').onchange=()=>{SET.historier=$('autohist').checked;husk();tidsrader()};
-const vis=på=>{if(!på&&!$('rediger').hidden)lukkRediger();$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);if(på){værlinje();tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier();tegnFester()}(på?$('lukk'):$('valg')).focus()};
+const vis=på=>{if(!på&&!$('rediger').hidden)lukkRediger();$('panel').hidden=!på;$('valg').setAttribute('aria-expanded',på);if(på){setTimeout(()=>{if(!$('panel').hidden)værlinje()},120);tegnHvem();tegnDyrvalg();tegnSteder();tegnBiler();tegnHistorier();tegnFester()}(på?$('lukk'):$('valg')).focus()};
 $('valg').onclick=()=>vis($('panel').hidden);$('lukk').onclick=()=>vis(false);$('tilbake').onclick=()=>{lukkRediger();$('folk').children[redNr].lastChild.focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)$('rediger').hidden?vis(false):$('tilbake').click()});
 $('overrask').onclick=()=>{const a=SET.avatarer[redNr],n=tilfeldigAvatar(a.kjønn);n.navn=a.navn;SET.avatarer[redNr]=n;endretFolk=true;husk();skjema()};
 $('kopier').onclick=async()=>{const k=lagKode(SET.avatarer);$('kode').value=k;try{await navigator.clipboard.writeText(k);$('kodesvar').textContent=O.kopiert}catch{$('kode').focus();$('kode').select();$('kodesvar').textContent=''}};
 $('bruk').onclick=()=>{const l=lesKode($('kode').value);$('kodesvar').textContent=l?O.brukt:O.feilKode;if(l){SET.avatarer=l;husk();tegnHvem();byggFolk()}};
+
+// Knappene synker inn når de trykkes, og blir nede et lite øyeblikk, så også et kort trykk synes
+{let nede=null,fra=0;const slipp=straks=>{const b=nede;if(!b)return;nede=null;setTimeout(()=>{if(b!==nede)b.classList.remove('trykt')},straks?0:max(0,170-(performance.now()-fra)))};
+  addEventListener('pointerdown',e=>{slipp(true);const b=e.target.closest?.('button,select,summary');if(!b||b.disabled)return;nede=b;fra=performance.now();b.classList.add('trykt')},true);addEventListener('pointerup',()=>slipp(),true);addEventListener('pointercancel',()=>slipp(true),true)}

@@ -68,6 +68,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/tapt.cjs` | at leiren tegnes på nytt når enheten har kastet de ferdige bildene |
 | `test/posisjon.cjs` | at været følger enheten |
 | `test/nyheter.cjs` | nyhetene, med en strøm vi har laget selv |
+| `test/meny.cjs` | menyen kommer opp med en gang, og knappene synes når de trykkes |
 | `test/reise.cjs` | reiser fram og tilbake, hopper over i alle faser, og bytter mening underveis |
 | `test/hoytid.cjs` | festene, bursdagslisten, og at bildet ikke strekkes når appen startes liggende |
 | `test/natt.cjs` | pysjamas, hvor sinte de blir, og uglen |
