@@ -1,7 +1,9 @@
 // Spiller historiene: figurene går på plass, stegene spilles ett og ett, og så går alle tilbake til sitt
 let HIST=null,nesteHist=null,forrigeHist='';
 // Så mange minutter går det mellom historiene. Det velges i menyen
-const HISTTID=[1,2,3,5,10,15,30,60];if(!HISTTID.includes(SET.histtid))SET.histtid=5;
+const HISTTID=[1,2,3,5,10,15,30,60];if(!HISTTID.includes(SET.histtid))SET.histtid=2;
+// Før var det fem minutter fra starten av. De som har det ennå, får den nye takten én gang, og kan velge om igjen i menyen
+if(!les('tur-takt',0)){if(SET.histtid===5)SET.histtid=2;lagre('tur-takt',1);husk()}
 // Tilfeldig rekkefølge, men alt som passer nå, kommer før noe gjentas. Det huskes til neste gang appen åpnes,
 // også hvilken som var den siste, så en ny runde ikke begynner med den samme
 function trekk(nøkkel,l,sist){let sett=les(nøkkel,[]);if(!Array.isArray(sett))sett=[];sist||=sett.at(-1);let u=l.filter(n=>!sett.includes(n));if(!u.length){sett=sett.filter(n=>!l.includes(n));u=l.length>1?l.filter(n=>n!==sist):l}lagre(nøkkel,sett);return u[floor(Math.random()*u.length)]}
@@ -9,7 +11,7 @@ const merk=(nøkkel,n)=>{const l=les(nøkkel,[]);lagre(nøkkel,[...(Array.isArra
 // Om vinteren og på Nordpolen snør det i historiene der det ellers regner
 const snøvær=()=>(L?.år??årstid())==='vinter'||SET.plass==='nordpol',navnet=h=>(snøvær()&&h.snønavn||h.navn)[NB()];
 const NB=()=>document.documentElement.lang==='nb'?0:1;
-const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):h.krav==='bobil'?SET.bil==='bobil'&&!ROM(SET.plass)&&SET.plass!=='nordpol'&&rekker(UTFLUKTLENGDE):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
+const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):h.krav==='bobil'?SET.bil==='bobil'&&!ROM(SET.plass)&&SET.plass!=='nordpol'&&rekker(UTFLUKTLENGDE):h.krav==='jord'?!ROM(SET.plass)&&SET.plass!=='nordpol'&&rekker(UTFLUKTLENGDE):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
 // Den voksne mannen måker. Er det ingen eller to av dem, tar den som er størst det, eller hvem som helst
 const hvemMåker=()=>{const v=[0,1].map(i=>barnet(i)?AVT[i].kjønn==='gutt'?1:0:AVT[i].kjønn==='mann'?3:2);return v[0]===v[1]?floor(Math.random()*2):v[0]>v[1]?0:1};
 // Den lengste historien varer i omtrent 45 sekunder, og de skal rekke å gå på plass også. På nyttårsaften starter ingen som ikke rekker å bli ferdig

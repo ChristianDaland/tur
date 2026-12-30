@@ -254,7 +254,7 @@ const HISTORIER={
    {skjer:'vaktHilse',sek:3,se:-40}]},
 
  // Disse seks er skrevet om fra Fyret i Tidselven
- gjemsel:{navn:['Gjemsel','Hide-and-seek'],når:['kaffe','jobb','tur'],
+ gjemsel:{navn:['Gjemsel','Hide-and-seek'],når:['kaffe','jobb','tur','bål','kveldskode'],
   idé:'De leker gjemsel ved leiren',vending:'Dyret viser hvor den andre har gjemt seg',poeng:'Den som gjemte seg, klager til den som sladret',
   start:{a:{til:[120,112],dir:-1,still:'stå'},b:{til:[212,112],dir:-1,still:'stå'},d:{til:[166,126],dir:-1,gjør:'sitte'}},
   steg:[{sek:.8},
@@ -270,7 +270,7 @@ const HISTORIER={
    {b:{still:'snakke'},a:{still:'vente'},d:{gjør:'stå'},si:['b','Du skulle jo ikke si noe!','You were not supposed to tell!'],sek:2.8},
    {b:{still:'jubel'},a:{still:'jubel'},d:{gjør:'sitte'},sek:2.2,se:'d'}]},
 
- dekning:{navn:['Ingen dekning','No signal'],når:['kaffe','jobb','tur'],
+ dekning:{navn:['Ingen dekning','No signal'],når:['kaffe','jobb','tur','bål','kveldskode'],
   idé:'Mobilen har ikke dekning noe sted i leiren',vending:'Den andre tar telefonen og snakker i vei med en gang',poeng:'Når den første får den tilbake, er det helt stille igjen',
   start:{a:{til:[96,112],dir:-1,still:'ringe',har:'mobil'},b:{til:[226,50],dir:1,still:'sitteKaffe'},d:{til:[190,126],dir:-1,gjør:'sitte'}},
   steg:[{sek:1,se:'a'},
@@ -303,7 +303,7 @@ const HISTORIER={
    {a:{still:'lyktNed'},si:['a','Å. Det er bare du som snorker.','Oh. It is only you snoring.'],sek:2.8},
    {skjer:'sovD',b:{still:'hysj'},si:['b','Hysj. La den sove.','Shh. Let it sleep.'],sek:3.4}]},
 
- krimboken:{navn:['Krimboken','The crime novel'],når:['kaffe','jobb','tur'],
+ krimboken:{navn:['Krimboken','The crime novel'],når:['kaffe','jobb','tur','bål','kveldskode'],
   idé:'En spennende krimbok om en stjålet lykt',vending:'Leseren sovner, og dyret gir boken til den andre',poeng:'Slutten blir røpet, men dyret finner en ny bok',
   start:{a:{til:[226,50],dir:1,still:'lese'},b:{til:[424,50],dir:-1,still:'sitteKaffe'},d:{til:[110,126],dir:1,gjør:'ligge'}},
   steg:[{sek:1.2,se:300},
@@ -322,7 +322,7 @@ const HISTORIER={
    {a:{still:'sitteTa'},sek:.8,se:300},
    {skjer:'giNyBok',a:{still:'lese'},b:{still:'sitteLe'},d:{gjør:'ligge'},si:['a','Tusen takk! En til.','Thank you! Another one.'],sek:3.2,se:300}]},
 
- magekos:{navn:['Mer magekos','More belly rubs'],når:['kaffe','jobb','tur'],krav:'hund',
+ magekos:{navn:['Mer magekos','More belly rubs'],når:['kaffe','jobb','tur','bål','kveldskode'],krav:'hund',
   idé:'Hunden legger seg på ryggen og vil ha magekos',vending:'Hver gang det er nok, vinker den etter mer',poeng:'Den som klør, sovner og klør videre i søvne',
   start:{a:{til:[-60,118],dir:1,still:'stå'},b:{til:[226,50],dir:1,still:'sitteKaffe'},d:{til:[190,126],dir:-1,gjør:'stå'}},
   steg:[{sek:.6,se:'d'},

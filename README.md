@@ -30,6 +30,10 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/broyte.js` | brøytebilen, snøen den sprøyter over leiren, og snøskuffen |
 | `tegn/camping.js` | utflukten til campingplassen: bilen fra den andre siden, gråvann, toalettkassett og rent vann |
 | `tegn/sykkeltur.js` | sykkelturen: syklene bak på bilen, de som sykler, og bakken opp og ned |
+| `tegn/stopp.js` | stedene de stopper på en utflukt: bakgrunn, kamera, lys og steg som er felles |
+| `tegn/kiosk.js` | sykkelturen til kiosken: kjempeisen, søl på klærne og flødeskum i skjegget |
+| `tegn/museum.js` | turen til museet: portrettet, stikkontakten, skjelettet og vakten |
+| `tegn/kunst.js` | turen til kunstmuseet, der damen finner sitt eget maleri på veggen |
 | `tegn/maleri.js` | maleriet som renner ut i regnet eller snøen, og mannen som går forbi og kjøper det |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `gange.js` | hvordan hver av dem går, myke veier rundt i leiren, og mannen som er stiv i ryggen |
@@ -65,6 +69,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/broyte.cjs` | snøen fra brøytebilen dekker leiren og blir måket bort, og den voksne mannen måker |
 | `test/camping.cjs` | utflukten til campingplassen med alle dyr, språk og barn, og at den kan avbrytes når som helst |
 | `test/sykkeltur.cjs` | sykkelturen med alle dyr og språk, små dyr i kurven, og at den kan avbrytes når som helst |
+| `test/stopp.cjs` | turene til kiosken, museet og kunstmuseet med alle dyr, språk og kjøretøy, hvem som søler, og at de kan avbrytes når som helst |
+| `test/kveld.cjs` | en vinterkveld ved bålet: historiene kommer tett, og de bytter på hva de gjør |
 | `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fire sekunder |
 | `test/dybde.cjs` | bålet og dampen skinner ikke gjennom dem som går foran |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |

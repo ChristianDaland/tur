@@ -2,14 +2,14 @@
 // Vi ser bilen fra den andre siden. Der er kranen til gråvannet lavest, nesten under bilen, så luken til toalettkassetten,
 // og helt bakerst påfyllingen av vann. reise.js kjører dit og tilbake, og her er det som skjer på plassen.
 // Målene er i cm, med null i støtfangeren foran. Fronten peker mot venstre, så x på bilen er 735 minus x i tegn/skog.js
-const UTFLUKT={tømme:{navn:['Tømme og fylle','Empty and fill'],når:['kaffe','jobb'],krav:'bobil'}},UTFLUKTLENGDE=260;
+const UTFLUKT={tømme:{navn:['Tømme og fylle','Empty and fill'],når:['kaffe','jobb','bål','kveldskode'],krav:'bobil'}},UTFLUKTLENGDE=260;
 // Uten bevegelse på skjermen reiser de ikke, og da er det heller ingen utflukt
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)delete UTFLUKT.tømme;
 const CDØR=240,CKRAN=[405,-31],CLUKE=[506,-106],CPÅFYLL=[705,-116],CPOST=838,CSLUK=1035,CBOKS=[-75,-308,880,370],CAMPMÅL=1150,CAMPMIDT=535;
 // Skiltet, praten på veien, og det de sier på plassen
 const CAMPORD=[['CAMPING','Gråvannstanken er full.','Og vannet er tomt. Vi svinger inn!','Tømmetid! Hvem gjør hva?','Jeg tar gråvannet. Det er lett.','Da får jeg det fine oppdraget.','Ikke stikk snuta borti der!','Rent vann til kaffen!','Nå er den visst full.','Tomt der det skal være tomt.','Og fullt der det skal være fullt!'],
   ['CAMPING','The grey water tank is full.','And the water is out. Pulling in!','Time to empty! Who does what?','I’ll take the grey water. Easy.','So I get the glamorous job.','Keep your nose out of that!','Fresh water for the coffee!','I think it is full now.','Empty where it should be empty.','And full where it should be full!']];
-function startUtflukt(n){if(!klarNå||REISE||!kanSpille(UTFLUKT[n])||!(n==='sykkel'?startSykkeltur():startReise(n)))return false;forrigeHist=n;merk('tur-historier',n);return true}
+function startUtflukt(n){if(!klarNå||REISE||!kanSpille(UTFLUKT[n])||!(n==='sykkel'||n==='kiosk'?startSykkeltur(n):startReise(n)))return false;forrigeHist=n;merk('tur-historier',n);return true}
 // Velger noen noe annet i menyen, eller er det tid for en fest, bryter de av utflukten
 const avbrytUtflukt=()=>{if(REISE?.tøm)hoppReise()};
 
@@ -46,10 +46,8 @@ function lagCampting(k){const S=REISE.camp.ting={};
   S.merke=[0,1,2].map(n=>campmerkebilde(n,'#ffffff',k*1.4))}
 // Bakgrunnen lages bit for bit mens de pakker, og på nytt hvis skjermen får nye mål
 const campmål=()=>{const z=max(min(w/CAMPMÅL,h/620),min(w/540,h/900)),W=w/z,l=CAMPMIDT-max(W,CAMPMÅL)/2;return{z,W,by:h*.72,x0:l,x1:l+max(W,CAMPMÅL)}};
-function lagCamp(){const C=REISE.camp={i:-1,u:0,tank:[1,1,0]};C.kø=campkø(C);VEI.kø.push(...C.kø)}
-function campkø(C){const M=campmål(),k=min(M.z*dpr,D*1.5,1.8),sted=L.sted,Å=ÅRSTID[L.år],v=!!Å.snø,yt=-M.by/M.z,yb=(h-M.by)/M.z,B=M.x1-M.x0,H=yb-yt,rom=mk(B*k,H*k),g=rom.getContext('2d');g.setTransform(k,0,0,k,-M.x0*k,-yt*k);g.lineCap=g.lineJoin='round';
-  const syd=sted==='sydhav',strand=HAV(sted),F=strand?sandF(sted,L.år):null,gr=v?'#e9eff7':strand?mix(F[0],Å.gress[1],syd?.18:.45):mix(Å.gress[0],Å.gress[1],.72),N={key:[w,h,dpr].join(),k,M,yt,yb,B,H,rom,lyst:mk(rom.width,rom.height),nr:''},kø=[];let s0=200;const steg=f=>kø.push(()=>{seed=++s0;f()});
-  steg(()=>{lagCampting(min(3,M.z*dpr*1.2));C.bil=lagCampbil(k,v)});
+// Åser, sjø, bakke og trær. Brukes også rundt kiosken
+function campnatur(steg,g,M,yb,gr){const sted=L.sted,Å=ÅRSTID[L.år],v=!!Å.snø,B=M.x1-M.x0,syd=sted==='sydhav',strand=HAV(sted),F=strand?sandF(sted,L.år):null;gr||=v?'#e9eff7':strand?mix(F[0],Å.gress[1],syd?.18:.45):mix(Å.gress[0],Å.gress[1],.72);
   // Åser i det fjerne, og sjøen når vi er ved havet
   steg(()=>{for(const[H1,f,q,n]of[[210,v?'#a9bac9':syd?'#5a9a7c':'#66828a',.55,1],[120,v?'#8ea2b2':syd?'#468f5e':'#4a6d58',.3,2]]){g.fillStyle=rgb(mix(f,DIS,q));g.beginPath();g.moveTo(M.x0,-110);for(let x=M.x0;x<=M.x1+12;x+=12)g.lineTo(x,-122-H1*(.42+.3*sin(x*.0042*n+2)+.18*sin(x*.0097*n+n)+.06*sin(x*.026*n)));g.lineTo(M.x1+12,-110);g.fill()}
     if(strand){const r=g.createLinearGradient(0,-126,0,-88);r.addColorStop(0,syd?'#4aa9c4':'#7fa6ae');r.addColorStop(1,syd?'#6fdcd2':'#4f93a0');g.fillStyle=r;g.fillRect(M.x0,-126,B,42)}
@@ -58,6 +56,12 @@ function campkø(C){const M=campmål(),k=min(M.z*dpr,D*1.5,1.8),sted=L.sted,Å=�
   // Trær: gran og bjørk, eller palmer på sydhavsøya
   const tre=(x,y,hø,i)=>steg(()=>{if(syd)palme(g,x,y,hø*.85,i%2?.12:-.14,.12,12);else if(i%3===1||strand&&i%3)bjørk(g,x,y,hø*.86,Å,.1,DIS);else gran(g,x,y,hø,.1,DIS,.55,v)});
   for(let i=0,x=M.x0-20;x<M.x1+60;i++,x+=strand?210:96)tre(x+14*sin(i*3.1),-92-4*sin(i*1.7),strand?rr(190,250):230+60*abs(sin(i*2.3)),i);
+  return{gr}}
+function lagCamp(){const C=REISE.camp={i:-1,u:0,tank:[1,1,0]};C.kø=campkø(C);VEI.kø.push(...C.kø)}
+function campkø(C){const M=campmål(),k=min(M.z*dpr,D*1.5,1.8),sted=L.sted,Å=ÅRSTID[L.år],v=!!Å.snø,yt=-M.by/M.z,yb=(h-M.by)/M.z,B=M.x1-M.x0,H=yb-yt,rom=mk(B*k,H*k),g=rom.getContext('2d');g.setTransform(k,0,0,k,-M.x0*k,-yt*k);g.lineCap=g.lineJoin='round';
+  const syd=sted==='sydhav',strand=HAV(sted),F=strand?sandF(sted,L.år):null,gr=v?'#e9eff7':strand?mix(F[0],Å.gress[1],syd?.18:.45):mix(Å.gress[0],Å.gress[1],.72),N={key:[w,h,dpr].join(),k,M,yt,yb,B,H,rom,lyst:mk(rom.width,rom.height),nr:''},kø=[];let s0=200;const steg=f=>kø.push(()=>{seed=++s0;f()});
+  steg(()=>{lagCampting(min(3,M.z*dpr*1.2));C.bil=lagCampbil(k,v)});
+  campnatur(steg,g,M,yb,gr);
   // Naboene: to telt og en campingvogn, et stykke unna
   steg(()=>{for(const[x,y,z,f]of[[130,-78,.62,'#c8502e'],[262,-70,.7,'#e2a63a'],[1000,-80,.62,'#4f7a78']]){blob(g,el(x,y+3,86*z,9*z),'#12180f',.4,5);vol(g,l=>{l.fillStyle=f;l.fill(sm([[x-84*z,y],[x-62*z,y-62*z],[x,y-112*z],[x+62*z,y-62*z],[x+84*z,y],[x,y+3]]));atop(l,()=>{l.fillStyle='rgba(255,255,255,.2)';l.fill(sm([[x-20*z,y],[x-8*z,y-70*z],[x,y-112*z],[x+8*z,y-70*z],[x+20*z,y]]));l.fillStyle='#3a2a22';l.fill(sm([[x-13*z,y+2],[x-9*z,y-44*z],[x,y-62*z],[x+9*z,y-44*z],[x+13*z,y+2]]))})},{r:7,d:.4,l:.4});if(v)blob(g,sm([[x-50*z,y-78*z],[x,y-118*z],[x+50*z,y-78*z],[x,y-98*z]]),'#ffffff',.95,3)}
     if(M.x0<-300){g.save();g.translate(-330,-70);g.scale(.62,.62);blob(g,rect(-20,-4,500,12),'#12180f',.5,8);campingvogn(g,v);g.restore()}});
@@ -78,7 +82,7 @@ function campkø(C){const M=campmål(),k=min(M.z*dpr,D*1.5,1.8),sted=L.sted,Å=�
   steg(()=>{if(C.neste===N){C.neste=null;C.N=N}});C.neste=N;return kø}
 // Lyset på plassen: dagslyset, og lyktene når det er mørkt
 const CLYKT=[[-14,-290],[CSLUK+62,-290]];
-function campLys(q,A,E,x,y,k,B,H){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='multiply';let til=q;if(E.lampe>.03){til=(campLys.c??=mk(200,130)).getContext('2d');til.setTransform(1,0,0,1,0,0);til.globalCompositeOperation='source-over';til.fillStyle=rgb(E.amb);til.fillRect(0,0,200,130);til.globalCompositeOperation='lighter';const X=v=>(v-x)*k/B*200,Y=v=>(v-y)*k/H*130;for(const[a,b]of CLYKT){til.save();til.translate(X(a),Y(b+270));til.scale(760*k/B*200,350*k/H*130);const r=til.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,rgb('#ffc98a',E.lampe*.95));r.addColorStop(.45,rgb('#ffbe74',E.lampe*.5));r.addColorStop(1,rgb('#ffbe74',0));til.fillStyle=r;til.fillRect(-1,-1,2,2);til.restore()}q.imageSmoothingEnabled=true;q.drawImage(campLys.c,0,0,B,H)}else{q.fillStyle=rgb(E.amb);q.fillRect(0,0,B,H)}q.globalCompositeOperation='destination-in';q.drawImage(A,0,0);q.globalCompositeOperation='source-over'}
+function campLys(q,A,E,x,y,k,B,H,lykter=CLYKT){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='multiply';let til=q;if(E.lampe>.03){til=(campLys.c??=mk(200,130)).getContext('2d');til.setTransform(1,0,0,1,0,0);til.globalCompositeOperation='source-over';til.fillStyle=rgb(E.amb);til.fillRect(0,0,200,130);til.globalCompositeOperation='lighter';const X=v=>(v-x)*k/B*200,Y=v=>(v-y)*k/H*130;for(const[a,b,n=1]of lykter){til.save();til.translate(X(a),Y(b+270));til.scale(760*k/B*200,350*k/H*130);const r=til.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,rgb('#ffc98a',E.lampe*.95*n));r.addColorStop(.45,rgb('#ffbe74',E.lampe*.5*n));r.addColorStop(1,rgb('#ffbe74',0));til.fillStyle=r;til.fillRect(-1,-1,2,2);til.restore()}q.imageSmoothingEnabled=true;q.drawImage(campLys.c,0,0,B,H)}else{q.fillStyle=rgb(E.amb);q.fillRect(0,0,B,H)}q.globalCompositeOperation='destination-in';q.drawImage(A,0,0);q.globalCompositeOperation='source-over'}
 
 // ---- Det som skjer ----
 // Strekker seg mot et punkt på plassen, bøyd så dypt som det trengs

@@ -42,7 +42,7 @@ await en('aldri to ganger',{plass:'skog'},()=>liste,async(p,q,s)=>{
   await p.reload();await p.waitForFunction(()=>typeof klarNå!=='undefined'&&klarNå&&nå,null,{timeout:80000});await p.evaluate(()=>{nesteNytt=1e9});s('heller ikke etter at appen er åpnet på nytt',!(await runde()).length);
   liste=[...S1,sak('99-åring har bakt 16 pepperkakehus og en låve',.2,{lenke:'https://www.nrk.no/b/annen-1.444'}),sak('Pus er hjemme igjen',.2,{lenke:'https://www.nrk.no/b/ny-tittel-1.333'}),sak('Roboten som kan plukke jordbær',.1,{lenke:'https://www.nrk.no/b/robot-1.555'})];
   const to=await runde();s('samme sak med ny overskrift eller i en annen strøm regnes som fortalt, og bare den nye kommer '+to.join(' / '),to.join()==='Roboten som kan plukke jordbær');
-  await les(p);await p.waitForFunction(()=>HIST);const l=await spill(p);s('knappen sier fra når det ikke er noe nytt',l[0].t==='Ingen nye nyheter akkurat nå');
+  await les(p);await p.waitForFunction(()=>HIST?.nytt);const l=await spill(p);s('knappen sier fra når det ikke er noe nytt'+(l[0]?.t==='Ingen nye nyheter akkurat nå'?'':' '+JSON.stringify(l.slice(0,2))),l[0]?.t==='Ingen nye nyheter akkurat nå');
   q.length=0;await p.evaluate(async()=>{NYTT.tid=Date.now()-31e4;await hentNytt()});s('henter på nytt etter fem minutter',q.length>10);
   s('få saker gir lengre pauser',await p.evaluate(()=>{const f=n=>{NYTT.saker=Array.from({length:n},(_,i)=>({lenke:'x'+i,tittel:'sak'+i}));return nyttPause()};return f(70)<400&&f(3)>700}))})}
 console.log(feil?feil+' feil':'Alt i orden');await b.close();S.close();process.exitCode=feil?1:0});

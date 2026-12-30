@@ -1,24 +1,24 @@
 // Sykkelturen: de tar syklene av stativet bak på bobilen, sykler en tur opp og ned en bakke, og henger dem på plass igjen.
 // Den bygger på reise.js: leiren blir stående, og landskapet langs veien er det samme som når de kjører.
 // Målene på sykkelen er i cm, med null på bakken midt under pedalene. Barn får en mindre sykkel, i samme størrelse som de selv
-UTFLUKT.sykkel={navn:['Sykkeltur','Bike ride'],når:['kaffe','jobb'],krav:'bobil'};
+UTFLUKT.sykkel={navn:['Sykkeltur','Bike ride'],når:['kaffe','jobb','bål','kveldskode'],krav:'bobil'};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)delete UTFLUKT.sykkel;
 const SYKKELORD=[{tur:'Skal vi ta en sykkeltur?',ja:'Ja! Syklene henger jo bak på bilen.',vinter:'Ja! Godt vi har piggdekk.',klar:'Klar? Pling, pling!',ut:'For en fin tur på to hjul!',opp:'Puh … er vi ikke oppe snart?',alltid:'Bare en liten bakke til!',ned:'Huiii!',morgen:'Samme tid i morgen?',rygg:'Spør ryggen min.',gjerne:'Gjerne! Da vinner jeg.'},
   {tur:'Shall we go for a bike ride?',ja:'Yes! The bikes are right there on the back.',vinter:'Yes! Good thing we have studded tyres.',klar:'Ready? Ding, ding!',ut:'What a lovely ride on two wheels!',opp:'Phew … are we at the top yet?',alltid:'Just one more little hill!',ned:'Wheee!',morgen:'Same time tomorrow?',rygg:'Ask my back.',gjerne:'Sure! And I’ll win.'}];
 const SFARGER=['#c8502e','#2f6fa8'],SHJUL=34,SBAK=-46,SFOR=58,SKRANK=[0,-29],SPLASS=[[-95,92],[-20,124]],SSTATIV=[-62,40],SVEI=[[95,-4],[-85,24]];
 
-function startSykkeltur(){if(REISE||!klarNå||!L||!UTFLUKT.sykkel)return false;if(HIST)ryddHistorie();sier=[];
+function startSykkeltur(n='sykkel'){if(REISE||!klarNå||!L||!UTFLUKT[n])return false;if(HIST)ryddHistorie();sier=[];
   // Den med vond rygg får merke bakken. Er ingen av dem en mann, er det den første
   const s=[A.p0,A.p1].find(harRygg)||A.p0,c=s===A.p0?A.p1:A.p0,liten=HUND.cm<.4;
-  const R=REISE={tøm:'sykkel',fra:L.sted,fase:'sykkel',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0,hell:0,kam:0,i:-1,su:0,s,c,liten};
+  const R=REISE={tøm:n,fra:L.sted,fase:'sykkel',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0,hell:0,kam:0,i:-1,su:0,s,c,liten};
   R.sykler=[c,s].map((a,i)=>({av:a,farge:SFARGER[i],x:SSTATIV[0],y:SSTATIV[1],o:0,til:0,rull:0,tråkk:.6,v:0,på:0,opp:0,ned:0,kurv:0,harKurv:false}));
   // Små dyr sitter på i kurven, helst hos en voksen. Store løper ved siden av
   if(liten)(R.sykler.find(b=>!barnet(b.av.i))||R.sykler[0]).harKurv=true;
-  KAM.hånd=0;$('hopp').hidden=false;visTittel(UTFLUKT.sykkel.navn[NB()]);lagVei(L.sted,L.år);
+  KAM.hånd=0;$('hopp').hidden=false;visTittel(UTFLUKT[n].navn[NB()]);lagVei(L.sted,L.år);if(n==='kiosk')lagStopp(n,c,s);
   for(const a of alle()){a.svar=0;a.fr=null;a.sluttdir=0;a.vei=[];a.løper=a.går=false;a.har=a.bærer=null;a.fart=0;if(a.sk)a.akt='reise';else Object.assign(a,{ærend:null,neste:0,til:1e9});
     if(a.borte)Object.assign(a,a.x<0?{x:-470,borte:false}:{x:316,y:10,borte:false})}
   R.sykler.forEach(b=>b.av.sykkel=b);R.steg=sykkelut(R);sykkelsteg(R);return true}
-const sykkelsi=(a,n)=>{const T=SYKKELORD[NB()][n]||n;sier=[{a:a.n,tekst:T,til:t+1.5+T.length*.05}]},
+const sykkelsi=(a,n)=>{const l=SYKKELORD[NB()],T=l[REISE.tøm]?.[n]||l[n]||n;sier=[{a:a.n,tekst:T,til:t+1.5+T.length*.05}]},
   sendtil=(a,x,y,still,dir)=>{a.vei=rute(a,x,y);a.still=still;a.sluttdir=dir},framme=a=>!a.vei.length&&!a.går;
 // Stegene i leiren: [minst så mange sekunder, det som skjer, og når det er ferdig]
 const sykkelut=R=>{const{s,c}=R,d=A.dyr,[b0,b1]=R.sykler,K=R.sykler.find(b=>b.harKurv);return[
@@ -62,7 +62,9 @@ function sykkelvei(dt){const R=REISE,{s,c}=R,d=A.dyr,u=R.u;[R.hell]=sykkelfart(u
   R.sykler.forEach((b,i)=>{const a=b.av,[x,y]=SVEI[i];b.på=1;b.v=R.fart;b.opp=kl(0,.05,-R.hell)*(i?1:.6);b.ned=kl(.01,.05,R.hell);a.x=x+sin(u*.7+i*2)*14-(i?26*b.opp:0);a.y=y;a.dir=1;a.går=a.snur=false;a.vei=[];a.still='sykle'});sykkelrull(R,dt);
   if(!R.liten)Object.assign(d,{x:w<700?10:218,y:w<700?46:30,dir:1,vink:0,går:true,løper:true,borte:false,uy:0,c:(d.c||0)+R.fart*dt/(fs(30)*HUND.cm*dyresteg(HUND,true))});
   for(const[n,a,fra]of[['ut',c,1.5],['opp',s,7],['alltid',c,10.2],['ned',s,14.6]])if(u>=fra&&u-dt<fra)sykkelsi(a,n);if(u>=17.6&&u-dt<17.6)sier=[{a:'dyr',tekst:O.sier[HUND.katt?'katt':'hund'][0],til:t+2}];
-  R.slør=max(1-kl(0,.7,u),kl(21.6,22.3,u));if(u>22.4){fase('sykkel');R.hell=R.fart=0;for(const b of R.sykler)b.opp=b.ned=0;d.går=false;sier=[];R.i=-1;R.steg=sykkelhjem(R);KAM.x=-40;sykkelsteg(R)}}
+  R.slør=max(1-kl(0,.7,u),kl(21.6,22.3,u));if(u>22.4){R.hell=R.fart=0;for(const b of R.sykler)b.opp=b.ned=0;d.går=false;R.stopp?startStopp():sykkelInn(R)}}
+// Hjem igjen, og inn i leiren fra venstre
+function sykkelInn(R){fase('sykkel');sier=[];for(const a of[A.p0,A.p1])Object.assign(a,{vei:[],still:'sykle',dir:1,fart:0});for(const b of R.sykler){b.av.sykkel=b;b.på=b.opp1=1;b.ned=b.opp=0;if(b.harKurv){b.kurv=b.inn=1;b.ut=0;A.dyr.borte=true}}for(const n of['p0','p1','dyr']){VEND[n]={v:0,f:0};delete blend[n];HODE[n]=null}R.i=-1;R.steg=sykkelhjem(R);KAM.x=-40;sykkelsteg(R)}
 
 // ---- Den som sykler ----
 const pedal=v=>[SKRANK[0]+cos(v)*15,SKRANK[1]+sin(v)*15];
