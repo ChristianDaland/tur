@@ -4,14 +4,17 @@
 // Skal de bare tømme og fylle bilen (tøm), er det camp i stedet for tunnel og fram. Den delen ligger i tegn/camping.js
 let REISE=null,VEI=null;const UTEB=[40,-312,560,397],FART=1050;
 const påVei=()=>REISE&&(REISE.fase==='vei'||REISE.fase==='fram');
-function startReise(tøm){if(REISE)return true;if(!klarNå||!L||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(HIST)ryddHistorie();sier=[];
-  REISE={tøm,fra:L.sted,fase:'pakk',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0};KAM.hånd=0;$('hopp').hidden=false;visTittel(tøm?UTFLUKT[tøm].navn[NB()]:O.reise.til[SET.plass]);lagVei(L.sted,L.år);if(STOPP[tøm])lagStopp(tøm,...(STOPP[tøm].roller?.()||[A.p0,A.p1]));else if(tøm)lagCamp();
+function startReise(tøm){
+  // Et nytt sted midt i en utflukt: utflukten er over, og de drar fra leiren med en gang
+  if(!tøm&&REISE?.tøm){sluttReise();A.dyr.x=20;A.dyr.y=104;nyPlan(planlagt(minutt(),LYS),true)}
+  if(REISE)return true;if(!klarNå||!L||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(HIST)ryddHistorie();sier=[];
+  REISE={tøm,fra:L.sted,fase:'pakk',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0};KAM.hånd=0;$('hopp').hidden=!!tøm;visTittel(tøm?UTFLUKT[tøm].navn[NB()]:O.reise.til[SET.plass]);lagVei(L.sted,L.år);if(STOPP[tøm])lagStopp(tøm,...(STOPP[tøm].roller?.()||[A.p0,A.p1]));else if(tøm)lagCamp();
   for(const a of[A.p0,A.p1,A.dyr]){a.svar=0;a.fr=null;a.sluttdir=0;a.vei=[];a.løper=false;a.går=false;a.har=a.bærer=null;if(a.sk){a.akt='reise';a.still='stå'}else Object.assign(a,{ærend:null,neste:0,til:0});if(a.borte&&a.x<0){a.borte=false;a.x=-470}else if(!a.borte&&a.x<-470)a.x=-470}
   // De som er inne i vognen eller teltet, må ut og bort til bilen
   if(KJ.inn)for(const a of[A.p0,A.p1,A.dyr])if(a.borte&&abs(a.x-316)<90)Object.assign(a,{borte:false,x:316,y:10});
   const g0=(a,x,y,still,dir)=>{if(a.borte)return;a.vei=rute(a,x,y);a.sluttdir=dir;a.still=still};g0(A.p0,262,108,'pakke',1);g0(A.p1,96,112,'rekke',1);if(!A.dyr.borte)A.dyr.vei=[...(A.dyr.y<60?[[316,118]]:[]),[190,126]];A.dyr.gjør='sitte';A.dyr.sluttdir=1;return true}
 function sluttReise(){if(REISE?.stopp){ryddStopp();sølHjemme()}if(REISE?.tøm)nesteHist=t+SET.histtid*60;if(REISE?.sykler)ryddSykler();REISE=null;VEI=null;sier=[];$('hopp').hidden=true;$('tunnel').hidden=true;nå='';for(const a of[A.p0,A.p1]){a.akt='';a.still='stå'}A.dyr.til=0}
-// Hopp over: rett til det nye stedet
+// Hopp over: rett til det nye stedet. Knappen vises bare på reiser til et nytt sted. Utfluktene stoppes fra menyen
 function hoppReise(){if(!REISE)return;const bygger=!klarNå;sluttReise();if(bygger){$('vent').hidden=false;$('vent').style.opacity=1}else if(L.sted!==SET.plass)bygg();else{A.dyr.x=20;A.dyr.y=104;nyPlan(planlagt(minutt(),LYS),true)}}
 const fase=n=>{REISE.fase=n;REISE.u=0;REISE.sagt=0};
 STILL.rekke=t=>({vis:'bak',h:[0,-90],l:sin(t*2.2)*.012,n:[-19+sin(t*1.7)*2,-184+sin(t*2.1)*4],f:[18+sin(t*1.7)*2,-183+sin(t*2.1+1)*4],fn:[-9,-9],ff:[9,-9]});

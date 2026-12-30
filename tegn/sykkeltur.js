@@ -14,7 +14,7 @@ function startSykkeltur(n='sykkel'){if(REISE||!klarNå||!L||!UTFLUKT[n])return f
   R.sykler=[c,s].map((a,i)=>({av:a,farge:SFARGER[i],x:SSTATIV[0],y:SSTATIV[1],o:0,til:0,rull:0,tråkk:.6,v:0,på:0,opp:0,ned:0,kurv:0,harKurv:false}));
   // Små dyr sitter på i kurven, helst hos en voksen. Store løper ved siden av
   if(liten)(R.sykler.find(b=>!barnet(b.av.i))||R.sykler[0]).harKurv=true;
-  KAM.hånd=0;$('hopp').hidden=false;visTittel(UTFLUKT[n].navn[NB()]);lagVei(L.sted,L.år);if(n==='kiosk')lagStopp(n,c,s);
+  KAM.hånd=0;$('hopp').hidden=true;visTittel(UTFLUKT[n].navn[NB()]);lagVei(L.sted,L.år);if(n==='kiosk')lagStopp(n,c,s);
   for(const a of alle()){a.svar=0;a.fr=null;a.sluttdir=0;a.vei=[];a.løper=a.går=false;a.har=a.bærer=null;a.fart=0;if(a.sk)a.akt='reise';else Object.assign(a,{ærend:null,neste:0,til:1e9});
     if(a.borte)Object.assign(a,a.x<0?{x:-470,borte:false}:{x:316,y:10,borte:false})}
   R.sykler.forEach(b=>b.av.sykkel=b);R.steg=sykkelut(R);sykkelsteg(R);return true}
