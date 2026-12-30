@@ -1,7 +1,8 @@
 // Den store klokken i byene: en stolpe med urskive oppe til venstre. Den viser samme tid som den digitale klokken.
-// På smale skjermer reiser stolpen seg bak bilen. I Hongkong og London står de store klokketårnene der, så da er det ingen stolpe
+// På smale skjermer reiser stolpen seg bak bilen. I Hongkong står klokketårnet der, så da er det ingen stolpe på smale skjermer.
+// I London er Big Ben den eneste klokken, og temperaturen står i hjørnet
 const UR={y:-430,r:52,fot:-50,vid:-250,
-  by:{m:'#2f5a4c',g:'#cfa64c',smal:110},oslo:{m:'#34393e',g:'#c9ccd0',smal:112},kobenhavn:{m:'#24443c',g:'#d8b050',smal:112},hongkong:{m:'#a3302a',g:'#e0b552'},london:{m:'#22252b',g:'#cfa64c'}};
+  by:{m:'#2f5a4c',g:'#cfa64c',smal:110},oslo:{m:'#34393e',g:'#c9ccd0',smal:112},kobenhavn:{m:'#24443c',g:'#d8b050',smal:112},hongkong:{m:'#a3302a',g:'#e0b552'}};
 let SK=null;
 function lagUr(k,sted,vinter){SK=null;const o=UR[sted];if(!o)return;const{r}=UR,H=UR.fot-UR.y,metall=(g,f,z=3)=>vol(g,l=>{l.fillStyle=o.m;f(l)},{r:z,d:.5,l:.5}),gull=(g,f)=>vol(g,l=>{l.fillStyle=o.g;f(l)},{r:1.4,d:.4,l:.6});
   const stolpe=sprite(160,H+110,k,80,H+94,g=>{
