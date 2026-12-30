@@ -50,6 +50,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/folk.js` | ansikt med uttrykk, hår, skjegg og briller |
 | `tegn/hender.js` | hender, kopp og sko |
 | `tegn/profil.js` | Hodet rett fra siden, når personene går |
+| `tegn/vinkler.js` | folk og dyr på skrå, i vinkler på 15 grader, når de snur seg |
 | `tegn/kropp.js` | personen i løse ledd, og stillingene |
 | `tegn/beagle.js` | beaglen i løse ledd, og hundestillingene |
 | `tegn/dyr.js` | de fire andre dyrene, kattestillingene og hvile |

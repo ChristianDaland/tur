@@ -33,7 +33,7 @@ function pels(L,box,n,len,w,dir,o={}){const l=L.getContext('2d'),t=l.getTransfor
 // Hårlokker mellom to ledelinjer
 function strå(l,A,B,n,col,w,j=1){A=cat(A,false,8);B=cat(B,false,8);l.save();l.lineCap='round';for(let i=0;i<n;i++){const k=rnd(),e=rr(.72,1),o=[rr(-j,j),rr(-j,j)],v=rnd();l.strokeStyle=rgb(v<.5?tone(col,rr(.45,.95)):mix(col,'#ffe9c4',rr(0,.32)),rr(.35,.85));l.lineWidth=w*rr(.5,1.3);l.beginPath();A.forEach((p,q)=>{const b=B[q],f=q/(A.length-1);if(f>e)return;const x=p[0]+(b[0]-p[0])*k+o[0]*f,y=p[1]+(b[1]-p[1])*k+o[1]*f;q?l.lineTo(x,y):l.moveTo(x,y)});l.stroke()}l.restore()}
 // En del er et lite bilde med et festepunkt. k er piksler per enhet
-const sprite=(w,h,k,ox,oy,f)=>{const c=mk(w*k,h*k),g=c.getContext('2d');g.setTransform(k,0,0,k,ox*k,oy*k);g.lineCap=g.lineJoin='round';f(g);c.ox=ox;c.oy=oy;c.sett=(G,x,y,s=1,flip)=>{G.save();G.translate(x,y);G.scale(flip?-s:s,s);G.drawImage(c,-ox,-oy,w,h);G.restore()};return c};
+const sprite=(w,h,k,ox,oy,f)=>{const c=mk(w*k,h*k),g=c.getContext('2d');g.setTransform(k,0,0,k,ox*k,oy*k);g.lineCap=g.lineJoin='round';f(g);c.ox=ox;c.oy=oy;c.k=k;c.sett=(G,x,y,s=1,flip)=>{G.save();G.translate(x,y);G.scale(flip?-s:s,s);G.drawImage(c,-ox,-oy,w,h);G.restore()};return c};
 const kl=(a,b,x)=>{x=max(0,min(1,(x-a)/(b-a)));return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
 // Barn vokser gradvis over i voksne mål: A.moden er 0 for 7–9 år og 1 for voksne, og under 0 for de minste
 const bl=(A,barn,voksen)=>lerp(barn,voksen,A.moden??(A.barn?0:1)),småbarn=A=>A.barn&&!(A.moden>.6);
