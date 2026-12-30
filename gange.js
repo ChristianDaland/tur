@@ -31,8 +31,8 @@ function særpreg(P,a){if(!a.sk||hånd2())return P;const G=ganglag(a),s=stiv(a),
 function stivStå(P,a){const s=stiv(a);if(!s||P.krum)return P;const n=P.vis==='side'?1:0,Q={...P,krum:1,h:[P.h[0],P.h[1]+5*s],l:P.l+(n?.36:.05)*s,u:a.klynk>t?'blunk':P.u},m=n?pkt0(Q,-13,-101):[P.vis==='bak'?17:-17,-101],k=min(1,s*1.4),q=P.vis==='bak'?'f':'n';Q[q]=P[q].map((v,i)=>lerp(v,m[i],k));if(n){const f=pkt0(Q,5.4,-138);Q.f=[f[0]+5,f[1]+50]}return Q}
 
 // ---- Stiv rygg ----
-// Den voksne mannen er stiv når han reiser seg fra en stol: han stønner, og går som en gammel mann i fire sekunder
-const STIVTID=4,OPPTID=1.45,RYGGORD=[['Au!','Uff …','Ah!','Knekk!','Knas …','Åh, ryggen …','Oi oi oi.','Knirk …','Huff!','Au da!','Hnnng …','Æsj, der satt den.','Stønn …','Aiaiai!','Knak!','Opp og … au!','Uææh …','Sakte nå …'],
+// Den voksne mannen er stiv når han reiser seg fra en stol: han stønner, og går som en gammel mann i fem sekunder
+const STIVTID=5,OPPTID=1.45,RYGGORD=[['Au!','Uff …','Ah!','Knekk!','Knas …','Åh, ryggen …','Oi oi oi.','Knirk …','Huff!','Au da!','Hnnng …','Æsj, der satt den.','Stønn …','Aiaiai!','Knak!','Opp og … au!','Uææh …','Sakte nå …'],
   ['Ow!','Oof …','Ah!','Crack!','Crunch …','Oh, my back …','Oh dear oh dear.','Creak …','Phew!','Ouch!','Hnnng …','Ugh, there it is.','Groan …','Ow ow ow!','Snap!','Up and … ow!','Urrgh …','Slowly now …']];
 let ryggkø=[];const ryggord=()=>{if(!ryggkø.length){const sist=ryggkø.sist;do{ryggkø=RYGGORD[0].map((_,i)=>i).sort(()=>Math.random()-.5)}while(ryggkø.at(-1)===sist)}const n=ryggkø.pop();ryggkø.sist=n;return RYGGORD[NB()][n]};
 const harRygg=a=>(a.n==='p0'||a.n==='p1')&&AVT[a.i].kjønn==='mann'&&!HIST?.kjær&&!HIST?.nyttår;

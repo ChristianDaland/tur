@@ -74,7 +74,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/kopp.cjs` | Hånden er i hanken, albuen peker ned når de drikker, og ingenting hopper |
 | `test/hopp.cjs` | «Hopp over» vises bare på reiser til et nytt sted, og utfluktene stoppes fra menyen |
 | `test/kveld.cjs` | en vinterkveld ved bålet: historiene kommer tett, og de bytter på hva de gjør |
-| `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fire sekunder |
+| `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fem sekunder |
 | `test/dybde.cjs` | bålet og dampen skinner ikke gjennom dem som går foran |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
