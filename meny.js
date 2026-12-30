@@ -23,7 +23,7 @@ const settReis=m=>{SET.reis=m;ANKOMST={sted:SET.plass,tid:Date.now()};lagre('tur
 $('reisevalg').onchange=()=>settReis($('reisevalg').value==='auto'?+$('reisetid').value:0);$('reisetid').onchange=()=>settReis(+$('reisetid').value);
 $('histtid').onchange=()=>{SET.histtid=+$('histtid').value;if(!HIST)nesteHist=t+SET.histtid*60;husk()};
 const lerretTekst=()=>c.setAttribute('aria-label',O.lerret[SET.plass].replace('{}',O.medBil[SET.bil]));
-function tegnHistorier(){$('historiene').replaceChildren(...Object.entries(HISTORIER).map(([n,h])=>{const kan=kanSpille(h),på=HIST?.n===n;return lag('button',{'aria-pressed':på,disabled:!kan,onclick:()=>{if(på){stoppHistorie();tegnHistorier();return}if(startHistorie(n))vis(false)}},navnet(h),...(kan?[]:[lag('small',{textContent:O.krav[h.krav]})]))}))}
+function tegnHistorier(){$('historiene').replaceChildren(...Object.entries({...HISTORIER,...UTFLUKT}).map(([n,h])=>{const kan=kanSpille(h),på=HIST?.n===n||REISE?.tøm===n;return lag('button',{'aria-pressed':på,disabled:!kan,onclick:()=>{if(på){REISE?hoppReise():stoppHistorie();tegnHistorier();return}if(startHistorie(n))vis(false)}},navnet(h),...(kan?[]:[lag('small',{textContent:O.krav[h.krav]})]))}))}
 let redNr=0,forsink;const FARGER=['hud','øyne','hår','jakke','bukse','sko','plaggfarge','skjerffarge'];
 // Figuren kan snus rundt i seks trinn: rett mot oss, på skrå og fra siden mot høyre, bakfra, og så fra siden og på skrå mot venstre.
 // snudd er et tall mellom trinnene mens fingeren drar, og figuren smalner av på vei til neste, som når de snur seg i leiren

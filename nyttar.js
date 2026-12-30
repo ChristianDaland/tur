@@ -116,7 +116,7 @@ function nyttårsliv(dt){const T=nyttårstid();rakettklokke(T);if(T===null||T<-K
   kveldsraketter(T);if(HIST?.nyttår){fest(dt,T);return true}if(T<-FØRFEST||T>SHOW-20)return false;
   // Er noe annet i gang når festen skal begynne, må det vike
   if(REISE){hoppReise();return false}if(HIST)stoppHistorie();if(!nå)return false;begynnFest(T);return true}
-function startDemo(){if(REISE||!klarNå)return false;if(HIST)stoppHistorie();nyDemo=t+18;return true}
+function startDemo(){avbrytUtflukt();if(REISE||!klarNå)return false;if(HIST)stoppHistorie();nyDemo=t+18;return true}
 
 // ---- Tingene de holder, og stillingene ----
 function lagNyttårsting(k){const glass=(g,n)=>{const F=new Path2D('M-3.6 -27C-3.9 -18 -3 -12.4 0 -11.6C3 -12.4 3.9 -18 3.6 -27Z');if(n){g.save();g.clip(F);const r=g.createLinearGradient(0,-26,0,-11);r.addColorStop(0,'#fbe6a0');r.addColorStop(1,'#e5a93c');g.fillStyle=r;g.fillRect(-5,-27+13*(1-n),10,18);g.fillStyle='#fff8df';g.fillRect(-5,-27+13*(1-n),10,1.3);g.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<9;i++)g.fill(el(sin(i*5)*2.1,-13-i*1.2*n,.42,.42));g.restore()}

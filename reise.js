@@ -1,15 +1,16 @@
 // Reisen: leiren pakkes sammen, bobilen kjører til neste sted, og alt settes opp igjen.
 // Det nye stedet tegnes mens bobilen er i tunnelen. Der beveger CSS bildet, så det går jevnt selv om tegningen tar tid.
 // Faser: pakk → ut → vei (landskapet vi drar fra) → tunnel → fram (landskapet vi kommer til) → inn → opp
+// Skal de bare tømme og fylle bilen (tøm), er det camp i stedet for tunnel og fram. Den delen ligger i tegn/camping.js
 let REISE=null,VEI=null;const UTEB=[40,-312,560,397],FART=1050;
 const påVei=()=>REISE&&(REISE.fase==='vei'||REISE.fase==='fram');
-function startReise(){if(REISE)return true;if(!klarNå||!L||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(HIST)ryddHistorie();sier=[];
-  REISE={fra:L.sted,fase:'pakk',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0};KAM.hånd=0;$('hopp').hidden=false;visTittel(O.reise.til[SET.plass]);lagVei(L.sted,L.år);
+function startReise(tøm){if(REISE)return true;if(!klarNå||!L||matchMedia('(prefers-reduced-motion: reduce)').matches)return false;if(HIST)ryddHistorie();sier=[];
+  REISE={tøm,fra:L.sted,fase:'pakk',u:0,p:0,x:0,hjul:0,km:0,slør:0,dør:true,sagt:0};KAM.hånd=0;$('hopp').hidden=false;visTittel(tøm?UTFLUKT[tøm].navn[NB()]:O.reise.til[SET.plass]);lagVei(L.sted,L.år);if(tøm)lagCamp();
   for(const a of[A.p0,A.p1,A.dyr]){a.svar=0;a.fr=null;a.sluttdir=0;a.vei=[];a.løper=false;a.går=false;a.har=a.bærer=null;if(a.sk){a.akt='reise';a.still='stå'}else Object.assign(a,{ærend:null,neste:0,til:0});if(a.borte&&a.x<0){a.borte=false;a.x=-470}else if(!a.borte&&a.x<-470)a.x=-470}
   // De som er inne i vognen eller teltet, må ut og bort til bilen
   if(KJ.inn)for(const a of[A.p0,A.p1,A.dyr])if(a.borte&&abs(a.x-316)<90)Object.assign(a,{borte:false,x:316,y:10});
   const g0=(a,x,y,still,dir)=>{if(a.borte)return;a.vei=rute(a,x,y);a.sluttdir=dir;a.still=still};g0(A.p0,262,108,'pakke',1);g0(A.p1,96,112,'rekke',1);if(!A.dyr.borte)A.dyr.vei=[...(A.dyr.y<60?[[316,118]]:[]),[190,126]];A.dyr.gjør='sitte';A.dyr.sluttdir=1;return true}
-function sluttReise(){REISE=null;VEI=null;sier=[];$('hopp').hidden=true;$('tunnel').hidden=true;nå='';for(const a of[A.p0,A.p1]){a.akt='';a.still='stå'}A.dyr.til=0}
+function sluttReise(){if(REISE?.tøm)nesteHist=t+SET.histtid*60;REISE=null;VEI=null;sier=[];$('hopp').hidden=true;$('tunnel').hidden=true;nå='';for(const a of[A.p0,A.p1]){a.akt='';a.still='stå'}A.dyr.til=0}
 // Hopp over: rett til det nye stedet
 function hoppReise(){if(!REISE)return;const bygger=!klarNå;sluttReise();if(bygger){$('vent').hidden=false;$('vent').style.opacity=1}else if(L.sted!==SET.plass)bygg();else{A.dyr.x=20;A.dyr.y=104;nyPlan(planlagt(minutt(),LYS),true)}}
 const fase=n=>{REISE.fase=n;REISE.u=0;REISE.sagt=0};
@@ -18,12 +19,13 @@ STILL.pakke=t=>({vis:'side',h:[-7,-84],l:.42+sin(t*2.7)*.05,n:[44+sin(t*3.3)*7,-
 const alle=()=>[A.p0,A.p1,A.dyr],ved=(a,...v)=>{const[x,y]=KJ.inn||[316,a.sk?100:118];return[[x,y],...v]},inn=a=>{if(!a.borte){a.vei=ved(a,[KJ.inn?.[0]||316,10]);a.sluttdir=0;a.still='stå'}};
 // Med campingvogn sitter alle i bilen, så døra på vognen er lukket når leiren er pakket
 const vogndør=()=>!!KJ.inn&&!KJ.ute;
-function reiseliv(dt){const R=REISE;R.u+=dt;VEI?.kø.shift()?.();for(const a of alle())flytt(a,dt,a.sk?104:130);
+function reiseliv(dt){const R=REISE;R.u+=dt;VEI?.kø.shift()?.();if(R.fase==='camp'){campliv(dt);return}for(const a of alle())flytt(a,dt,a.sk?104:130);
   if(R.fase==='pakk'){if(!R.klar&&(R.u>9||alle().every(a=>!a.vei.length)))R.klar=true;if(R.klar&&R.p<1){R.p=min(1,R.p+dt/5);if(R.p>=1){inn(A.dyr);R.gå=t;R.dør=!vogndør()}}
     if(R.p>=1){if(!R.n1&&t>R.gå+.7){R.n1=1;inn(A.p1)}if(!R.n0&&t>R.gå+1.6){R.n0=1;inn(A.p0)}for(const a of alle())if(!a.borte&&!a.vei.length&&hypot(a.x-(KJ.inn?.[0]||316),a.y-10)<6)a.borte=true;if(alle().every(a=>a.borte)||t>R.gå+12){for(const a of alle()){a.borte=true;a.vei=[]}fase('ut')}}}
   else if(R.fase==='ut'){R.dør=R.u<.7&&!vogndør();if(R.u>.7&&!R.kropp)lagBilbilde();const v=max(0,R.u-1.9);R.fart=v*210;R.x=105*v*v;R.slør=kl(3.9,4.7,v);if(v>4.75){fase('vei');R.km=0}}
   else if(R.fase==='vei'||R.fase==='fram'){R.fart=FART;R.km+=FART*dt;const vei=R.fase==='vei',S=O.reise,si=(n,k,fra,s)=>{if(R.sagt===n&&R.u>fra){R.sagt++;sier=[{a:k,tekst:s,til:t+2.4}]}};
-    if(vei){R.rakett=R.fra!==SET.plass&&(ROM(R.fra)||ROM(SET.plass));R.fly=!R.rakett&&R.fra!==SET.plass&&(R.fra==='hongkong'||SET.plass==='hongkong');R.ferge=!R.rakett&&!R.fly&&R.fra!==SET.plass&&!!(ØY[R.fra]||ØY[SET.plass]);R.tog=!R.rakett&&!R.fly&&!R.ferge&&R.fra!==SET.plass&&(R.fra==='london'||SET.plass==='london');R.isbryter=R.ferge&&(R.fra==='nordpol'||SET.plass==='nordpol');si(0,R.pass,3.2,S.snart);si(1,R.sjåfør,5.9,S.svar);R.slør=max(1-kl(0,.7,R.u),kl(10.9,11.4,R.u));if(R.u>11.45)tunnelInn()}
+    if(R.tøm){const[,l1,l2]=CAMPORD[NB()];si(0,R.pass,2.1,l1);si(1,R.sjåfør,4.5,l2);R.slør=max(1-kl(0,.7,R.u),kl(6.9,7.4,R.u));if(R.u>7.45)startCamp()}
+    else if(vei){R.rakett=R.fra!==SET.plass&&(ROM(R.fra)||ROM(SET.plass));R.fly=!R.rakett&&R.fra!==SET.plass&&(R.fra==='hongkong'||SET.plass==='hongkong');R.ferge=!R.rakett&&!R.fly&&R.fra!==SET.plass&&!!(ØY[R.fra]||ØY[SET.plass]);R.tog=!R.rakett&&!R.fly&&!R.ferge&&R.fra!==SET.plass&&(R.fra==='london'||SET.plass==='london');R.isbryter=R.ferge&&(R.fra==='nordpol'||SET.plass==='nordpol');si(0,R.pass,3.2,S.snart);si(1,R.sjåfør,5.9,S.svar);R.slør=max(1-kl(0,.7,R.u),kl(10.9,11.4,R.u));if(R.u>11.45)tunnelInn()}
     else{si(0,R.pass,3.2,S.ser[L.sted]);si(1,'dyr',5.9,(HUND.katt?O.sier.katt:O.sier.hund)[1]);R.slør=max(1-kl(0,.5,R.u),kl(9.6,10.2,R.u));if(R.u>10.25){fase('inn');R.x=KJ.fra;R.p=1;sier=[]}}}
   else if(R.fase==='inn'){const T=4.6,q=min(1,R.u/T);R.x=KJ.fra*(1-q)**2;R.fart=-2*KJ.fra/T*(1-q);R.slør=1-kl(0,.7,R.u);if(R.u>T+.9){R.x=0;R.fart=0;R.dør=!vogndør();fase('opp');for(const a of alle()){Object.assign(a,{x:KJ.inn?.[0]||316,y:10,vei:[],borte:true,akt:'reise',svar:0,sluttdir:1})}}}
   else if(R.fase==='opp'){const ut=(n,a,s,v,still)=>{if(!R[n]&&R.u>s){R[n]=1;a.borte=false;a.vei=v;a.still=still}};ut('o0',A.dyr,.5,ved(A.dyr,[130,126]));ut('o1',A.p1,1.3,ved(A.p1,[96,112]),'rekke');ut('o2',A.p0,2.6,ved(A.p0,[262,108]),'pakke');
@@ -104,7 +106,7 @@ function tegnVei(E){while(VEI.kø.length)VEI.kø.shift()();const R=REISE,T=VEI,�
   // Skilt på den andre siden. De kaster lyset tilbake når det er mørkt
   const Sk=c=>rgb(mix(Af(c),c,E.lampe*.6));
   const skilt=(X,f)=>{const x=X-km;if(x>xl-400&&x<xr+100){g.save();g.translate(x,-66);f();g.restore()}},stolpe=x=>{g.fillStyle=Sk('#8d9499');g.fillRect(x-3,-210,6,212)},navn=O.steder[SET.plass];
-  if(R.fase==='vei')skilt(5600,()=>{g.font='700 44px system-ui,sans-serif';const b=g.measureText(navn+'  ➔').width+48;stolpe(30);stolpe(b-30);g.fillStyle=Sk('#1a1a1a');g.beginPath();g.roundRect(0,-290,b,92,10);g.fill();g.fillStyle=Sk('#f2c53d');g.beginPath();g.roundRect(4,-286,b-8,84,8);g.fill();g.fillStyle=Sk('#1a1a1a');g.textAlign='left';g.fillText(navn+'  ➔',24,-228)});
+  if(R.tøm)skilt(4700,()=>{stolpe(40);stolpe(180);campskilt(g,Sk,0,-300)});else if(R.fase==='vei')skilt(5600,()=>{g.font='700 44px system-ui,sans-serif';const b=g.measureText(navn+'  ➔').width+48;stolpe(30);stolpe(b-30);g.fillStyle=Sk('#1a1a1a');g.beginPath();g.roundRect(0,-290,b,92,10);g.fill();g.fillStyle=Sk('#f2c53d');g.beginPath();g.roundRect(4,-286,b-8,84,8);g.fill();g.fillStyle=Sk('#1a1a1a');g.textAlign='left';g.fillText(navn+'  ➔',24,-228)});
   else skilt(7000,()=>{stolpe(50);g.fillStyle=Sk('#f4f4f0');g.beginPath();g.roundRect(0,-290,100,100,12);g.fill();g.fillStyle=Sk('#1f5fa8');g.beginPath();g.roundRect(4,-286,92,92,9);g.fill();g.fillStyle=Sk('#f4f4f0');g.fill(poly([[50,-272],[84,-212],[16,-212]]));g.fillStyle=Sk('#1f5fa8');g.fill(poly([[50,-246],[64,-212],[36,-212]]))});
   rad(1,900,30,(x,i)=>{const X=i*900-km;g.fillStyle=Sk('#eceae2');g.fillRect(X,-92,7,30);g.fillStyle=Sk('#26262a');g.fillRect(X,-86,7,7)});
   // Bobilen kjører inn i bildet og ut av det
@@ -118,7 +120,7 @@ function tegnVei(E){while(VEI.kø.length)VEI.kø.shift()();const R=REISE,T=VEI,�
   // Fjellet med tunnelen: vei ender der, og fram begynner der
   const mur=(x,r)=>{g.save();g.translate(x,0);g.scale(r,1);const M=W+900,p=poly([[0,54],[0,-390],[70,-420],[210,-560],[330,-610],[520,-900],[760,-1050],[1000,-2600],[M,-2600],[M,54]]);const pt=g.createPattern(T.fjl,'repeat');pt.setTransform(new DOMMatrix().scale(1.15));g.fillStyle=pt;g.fill(p);const l=g.createLinearGradient(0,0,900,0);l.addColorStop(0,'rgba(10,12,20,.05)');l.addColorStop(1,'rgba(10,12,20,.62)');g.fillStyle=l;g.fill(p);
     g.strokeStyle=Ac(T.v?'#f2f6fb':strand?'#7f8a5a':'#4d6a35');g.lineWidth=20;g.stroke(poly([[60,-424],[210,-566],[330,-616],[520,-906],[760,-1056],[1000,-2600]],false));const b=g.createLinearGradient(-26,0,64,0);b.addColorStop(0,Ac('#c9c6be'));b.addColorStop(1,Ac('#8f8c86'));g.fillStyle=b;g.beginPath();g.roundRect(-26,-408,90,464,8);g.fill();g.fillStyle=Ac('#6f6c68');g.fillRect(-26,-376,90,5);g.restore()};
-  if(R.rakett||R.fly||R.tog)romhavn(g,Ac,E,R.fase==='vei'?FART*11.1-1100-km:FART*.35+xr-km,R.fase==='vei'?1:-1,W+900,yb+20);else if(R.ferge){const M=W+900;R.fase==='vei'?skipsside(g,Ac,E,FART*11.1-1100-km,1,M,yb+20):skipsside(g,Ac,E,FART*.35+xr-km,-1,M,yb+20)}else if(R.fase==='vei')mur(FART*11.1-1100-km,1);else mur(FART*.35+xr-km,-1);
+  if(R.tøm);else if(R.rakett||R.fly||R.tog)romhavn(g,Ac,E,R.fase==='vei'?FART*11.1-1100-km:FART*.35+xr-km,R.fase==='vei'?1:-1,W+900,yb+20);else if(R.ferge){const M=W+900;R.fase==='vei'?skipsside(g,Ac,E,FART*11.1-1100-km,1,M,yb+20):skipsside(g,Ac,E,FART*.35+xr-km,-1,M,yb+20)}else if(R.fase==='vei')mur(FART*11.1-1100-km,1);else mur(FART*.35+xr-km,-1);
   g.setTransform(dpr,0,0,dpr,0,0);sier=sier.filter(q=>q.til>t);g.font='600 16px system-ui,sans-serif';g.textAlign='center';for(const q of sier){const[x,y]=KJ.boble[q.a==='dyr'?'dyr':q.a===R.pass?'pass':'fører'];boble(q.tekst,B.x+(kjør+x)*B.z,B.y-y*B.z-18,min(1,(q.til-t)*3))};slør()}
 function boble(s,X,y,a){const b=g.measureText(s).width/2+13,x=max(b+8,min(w-b-8,X));g.globalAlpha=a;g.fillStyle='rgba(255,253,246,.95)';g.beginPath();g.roundRect(x-b,y-24,b*2,32,16);g.moveTo(X-6,y+7);g.lineTo(X,y+15);g.lineTo(X+6,y+7);g.fill();g.fillStyle='#22302f';g.fillText(s,x,y-2);g.globalAlpha=1}
 function slør(){if(!(REISE?.slør>0))return;g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=REISE.slør;g.fillStyle=påVei()&&(REISE.fase==='vei'&&REISE.u>5||REISE.fase==='fram'&&REISE.u<5)?REISE.rakett?'#07070f':REISE.tog?'#0b3450':REISE.ferge||REISE.fly?rgb(LYS.bunn):'#15120f':'#20303a';g.fillRect(0,0,w,h);g.globalAlpha=1}

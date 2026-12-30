@@ -9,12 +9,12 @@ const merk=(nøkkel,n)=>{const l=les(nøkkel,[]);lagre(nøkkel,[...(Array.isArra
 // Om vinteren og på Nordpolen snør det i historiene der det ellers regner
 const snøvær=()=>(L?.år??årstid())==='vinter'||SET.plass==='nordpol',navnet=h=>(snøvær()&&h.snønavn||h.navn)[NB()];
 const NB=()=>document.documentElement.lang==='nb'?0:1;
-const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
+const kanSpille=h=>!h.krav||(h.krav==='mørkt'?finnLys(floor(minutt())).dag<.3:h.krav==='snø'?!ROM(SET.plass)&&!!ÅRSTID[L?.år??årstid()].snø:h.krav==='luft'?!ROM(SET.plass):h.krav==='bobil'?SET.bil==='bobil'&&!ROM(SET.plass)&&SET.plass!=='nordpol'&&rekker(UTFLUKTLENGDE):STEDER[h.krav]?SET.plass===h.krav||h.krav==='by'&&KAI(SET.plass)||h.krav==='strand'&&HAV(SET.plass):(h.krav==='katt')===(STIL[SET.dyr]?.katt===1));
 // Den voksne mannen måker. Er det ingen eller to av dem, tar den som er størst det, eller hvem som helst
 const hvemMåker=()=>{const v=[0,1].map(i=>barnet(i)?AVT[i].kjønn==='gutt'?1:0:AVT[i].kjønn==='mann'?3:2);return v[0]===v[1]?floor(Math.random()*2):v[0]>v[1]?0:1};
 // Den lengste historien varer i omtrent 45 sekunder, og de skal rekke å gå på plass også. På nyttårsaften starter ingen som ikke rekker å bli ferdig
 const HISTLENGDE=150;
-function startHistorie(n){const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h)||!rekker(HISTLENGDE))return false;
+function startHistorie(n){if(UTFLUKT[n])return startUtflukt(n);if(HISTORIER[n])avbrytUtflukt();const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h)||!rekker(HISTLENGDE))return false;
   const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),D=h.dame?[0,1].filter(i=>['dame','jente'].includes(AVT[i].kjønn)):[],i=D.length===1?D[0]:l?(k[0]??r[0]??0):h.måker?hvemMåker():floor(Math.random()*2);
   begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr,...(h.kunde?{k:lagKunde()}:{})});forrigeHist=n;merk('tur-historier',n);visTittel(navnet(h));return true}
 // Setter i gang en historie, eller et av øyeblikkene i kjaere.js
@@ -35,7 +35,7 @@ function fortell(dt){for(const k of['a','b','d','k']){const a=HIST.r[k];if(!a)co
 const opptatteNå=()=>{const M=[A.p0,A.p1].find(p=>p.akt==='tur'),hjemom=M&&!M.borte&&M.x>-160;return[A.p0,A.p1,A.dyr].some(a=>a.borte||a.vei?.length&&!(hjemom&&(a===M||a===A.dyr)))||!!A.dyr.ærend||KAM.hånd>t};
 // Av seg selv: så ofte som det er valgt i menyen, bare når alle er ute og menyen er lukket
 function kanskjeHistorie(){nesteHist??=t+min(SET.histtid*60,rand(60,120));if(SET.historier===false||spoler||t<nesteHist||!$('panel').hidden)return;if(opptatteNå()){nesteHist=t+5;return}
-  const l=Object.keys(HISTORIER).filter(n=>HISTORIER[n].når.includes(nå)&&kanSpille(HISTORIER[n]));if(l.length&&nå!=='natt')startHistorie(trekk('tur-historier',l,forrigeHist));else nesteHist=t+60}
+  const l=[HISTORIER,UTFLUKT].flatMap(H=>Object.keys(H).filter(n=>H[n].når.includes(nå)&&kanSpille(H[n])));if(l.length&&nå!=='natt')startHistorie(trekk('tur-historier',l,forrigeHist));else nesteHist=t+60}
 const slipp=(a,b,treff,bue)=>{const f=fs(a.y)*a.sk,x=a.x+a.dir*HX*f;HIST.disk={a:[x,a.y,-HY*f],b,t:0,treff,bue,sving:8,tid:max(.45,abs(x-b[0])/460)}};
 const ring=(...l)=>(HIST.sykler??=[]).push(...l.map(([om,nr])=>[t+om,nr,om===0]));
 const HENDER={snork(){HIST.z=['d',true,true]},sovD(){HIST.z=['d',true]},sovA(){HIST.z=['a']},sovB(){HIST.z=['b']},dyrInn(){HIST.r.d.borte=true},stjerne(){HIST.stjerne=t},våkne(){HIST.z=null},hentLykt(){HIST.r.a.har='lykt'},mobilTilB(){HIST.r.a.har=null;HIST.r.b.har='mobil'},mobilTilA(){HIST.r.b.har=null;HIST.r.a.har='mobil'},spill(){HIST.radio=true},regner(){HIST.regn=true;HIST.radio=false},opphold(){HIST.regn=false},

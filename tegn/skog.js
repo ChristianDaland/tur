@@ -18,7 +18,8 @@ const stripe=(l,p)=>{l.fillStyle='#3c4147';l.fill(new Path2D(p))};
 function skyvedør(g,x,åpen){const[,y,w,h]=ÅPNING;vol(g,l=>{l.fillStyle=SØLV;l.fill(rect(x,y,w,h,6));atop(l,()=>{lakk(l,x,x+w);stripe(l,`M${x} -146Q${x+60} -140 ${x+w} -128L${x+w} -121Q${x+60} -134 ${x} -141Z`);stripe(l,`M${x} -137Q${x+60} -131 ${x+w} -118L${x+w} -116Q${x+60} -129 ${x} -135Z`);stripe(l,`M${x} -249L${x+w} -249L${x+w} -247L${x} -247Z`);l.fillStyle='#34393e';l.fill(rect(x,-78,w,27,2));fold(l,[[x,-96],[x+w,-96]],2,'#2a3440',.3,2);fold(l,[[x,-99],[x+w,-99]],1.6,'#fff',.4,1.4)})},{r:4,d:.32,l:.4,drop:åpen?4:0});g.strokeStyle='rgba(30,36,42,.6)';g.lineWidth=1.3;g.stroke(rect(x,y,w,h,6));
   ruteglass(g,`M${x+20} -224L${x+108} -224Q${x+115} -224 ${x+115} -217L${x+115} -163Q${x+115} -156 ${x+108} -156L${x+20} -156Q${x+13} -156 ${x+13} -163L${x+13} -217Q${x+13} -224 ${x+20} -224Z`,x+13,-224,102,68);vol(g,l=>{l.fillStyle='#17191c';l.fill(rect(x+w-16,-146,10,30,4))},{r:1.6,d:.4,l:.5,drop:1})}
 const lukketDør=g=>skyvedør(g,ÅPNING[0]);
-function bobil(g){
+// andre: den siden vi ikke ser i leiren, uten skyvedør, trinn og markise. Tegnes speilvendt, og lukene ligger i tegn/camping.js
+function bobil(g,andre){
   sykkel(g,-30,-112,'#c8502e');g.strokeStyle='#8f9498';g.lineWidth=3;for(const y of[-150,-80])g.stroke(poly([[10,y],[-36,y]],false));
   g.fillStyle='#17191c';g.fill(rect(20,-46,690,22,6));for(const x of[140,628])g.fill(el(x,-38,52,52));
   const K=new Path2D('M9 -34L7 -130Q8 -226 19 -272Q23 -288 40 -289L420 -292Q470 -292 506 -276Q536 -262 560 -240L634 -170Q690 -158 712 -134Q727 -114 728 -80L729 -44Q727 -27 710 -26L676 -26Q672 -84 628 -84Q584 -84 580 -26L188 -30Q184 -82 140 -82Q96 -82 92 -30L16 -30Z');
@@ -26,7 +27,7 @@ function bobil(g){
     // panser og frontrute
     blob(l,sm([[640,-168],[690,-156],[714,-130],[690,-138],[650,-152]]),'#fff',.45,5);
     // mørkt plastskjørt, støtfanger bak og hjulbuer
-    l.fillStyle='#454b51';l.fill(sm([[0,-92],[60,-90],[92,-84],[86,-40],[84,-20],[0,-20]]));l.fillStyle='#34393e';l.fill(rect(190,-78,76,27,2));l.fill(rect(414,-78,126,27,5));l.lineWidth=7;l.strokeStyle='#50565c';l.stroke(el(140,-34,49,50));l.lineWidth=2;l.strokeStyle='rgba(30,36,42,.5)';l.stroke(el(628,-34,54,56));
+    l.fillStyle='#454b51';l.fill(sm([[0,-92],[60,-90],[92,-84],[86,-40],[84,-20],[0,-20]]));l.fillStyle='#34393e';l.fill(rect(190,-78,andre?214:76,27,2));l.fill(rect(414,-78,126,27,5));if(andre){stripe(l,'M268 -139Q340 -131 414 -128L414 -116Q340 -126 268 -133Z');stripe(l,'M268 -251L414 -251L414 -249L268 -249Z')}l.lineWidth=7;l.strokeStyle='#50565c';l.stroke(el(140,-34,49,50));l.lineWidth=2;l.strokeStyle='rgba(30,36,42,.5)';l.stroke(el(628,-34,54,56));
     l.fillStyle='#24282c';l.fill(sm([[718,-116],[732,-112],[732,-74],[722,-72],[714,-96]]));l.fill(rect(690,-44,42,9,3));l.fillStyle='#e0e4e6';l.fill(rect(692,-66,24,12,4));l.fillStyle='#3a4046';l.fill(rect(695,-63,18,6,2));
     // pregede felt og fuger
     l.lineWidth=1.3;l.strokeStyle='rgba(30,36,42,.45)';l.stroke(poly([[128,-286],[128,-86]],false));l.stroke(new Path2D('M34 -236L112 -240Q118 -240 118 -232L118 -154L74 -154Q42 -166 34 -200Z'));fold(l,[[36,-234],[114,-238]],1.6,'#fff',.6,1.2);l.stroke(poly([[404,-286],[404,-46]],false));
@@ -37,10 +38,10 @@ function bobil(g){
   // lykter
   vol(g,l=>{l.fillStyle='#23292e';l.fill(sm([[664,-140],[694,-134],[718,-116],[722,-100],[706,-102],[684,-114]]))},{r:2.4,d:.4,l:.4});vol(g,l=>{l.fillStyle='#e6edf1';l.fill(el(708,-111,7,5.6,.5));l.fill(sm([[674,-135],[694,-128],[700,-120],[686,-121]]))},{r:2,d:.4,l:.7});g.fillStyle='#b8231f';g.fill(rect(8,-176,6,56,2));g.fillStyle='#e8983a';g.fill(rect(40,-58,12,6,1.6));g.fill(rect(544,-60,14,7,1.6));
   g.strokeStyle='#17191c';g.lineWidth=2;g.stroke(poly([[500,-279],[484,-306]],false));
-  lukketDør(g);
+  if(andre)campsiden(g);else{lukketDør(g);
   // kassetten som markisen rulles inn i
   vol(g,l=>{l.fillStyle='#eceeee';l.fill(rect(34,-303,436,15,5));l.fillStyle='#c9cdcf';l.fill(rect(34,-303,9,15,3));l.fill(rect(461,-303,9,15,3))},{r:3,d:.4,l:.5,drop:2});
-  vol(g,l=>{l.fillStyle='#b4b9bd';l.fill(rect(276,-40,114,6,1.6));l.fill(rect(284,-24,98,8,2));atop(l,()=>{for(let x=286;x<382;x+=4){l.fillStyle='rgba(40,46,52,.4)';l.fillRect(x,-22.5,1.6,5)}})},{r:1.8,d:.5,l:.5});
+  vol(g,l=>{l.fillStyle='#b4b9bd';l.fill(rect(276,-40,114,6,1.6));l.fill(rect(284,-24,98,8,2));atop(l,()=>{for(let x=286;x<382;x+=4){l.fillStyle='rgba(40,46,52,.4)';l.fillRect(x,-22.5,1.6,5)}})},{r:1.8,d:.5,l:.5})}
   felg(g,140,-35,35);felg(g,628,-35,35)}
 function åpenDør(g){const[x,y,w,h]=ÅPNING;g.fillStyle='#1b1d20';g.fill(rect(x-2,y,w+4,h,6));g.save();g.clip(rect(x+5,y+6,w-10,h-10,5));let q=g.createLinearGradient(x,y,x+w*.6,y+h);q.addColorStop(0,'#ffe7b4');q.addColorStop(.55,'#dba765');q.addColorStop(1,'#7a5230');g.fillStyle=q;g.fillRect(x,y,w,h);
   const tre=(X,Y,W,H,f='#a8774a')=>vol(g,l=>{l.fillStyle=f;l.fill(rect(X,Y,W,H,2));atop(l,()=>{for(let i=0;i<W*H/60;i++){l.strokeStyle='rgba(70,36,14,.22)';l.lineWidth=.5;const a=X+rnd()*W,b=Y+rnd()*H;l.stroke(poly([[a,b],[a,b+rr(5,16)]],false))}})},{r:2,d:.3,l:.25});
