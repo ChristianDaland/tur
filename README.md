@@ -77,7 +77,7 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/hopp.cjs` | «Hopp over» vises bare på reiser til et nytt sted, og utfluktene stoppes fra menyen |
 | `test/kveld.cjs` | en vinterkveld ved bålet: historiene kommer tett, og de bytter på hva de gjør |
 | `test/gange.cjs` | de går i myke buer uten å gå gjennom noe, og mannen er stiv i ryggen i fem sekunder |
-| `test/dybde.cjs` | bålet og dampen skinner ikke gjennom dem som går foran |
+| `test/dybde.cjs` | bålet, dampen og juletrelysene skinner ikke gjennom dem som går eller sykler foran |
 | `test/klokke.cjs` | klokken i byene og utenfor, på iPad og telefon |
 | `test/vaer.cjs` | været, med svar vi har laget selv i stedet for nettet |
 | `test/standard.cjs` | hva som vises første gang, og den private lenken |

@@ -81,7 +81,7 @@ function festkø(){const u=[],jul=pynt('jul'),bd=pynt('bursdag');
   if(bd)u.push([44,()=>tegnBallonger(ag,472,44),[472,.3]],[47.2,()=>{const f=fs(47),y=47-62*f;tegnKake(ag,300,y+2,f*1.05,HIST?.lys||dagensLys(),HIST?.fest==='bursdag'?HIST.spist:bursdagFeiret());if(!(HIST?.fest==='bursdag'?HIST.tatt:bursdagFeiret()))festTing('gave:0:22:17').sett(ag,346,y+1,f*.82);festTing('gave:3:16:12').sett(ag,366,y+4,f*.9)},[326,.16]]);
   if(HIST?.fest)u.push([119.6,()=>festeffekter(ag)]);return u}
 const dagensLys=()=>{const å=dagensBursdager()[0]?.å;return å?max(1,min(12,klokkeNå().getFullYear()-å)):7};
-function festpynt(q){if(pynt('mai'))tegnVimpler(q,true);else if(pynt('bursdag'))tegnVimpler(q,false)}
+function festpynt(q){if(pynt('tre')&&uteNå()===1)SLØR.tre??={y:TRE[1]+.1,b:[-137,-165,107,92]};else delete SLØR.tre;if(pynt('mai'))tegnVimpler(q,true);else if(pynt('bursdag'))tegnVimpler(q,false)}
 // Papir som flyr når pakken åpnes, konfetti, noter når de synger, og kakesmulene
 function festeffekter(q){const H=HIST;q.save();if(H.riv){const u=t-H.riv,a=H.rivAv,F=PAKKEFARGER[H.fest==='jul'?H.farge:0];if(u<1.7){const z=fs(a.y)*a.sk,x=a.x+a.dir*28*z,y=a.y-(SETE[a.still]?88:116)*z;for(let i=0;i<34;i++){const v=i*2.39,r=(24+i%7*9)*u,X=x+cos(v)*r*1.25,Y=y+sin(v)*r*.8-34*u+92*u*u;q.save();q.translate(X,Y);q.rotate(v+u*7);q.globalAlpha=1-kl(1.1,1.7,u);q.fillStyle=F[i%3?0:1];q.fillRect(-4,-2.6*abs(cos(u*9+i)),8,5.2*abs(cos(u*9+i))+.6);q.restore()}}}
   if(H.konfetti){const u=t-H.konfetti;if(u<4.2)for(let i=0;i<90;i++){const h1=fyrtilf(i),h2=fyrtilf(i+90),v=min(1,u*2.2),X=326+(h1-.5)*330*v+sin(u*3+i)*7,Y=-60-(1-(1-v)**2)*(60+h2*95)+max(0,u-.4)*(34+h2*26);if(Y>70)continue;q.save();q.translate(X,Y);q.rotate(u*4+i);q.globalAlpha=1-kl(3.2,4.2,u);q.fillStyle=['#e2562f','#f2c230','#2f8f86','#d83f7c','#3f74b8'][i%5];q.fillRect(-2.6,-1.6,5.2,3.2*abs(sin(u*6+i))+.5);q.restore()}}
@@ -90,8 +90,9 @@ function festeffekter(q){const H=HIST;q.save();if(H.riv){const u=t-H.riv,a=H.riv
   if(H.tog){const a=TOG.filter(q=>!q.ferdig&&q.x>VX0)[0];if(a)noter(a.x-90,a.y-200)}
   if(H.dyrIs&&t-H.dyrIs<9&&!A.dyr.går){const d=A.dyr,f=fs(d.y),M=munn(HUND,blend.dyr||dyrStill(HUND,'stå',t));q.translate(d.x+d.dir*(M[0]+5)*f,d.y+M[1]*f);q.rotate(d.dir*1.2);festTing('is').sett(q,0,6,f*.9)}
   if(H.spistTid&&t-H.spistTid<8&&!A.dyr.går){const d=A.dyr,f=fs(d.y),M=munn(HUND,blend.dyr||dyrStill(HUND,'stå',t));q.fillStyle='#fffaf0';for(const[x,y,r]of[[0,-2,3],[-4,-1,2.2],[2,1,2]])q.fill(el(d.x+d.dir*(M[0]+x)*f,d.y+(M[1]+y)*f,r*f,r*.8*f))}q.restore()}
-// Lysene i treet og på kaken, i lag som lyser. n er hvor mørkt det er
-function festlys(n){if(pynt('tre')&&uteNå()===1){const f=fs(TRE[1]);if(n>.02)glød('varm',TRE[0],TRE[1]-70*f,118,n*.3);const F=[A.p0,A.p1,...(PERS.kunde?[A.kunde]:[])].filter(a=>!a.borte&&a.y>TRE[1]),bak=(X,Y)=>F.some(a=>{const z=fs(a.y)*a.sk,u=(a.y-Y)/z;return u<186&&abs(X-a.x)<(u>142?13:u>78?21:15)*z});TRELYS.forEach(([x,y],i)=>{const b=.72+.28*sin(t*(1.1+i%4*.3)+i*2.4),X=TRE[0]+x*f,Y=TRE[1]+y*f;if(bak(X,Y))return;glød('gul',X,Y,3.4+3*n,b*(.65+.35*n));glød('varm',X,Y,8+8*n,b*(.2+.4*n))});if(!bak(TRE[0],TRE[1]-146*f))glød('gul',TRE[0],TRE[1]-146*f,13+9*n,.3+.4*n)}
+// Lysene i treet og på kaken, i lag som lyser. n er hvor mørkt det er. Den som går eller sykler foran treet, dekker lysene
+function festlys(n){if(SLØR.tre){const f=fs(TRE[1]);bakom(SLØR.tre,'lighter',q=>{const G=(k,x,y,r,a)=>{q.globalAlpha=a;q.drawImage(GLØD[k],x-r,y-r,r*2,r*2)};q.globalCompositeOperation='lighter';if(n>.02)G('varm',TRE[0],TRE[1]-70*f,118,n*.3);
+    TRELYS.forEach(([x,y],i)=>{const b=.72+.28*sin(t*(1.1+i%4*.3)+i*2.4),X=TRE[0]+x*f,Y=TRE[1]+y*f;G('gul',X,Y,3.4+3*n,b*(.65+.35*n));G('varm',X,Y,8+8*n,b*(.2+.4*n))});G('gul',TRE[0],TRE[1]-146*f,13+9*n,.3+.4*n)})}
   for(const[x,y]of HIST?.kakelys||[])glød('gul',x,y,9+7*n,.35+.4*n)}
 
 // ---- Menyen ----
