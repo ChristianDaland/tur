@@ -4,7 +4,7 @@
 //  1. Én idé, en vending og et lite poeng. Skriv dem i idé, vending og poeng før du lager stegene.
 //  2. 20 til 40 sekunder, høyst fem korte replikker (36 tegn), dyrelyder medregnet. Norsk og engelsk.
 //  3. Begge personene (a og b) og dyret (d) skal ha noe å gjøre.
-//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'luft' (ikke Mars og månen), 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København, Hongkong og London), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen', 'hongkong', 'london' 'snø' (vinter på jorden) eller 'mørkt' (når himmelen er mørk). 'strand' gjelder også sydhavsøya.
+//  4. Må passe alle figurer, dyr og årstider. Ellers skrives kravet i krav: 'luft' (ikke Mars og månen), 'hund', 'katt', 'strand', 'by' (gjelder også Oslo, København, Hongkong og London), 'oslo', 'kobenhavn', 'sydhav', 'mars', 'nordpol', 'manen', 'hongkong', 'london' 'jord' (ikke Mars, månen eller Nordpolen), 'snø' (vinter på jorden) eller 'mørkt' (når himmelen er mørk). 'strand' gjelder også sydhavsøya.
 //  5. Snill humor. Ingen blir ledd av, og det ender godt.
 //  6. Ingen navn, steder, tall eller datoer i replikkene.
 //
@@ -367,6 +367,22 @@ const HISTORIER={
    {skjer:'penger',k:{still:'snakke'},si:['k','Jeg kjøper det for 1000,-','I will buy it for 1000,-'],sek:3},
    {skjer:'selg',k:{til:[-600,118],dir:-1,still:'stå'},a:{dir:1,still:'jubel'},d:{til:[40,122],dir:-1,gjør:'sitte'},se:-222},
    {b:{still:'sittePrat'},a:{still:'stå'},si:['b','Da håper vi på mer regn.','Now we hope for more rain.'],snø:['Da håper vi på mer snø.','Now we hope for more snow.'],sek:3.4,se:'b'}]},
+
+ hjertebildet:{navn:['Hjertebildet','The heart painting'],når:['kaffe','jobb','tur','bål'],krav:'jord',viser:'staffeli',liker:'male',dame:true,
+  idé:'Et stort, rødt hjerte blir malt, og et stearinlys tennes på bordet',vending:'To kråker og to harer kommer for å se på',poeng:'De får hver sin matbit, og gir hjerter tilbake',
+  start:{a:{til:[-150,76],dir:-1,still:'male'},b:{til:[262,86],dir:1,still:'stå'},d:{til:[86,124],dir:-1,gjør:'sitte'}},
+  steg:[{skjer:'hjerteMaler',sek:3,se:'a'},
+   {skjer:'tennLys',b:{still:'tenner'},si:['b','Litt stearinlys gjør det koselig.','Some candlelight makes it cosy.'],sek:2.6,se:'b'},
+   {skjer:'kråke1',b:{til:[424,50],dir:-1,still:'sitteKopp'},sek:3.4,se:-190},
+   {skjer:'kråke2',d:{til:[-6,122],dir:-1,gjør:'sitte'},sek:3.8,se:-190},
+   {skjer:'hare1',sek:3.8,se:-190},
+   {skjer:'hare2',sek:4,se:-190},
+   {a:{still:'snakke'},si:['a','Så fint publikum! Er dere sultne?','What an audience! Are you hungry?'],sek:2.6,se:-190},
+   {skjer:'mat1',a:{still:'matOpp'},sek:1.8,se:-190},
+   {skjer:'mat2',sek:1.9,se:-190},
+   {skjer:'mat3',a:{still:'matNed'},sek:1.9,se:-190},
+   {skjer:'mat4',sek:2.2,se:-190},
+   {skjer:'gjestehjerter',a:{still:'jubel'},b:{still:'sitteLe'},si:['a','Jeg fikk hjerter tilbake!','I got hearts in return!'],sek:4.6,se:-190}]},
 
  brøytebilen:{navn:['Brøytebilen','The snowplough'],når:['kaffe','jobb','tur'],krav:'snø',måker:true,drikk:['melk','te'],
   idé:'Brøytebilen kjører forbi og sprøyter snø over hele leiren',vending:'Den ene måker bort alt, mens den andre drikker te med dyret på fanget',poeng:'Når alt er borte, er det endelig tid for kaffe med melk',
