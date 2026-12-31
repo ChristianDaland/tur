@@ -7,6 +7,7 @@ const SHOW=300,KVELD=6*3600,ETTER=2400,NYTEKST={
   en:{tidlig:['It is far too early!','Can they not wait?','It is only {}!','Someone jumped the gun','Is it midnight already?','Hello! It is {}!'],svar:['Someone is in a hurry','They are just practising','It was quite nice, though','We wait until twelve','There goes {dyr}!','Poor thing!'],snart:['Not long to go now!','Soon, but not yet!','Just a bit longer!'],trygg:['There, there. It is safe now','There you are!','Come out, it is over'],hund:'the dog',katt:'the cat',
     klar:['Any minute now!','I have the glasses!'],klarBarn:['Any minute now!','I have the glasses!'],tell:['Three!','Two!','One!'],godt:'Happy New Year!',skål:['Cheers!','Here is to the new year!','Cheers with apple juice!'],se:['Oooh!','Look at that one!','So pretty!','That was a big one!','Oh wow!','That one was gold!','So many colours!','Look, here come more!','This is magical','Bang!'],gjemt:['{Dyr} is safe in the car'],slutt:['What a show!','It will be a good year'],knapp:'See New Year’s Eve now',stopp:'Stop New Year’s Eve',hjelp:'The rockets come on their own on New Year’s Eve, and the fireworks start at 00:00. Here you can see it in advance.'}};
 const NYT=()=>NYTEKST[NB()?'en':'nb'];
+// Når neste rakett kommer, i sekunder fra midnatt på den ekte klokken, så den ikke blir forsinket på en treg enhet
 let nesteRakett=null,nySist=null,RAK=[],nySi=[];
 const nyttårstid=()=>{if(nyDemo!==null)return t-nyDemo;const T=ekteNyttår();if(T===null)return null;
   // Er tiden stilt for hånd, går klokken tilbake til den ekte like før midnatt, så ingen går glipp av rakettene
@@ -66,10 +67,12 @@ const OPP={rake:'grilleOpp',sitteBål:'bålPek',kaffe:'pekOpp',sitteKaffe:'sitte
 function seOpp(a){if(a.borte||a.går||a.vei?.length||!OPP[a.still])return;const før=a.still;a.still=OPP[før];a.serOpp={før,til:t+3.4}}
 function kveldsraketter(T){for(const n of['p0','p1']){const a=A[n],o=a.serOpp;if(o&&(t>o.til||HIST)){if(a.still===OPP[o.før])a.still=o.før;a.serOpp=null}}
   if(nySi.length&&!HIST)nySi=nySi.filter(([når,n,x])=>{if(når>t)return true;nyKort(A[n],nyFyll(x));return false});
-  if(T>=-300&&T<SHOW+40){nesteRakett=null;return}nesteRakett??=t+(T<0?rand(40,110):rand(50,120));
+  if(T>=-300&&T<SHOW+40){nesteRakett=null;return}nesteRakett??=T+(T<0?rand(40,110):rand(50,120));
   // Den siste timen kommer de tettere, og en lang ventetid fra tidligere på kvelden gjelder ikke lenger
-  if(T>-3600&&T<0)nesteRakett=min(nesteRakett,t+(T<-1800?180:140));if(t<nesteRakett)return;if(HIST||T<0&&opptatteNå()){nesteRakett=t+6;return}nesteRakett=t+nyMellom(T);
-  const n=T>-3600&&Math.random()<.5?2:1;for(let i=0;i<n;i++)rakett('liten',{fra:t+i*.7,x:rand(.07,.36),y:rand(.16,.4)});if(T>0)return;
+  if(T>-3600&&T<0)nesteRakett=min(nesteRakett,T+(T<-1800?180:140));if(T<nesteRakett)return;const opptatt=HIST||T<0&&opptatteNå();
+  // Den siste timen venter ikke rakettene på at en historie blir ferdig. Da går de bare på himmelen, uten at noen sier noe eller hunden løper
+  if(opptatt&&(T<-3600||T>0||REISE&&!['pakk','ut','opp'].includes(REISE.fase))){nesteRakett=T+6;return}nesteRakett=T+nyMellom(T);
+  const n=T>-3600&&Math.random()<.5?2:1;for(let i=0;i<n;i++)rakett('liten',{fra:t+i*.7,x:rand(.07,.36),y:rand(.16,.4)});if(T>0||opptatt)return;
   A.dyr.redde=rand(18,30);skrem();const p=[A.p0,A.p1].filter(a=>!a.borte);if(!p.length)return;const a=ettAvdem(p),b=p.find(q=>q!==a),S=NYT();nySi=[[t+STIG+.5,a.n,ettAvdem(T>-1800?S.snart:S.tidlig)]];if(b)nySi.push([t+STIG+4,b.n,ettAvdem(S.svar)]);p.forEach(seOpp)}
 
 // ---- Midnatt ----
