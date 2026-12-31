@@ -36,6 +36,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `tegn/kunst.js` | turen til kunstmuseet, der damen finner sitt eget maleri på veggen |
 | `tegn/maleri.js` | maleriet som renner ut i regnet eller snøen, og mannen som går forbi og kjøper det |
 | `tegn/hjertebilde.js` | hjertebildet, kråkene og harene som kommer for å se på, maten de får, og stearinlyset |
+| `tegn/dansk.js` | det de ti danske historiene trenger: smørbrødtårnet, havfruen, lysene, måken, andungen, snømannen, pinnsvinet, det gamle paret og flaskeposten |
+| `tegn/bro.js` | utflukten der de kjører feil, over den lange broen og tilbake, og betaler i bommen begge veier |
 | `bevegelse.js` | går, snur, setter seg og reiser seg, med myke overganger |
 | `gange.js` | hvordan hver av dem går, myke veier rundt i leiren, og mannen som er stiv i ryggen |
 | `zoom.js` | zoom og flytting med fingrene |
@@ -73,6 +75,8 @@ Alt er en nettside uten installasjon, tegnet med kode på canvas. Været hentes 
 | `test/stopp.cjs` | turene til kiosken, museet og kunstmuseet med alle dyr, språk og kjøretøy, hvem som søler, og at de kan avbrytes når som helst |
 | `test/bakbaal.cjs` | ingen går gjennom bålet, uansett hvor de står når de får noe nytt å gjøre |
 | `test/hjertebilde.cjs` | kråkene og harene kommer i rekkefølge, får mat, gir hjerter og drar igjen, og flammen skinner ikke gjennom folk |
+| `test/dansk.cjs` | de ti danske historiene spilles til endes, kan avbrytes når som helst, og alt ryddes bort igjen |
+| `test/bro.cjs` | de betaler to ganger, bilen kjører jevnt og snur, og turen kan stoppes når som helst |
 | `test/kopp.cjs` | Hånden er i hanken, albuen peker ned når de drikker, og ingenting hopper |
 | `test/hopp.cjs` | «Hopp over» vises bare på reiser til et nytt sted, og utfluktene stoppes fra menyen |
 | `test/kveld.cjs` | en vinterkveld ved bålet: historiene kommer tett, og de bytter på hva de gjør |

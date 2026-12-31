@@ -11,11 +11,9 @@ function rundetårn(g,lys,v){const y=-88,x=350,b=86,h=318,T='#d9c6a2';vol(g,l=>{
   for(let e=0;e<6;e++)for(let j=0;j<4;j++){const X=x+9+j*20.5+(j===0?2:j===3?-2:0),Y=y-h+18+e*48+j*7,w=j===0||j===3?7:9;g.fillStyle='#efe2c4';g.fill(rect(X-1.4,Y-1.4,w+2.8,25,5));g.fillStyle='#3d4a53';g.fill(rect(X,Y,w,22,4.4));lys(X,Y+2,w,19)}
   // Rekkverket og det lille observatoriet på toppen
   g.strokeStyle='#2f3538';g.lineWidth=1;for(let i=0;i<=16;i++)g.stroke(poly([[x-2+i*5.6,y-h-6],[x-2+i*5.6,y-h-21]],false));g.lineWidth=1.8;g.stroke(poly([[x-3,y-h-21],[x+b+3,y-h-21]],false));vol(g,l=>{l.fillStyle='#cdbb98';l.fill(rect(x+27,y-h-32,32,27));l.fillStyle=v?'#eef3f8':'#5f8f7e';l.fill(sm([[x+25,y-h-31],[x+29,y-h-45],[x+43,y-h-51],[x+57,y-h-45],[x+61,y-h-31],[x+43,y-h-30]]))},{r:3,d:.42,l:.35})}
-function havfruen(g){// Bronse med grønt i, på steinen sin i vannkanten
-  vol(g,l=>{for(const p of[[[-34,1],[-30,-13],[-14,-22],[8,-24],[24,-15],[32,1]],[[-46,2],[-41,-7],[-28,-9],[-20,2]],[[18,2],[26,-8],[40,-6],[46,2]]]){l.fillStyle='#7c7973';l.fill(sm(p));}atop(l,()=>{korn(l,rect(-50,-30,100,34),.3,.5);fold(l,[[-20,-18],[-14,-8],[-18,0]],2,'#2c2a2a',.5,1.4);fold(l,[[10,-20],[16,-9],[12,0]],2,'#2c2a2a',.5,1.4)})},{r:5,d:.55,l:.4});
-  vol(g,l=>{l.fillStyle='#5f8577';
-    l.fill(tube([[6,-28,7],[-8,-31,6.6],[-19,-27,5.2]]));l.fill(tube([[-19,-27,4.8],[-9,-22,4],[4,-20,3],[15,-19,2]]));l.fill(sm([[13,-20],[25,-25],[21,-18],[26,-12],[14,-17]]));
-    l.fill(tube([[6,-29,7.4],[7,-40,5.6],[4,-51,6.6]]));l.fill(tube([[3,-55,2.6],[1,-60,2.4]]));l.fill(tube([[8,-52,2.6],[14,-41,2.2],[14,-27,1.8]]));l.fill(tube([[1,-52,2.4],[-6,-42,2],[-14,-34,1.8]]));l.fill(sm([[-5,-66],[-3.4,-71],[2,-73],[7,-69],[6,-62],[0,-58.6],[-4.6,-61]]));l.fillStyle='#496b60';l.fill(sm([[-3,-71],[2,-75],[9,-71],[9,-62],[8,-54],[4,-58],[3,-66]]))},{r:3,d:.55,l:.6,light:'#d9f0dc'})}
+// Steinen i vannkanten. Havfruen selv er i dansk.js, for hun tar seg en svømmetur
+function havfruestein(g){
+  vol(g,l=>{for(const p of[[[-34,1],[-30,-13],[-14,-22],[8,-24],[24,-15],[32,1]],[[-46,2],[-41,-7],[-28,-9],[-20,2]],[[18,2],[26,-8],[40,-6],[46,2]]]){l.fillStyle='#7c7973';l.fill(sm(p));}atop(l,()=>{korn(l,rect(-50,-30,100,34),.3,.5);fold(l,[[-20,-18],[-14,-8],[-18,0]],2,'#2c2a2a',.5,1.4);fold(l,[[10,-20],[16,-9],[12,0]],2,'#2c2a2a',.5,1.4)})},{r:5,d:.55,l:.4});}
 STEDER.kobenhavn={...STEDER.by,
   vann:(g,E)=>STEDER.oslo.vann(g,E),
   fjernt(D,Å){const[C,g]=lagFlate(D),v=Å.snø;BY.vindu=[];const reg=fjern=>(x,y,b,h,stort)=>{if(!fjern||x+b<21)BY.vindu.push([x,y,b,h,fjern,stort])};g.save();g.translate(BX,G0);g.scale(K,K);
@@ -44,7 +42,7 @@ STEDER.kobenhavn={...STEDER.by,
     // Sykkelveien foran leiren
     g.globalAlpha=v?.4:.62;g.fillStyle='#3d6f9f';g.fillRect(VX0-5,160,VX1-VX0+10,38);g.globalAlpha=1;korn(g,rect(VX0,150,VX1-VX0,60),.06,.7);for(const y of[157,198])blob(g,rect(VX0-5,y,VX1-VX0+10,3.4),'#f4f1e6',v?.5:.85,.4);
     g.strokeStyle='rgba(246,243,232,.85)';g.lineWidth=2.4;g.lineCap='round';for(const X of[-300,60,440,800]){g.save();g.translate(X,186);g.scale(1,.5);g.stroke(el(-20,0,14,14));g.stroke(el(22,0,14,14));g.stroke(poly([[-20,0],[-9,-24],[14,-24],[22,0]],false));g.stroke(poly([[-20,0],[0,0],[14,-24]],false));g.stroke(poly([[0,0],[-11,-30],[-16,-30],[-6,-30]],false));g.stroke(poly([[14,-24],[12,-33],[20,-35]],false));g.restore()}
-    blob(g,el(-82,-53,46,4),'#0d1c22',.5,2);g.save();g.translate(-82,-54);havfruen(g);if(v)blob(g,el(-24,-13,12,3),'#ffffff',.9,1.4);g.restore();
+    blob(g,el(-82,-53,46,4),'#0d1c22',.5,2);g.save();g.translate(-82,-54);havfruestein(g);if(v)blob(g,el(-24,-13,12,3),'#ffffff',.9,1.4);g.restore();
     // Pølsevognen på torget
     blob(g,el(700,-58,48,5),'#0c0c10',.5,3);g.save();g.translate(700,-60);for(const x of[-28,26]){g.fillStyle='#1d2022';g.fill(el(x,-7,8,8));g.fillStyle='#b9bfc2';g.fill(el(x,-7,3.4,3.4))}g.fillStyle='#d8d2c4';g.fillRect(-36,-84,3,46);g.fillRect(34,-84,3,46);vol(g,l=>{l.fillStyle='#c0342c';l.fill(rect(-42,-46,84,36,4));l.fillStyle='#e6e9ea';l.fill(rect(-46,-50,92,5,2));l.fillStyle='#f3eee0';l.fill(rect(-34,-38,68,16,2))},{r:4,d:.42,l:.38});g.fillStyle='#b02a24';g.font='800 11px system-ui,sans-serif';g.textAlign='center';g.fillText('PØLSER',0,-26);
     vol(g,l=>{for(let i=0;i<10;i++){l.fillStyle=i%2?'#f3eee0':'#c0342c';const x=-52+i*10.4;l.fill(poly([[x+4-i*.8,-98],[x+13.6-i*.8,-98],[x+10.4,-84],[x,-84]]));l.beginPath();l.arc(x+5.2,-84,5.2,0,pi);l.fill()}},{r:2.4,d:.35,l:.35});g.restore();g.restore()},

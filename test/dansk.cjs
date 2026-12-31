@@ -1,0 +1,24 @@
+// De ti danske historiene: alle spilles til endes, kan avbrytes når som helst, og alt de setter fram, blir ryddet bort igjen.   node test/dansk.cjs
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..');let feil=0;const sjekk=(n,v,o)=>{if(!v)feil++;console.log(v?'ok  ':'FEIL',n,v?'':(JSON.stringify(o)??'').slice(0,700))};
+const S=http.createServer((q,r)=>{let p=R+decodeURI(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';try{const b=fs.readFileSync(p);r.setHeader('content-type',p.endsWith('.html')?'text/html':'text/javascript');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0,async()=>{const b=await chromium.launch(),ny=async()=>{const p=await b.newPage({viewport:{width:700,height:500},locale:'nb-NO'});p.on('pageerror',e=>{feil++;console.log('FEIL',e.stack.slice(0,400))});
+await p.addInitScript(()=>localStorage.setItem('tur-valg',JSON.stringify({plass:'kobenhavn',bil:'bobil',år:'vinter',dyr:'bichon',nyheter:false,historier:false,kjær:false,vær:false,med:[0,1]})));await p.goto('http://localhost:'+S.address().port+'/');await p.waitForFunction(()=>klarNå,null,{timeout:60000});
+await p.evaluate(()=>{window.D0=draw;draw=()=>{};offset=700;D0(.01);window.kjør=(sek,f)=>{for(let i=0;i<sek*20&&!f?.();i++){t+=.05;liv(.05,LYS,offset);if(i%16===0)D0(0)}};window.start=n=>{if(HIST)stoppHistorie();nyPlan('kaffe',true,offset);nesteHist=nesteNytt=1e9;return startHistorie(n)};
+  // Det som ikke skal være igjen når historien er over. Snømannen får stå litt, og skjerfet blir på statuen
+  window.rot=()=>[A.kunde?.borte===false&&'kunde',A.kunde2?.borte===false&&'kunde2',PERS.kunde&&'figur',AND&&'and',HIST&&'historie',FORRIGE&&'forrige',SLØR.hygge&&'slør',RESTER.some(e=>e.slag==='hare')&&'hare',A.dyr.bærer&&'bærer',[A.p0,A.p1].some(a=>a?.har)&&'har'].filter(Boolean).join()});return p};
+const NAVN=['smørbrød','havfruen','rødgrød','hygge','lakris','svanen','snømannen','pinnsvinet','dansen','flaskeposten'];
+const del=async nr=>{const p=await ny();
+for(const n of NAVN.filter((_,i)=>i%3===nr)){
+  const r=await p.evaluate(n=>{if(!start(n))return'startet ikke';const h=HIST;kjør(70,()=>!HIST);if(HIST)return'ble ikke ferdig';kjør(14);const e=rot();if(e)return'igjen: '+e;return h.m&&Object.keys(h.m).length>0},n);sjekk(n+' spilles til endes og rydder',r===true,r);
+  const a=await p.evaluate(n=>{for(let s=1;s<30;s+=4){if(!start(n))return'startet ikke '+s;kjør(s);if(HIST)stoppHistorie();kjør(14);const e=rot();if(e)return s+' s: '+e}return true},n);sjekk(n+' kan avbrytes når som helst',a===true,a);
+  const f=await p.evaluate(n=>{start(n);kjør(17);const s=SET.plass;L.sted='skog';kjør(.2);const e=[AND&&'and',RESTER.length&&'rester'].filter(Boolean).join();L.sted=s;if(HIST)stoppHistorie();kjør(14);return e||rot()||true},n);sjekk(n+' blir ikke med til et annet sted',f===true,f)}
+if(nr===0){
+  const s=await p.evaluate(()=>{AND=null;start('svanen');let størst=0,x=null,nær=0,n=0,vann=false;kjør(70,()=>{if(!HIST)return true;if(!AND)return;if(x)størst=Math.max(størst,Math.hypot(AND.x-x[0],AND.y-x[1]));x=[AND.x,AND.y];vann=vann||AND.y<-57;if(AND.svane&&AND.y>90){n++;nær=Math.abs(AND.x-A.dyr.x)}});return{størst,nær,n,vann}});sjekk('andungen går uten å hoppe, bader, og følger etter dyret som svane',s.størst<22&&s.vann&&s.n>20&&s.nær<130,s)}
+if(nr===1){
+  const s=await p.evaluate(()=>{if(HIST)stoppHistorie();SKJERFTIL=0;kjør(1);const før=[0,1].map(i=>PERS['p'+i]?.A.skjerf??null);if(!start('havfruen'))return'nei';const a=HIST.r.a,hadde=PERS[a.n].A.skjerf;kjør(70,()=>!HIST);const uten=PERS[a.n].A.skjerf,på=SKJERFTIL>t;t=SKJERFTIL+1;kjør(3);return{hadde:!!hadde,uten,på,igjen:PERS[a.n].A.skjerf===hadde,før,n:a.n,U:UTEN&&1,nå:PERS[a.n].A.skjerf}});sjekk('statuen får skjerfet, og hun har det ikke på seg så lenge',s.på&&!s.uten&&s.igjen,s);
+  sjekk('de står på hver sin side av måken',await p.evaluate(()=>{start('lakris');kjør(3);const v=HIST.r.a.x<HIST.r.b.x&&HIST.r.a.dir===1&&HIST.r.b.dir===-1;stoppHistorie();return v}))}
+if(nr===0){
+  const s=await p.evaluate(()=>{RESTER=[];start('snømannen');kjør(70,()=>!HIST);let hull=0;kjør(6,()=>{if(!HI()&&!RESTER.some(e=>e.slag==='snø'))hull++});const står=RESTER.some(e=>e.slag==='snø'&&e.a===1);start('hygge');kjør(4);const smeltet=!RESTER.some(e=>e.slag==='snø');stoppHistorie();return{hull,står,smeltet}});sjekk('snømannen står igjen, og smelter når noe nytt skal skje',s.hull===0&&s.står&&s.smeltet,s);
+  sjekk('hver historie kommer bare der den hører hjemme',await p.evaluate(NAVN=>{const f=SET.plass,feil=[];for(const s of['mars','manen'])for(const n of NAVN){SET.plass=s;if(kanSpille(HISTORIER[n]))feil.push(s+' '+n)}SET.plass=f;return feil.join()||true},NAVN)===true)}
+await p.close()};
+await Promise.all([0,1,2].map(del));
+await b.close();S.close();console.log(feil?feil+' feil':'Alt i orden');process.exitCode=feil?1:0});

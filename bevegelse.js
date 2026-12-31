@@ -64,7 +64,7 @@ function stilling(a){const Å=a.i?3.7:0,F0=a.fr?.fase,dt=min(.1,max(0,t-(SIST[a.
       const d=A.dyr,z=fs(a.y)*a.sk,f=fs(d.y)*HUND.cm,X=((d.x-d.dir*4*f-a.x)*a.dir)/z,Y=(d.y+HUND.rygg.o.kropp[4][1]*f-a.y)/z-1,T=t*(N==='klø'?7:3.1);P.flat=.12;P.n=[max(16,min(44,X-6))+sin(T)*4.4,Y-1+sin(T*2)*.7];P.f=[max(22,min(52,X+6))+sin(T+2.4)*4,Y-2.4+sin(T*2+1)*.7];P.tast=[0,1].map(i=>floor(T/1.6+i*1.5)%4)}
     if(a.går&&['mobil','lykt','bok'].includes(a.har)&&!P.mot)P.hn=a.har;if(F0==='bom'&&!a.går)P.u='undring';if(a.fr&&!a.fr.disk&&a.går&&!P.hn)P.hn='disk';
     if(a.nede?.vent){if(VEND[a.n]&&abs(vinkelfor(VEND[a.n].v-(a.dir>0?0:pi)))<.12)a.nede.vent=0;else a.nede.fra=t}if(a.nede?.s&&P.sitter){const u=max(0,min(1,(t-a.nede.fra-.2)/.85));if(u<1){P=sittMellom(P,u);mel=1}else a.sittP=P}
-    if(a.svar>t&&!mel)P=vink(P,t);if(a.akt==='male'&&MALER[a.nr].vent&&!a.går)P.u='latter';if(HIST?.kjær)P=kjærStill(a,P);if(a.snur)P=stivStå(P,a)}
+    if(a.svar>t&&!mel)P=vink(P,t);if(a.akt==='male'&&MALER[a.nr].vent&&!a.går)P.u='latter';if(HIST?.kjær)P=kjærStill(a,P);if(a.n[0]==='k')P=parhånd(a,P);if(a.snur)P=stivStå(P,a)}
   const hånd=HIST?.kjær&&(P.vn!=null||P.vf!=null),straks=hånd||a.nede?.s&&a.nede.fra<0,mål=(a.går||a.snur)&&a.vink!=null&&!hånd?a.vink:vinkelen(P.vis,a.dir),v0=VEND[a.n]?.v,v=(a.går||a.snur)&&!straks&&v0!=null?v0:drei(a.n,mål,dt,false,straks),V=vend(v),rett=abs(vinkelfor(mål-v));if(v0==null)HODE[a.n]=null;
   // Høyre og venstre bytter plass når de vender seg forbi rett mot oss. I ro bestemmer a.dir
   const før=blend[a.n]?.dir,D=V.dir||(a.går||a.snur||rett>.05?før||a.dir:a.dir);if(a.går&&før&&før!==D&&V.vis!=='side')a.c=(a.c||0)+.5;
