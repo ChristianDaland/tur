@@ -72,7 +72,7 @@ function hjertekø(){const G=GJEST;if(!G)return[];lagGjester();const l=[];if(G.l
 // Flammen og hjertene får ikke skyggene fra leiren, og tegnes derfor til slutt
 function gjestelys(q,px,py,S,n){const G=GJEST;if(!G)return;q.save();q.translate(px,py);q.scale(S,S);
   if(G.tent&&t>G.tent&&(!HIST||HIST.n==='hjertebildet')&&![A.p0,A.p1].some(a=>a.akt==='spill')){const f=fs(LYSPLASS[1]),x=LYSPLASS[0],y=LYSPLASS[1]-(57.5+24.4*1.12)*f,a=kl(0,.6,t-G.tent),b=sin(t*11)*.5+sin(t*17.3)*.3,r=(26+60*n)*(1+b*.03);bakom(SLØR.lys,'lighter',q=>{q.globalAlpha=a*(.35+.45*n);q.drawImage(GLØD.varm,x-r,y-r,r*2,r*2)});bakom(SLØR.lys,'source-over',q=>{q.globalAlpha=a;q.fillStyle='#ffa733';q.fill(sm([[x+b,y-8*f],[x+2.6*f,y-1],[x,y+2.6*f],[x-2.6*f,y-1]]));q.fillStyle='#fff3c0';q.fill(sm([[x+b*.6,y-4.8*f],[x+1.3*f,y],[x,y+2*f],[x-1.3*f,y]]))})}
-  if(G.glade){const u=t-G.glade;[...[0,1].map(kråkeNå).map(K=>K&&[K.x,K.y-46]),...[0,1].map(hareNå).map(H=>H&&[H.x+6,H.y-112])].forEach((p,j)=>{if(p)for(let i=0;i<9;i++){const v=(u-j*.15-i*.34)/1.9;if(v<=0||v>=1)continue;q.globalAlpha=sin(min(1,v*1.25)*pi*.8+.2)*(1-v**4);hjerte(q,p[0]+(hash(i,j+3)-.5)*30+sin(v*6+i)*5,p[1]-v*74,(.75+hash(i,j+9)*.7)*kl(0,.2,v),['#e2263a','#ff5a72','#ff8fa3'][i%3])}})}q.restore()}
+  if(G.glade){const u=t-G.glade,maler=G.maler;[...[0,1].map(kråkeNå).map(K=>K&&[K.x,K.y-46]),...[0,1].map(hareNå).map(H=>H&&[H.x+6,H.y-112]),maler&&!maler.borte&&[maler.x,maler.y-184*fs(maler.y)*maler.sk]].forEach((p,j)=>{if(p)for(let i=0;i<9;i++){const v=(u-j*.15-i*.34)/1.9;if(v<=0||v>=1)continue;q.globalAlpha=sin(min(1,v*1.25)*pi*.8+.2)*(1-v**4);hjerte(q,p[0]+(hash(i,j+3)-.5)*30+sin(v*6+i)*5,p[1]-v*74,(.75+hash(i,j+9)*.7)*kl(0,.2,v),['#e2263a','#ff5a72','#ff8fa3'][i%3])}})}q.restore()}
 // De går sin vei når historien er slutt, og lyset brenner litt til
 function gjesteliv(){const G=GJEST;if(!G){delete SLØR.lys;return}SLØR.lys??={y:47.5,b:[235,-165,415,30]};if(REISE||L?.sted!==G.sted){GJEST=null;return}malHjerte();if(HIST?.n==='hjertebildet')return;
   // Bildet blir stående på staffeliet til hun maler videre
@@ -83,7 +83,8 @@ const gir=(hva,i)=>GJEST?.mat.push({hva,i,av:HIST.r.a,gitt:t,fra:t+1});
 const kommer=(l,i)=>{if(GJEST)GJEST[l][i]=t};
 Object.assign(HENDER,{hjerteMaler(){HIST.bilde=mk(244,244);const x=HIST.bilde.getContext('2d');x.fillStyle='#f3eee2';x.fillRect(0,0,244,244);x.scale(2,2);HIST.malt=t-9;GJEST={sted:L.sted,fra:t,malt:0,strøk:hjertestrøk(),bilde:HIST.bilde,kråker:[],harer:[],mat:[],lys:true}},
   tennLys(){if(GJEST)GJEST.tent=t+1.1},kråke1(){kommer('kråker',0)},kråke2(){kommer('kråker',1)},hare1(){kommer('harer',0)},hare2(){kommer('harer',1)},
-  mat1(){gir('kråke',1)},mat2(){gir('kråke',0)},mat3(){gir('hare',0)},mat4(){gir('hare',1)},gjestehjerter(){if(GJEST)GJEST.glade=t}});
-Object.assign(STILL,{matOpp:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:.05,n:[37,-151+sin(t*2)],f:[14,-92],fn:[-7,-9],ff:[9,-9],hr:-.12,u:'latter'}),matNed:()=>({...STILL.strekk(34,-52),u:'latter'}),
+  mat1(){gir('kråke',1)},mat2(){gir('kråke',0)},mat3(){gir('hare',0)},mat4(){gir('hare',1)},gjestehjerter(){if(GJEST){GJEST.glade=t;GJEST.maler=HIST.r.a}}});
+Object.assign(STILL,{matOpp:t=>({vis:'side',h:[0,-90+sin(t*1.5)*.3],l:.05,n:[37,-151+sin(t*2)],f:[14,-92],fn:[-7,-9],ff:[9,-9],hr:-.12,u:'latter'}),// Hun legger hendene mot hjertet og tenker sine egne hjerter
+  hjerteglad:t=>({vis:'front',h:[0,-90+sin(t*1.5)*.3],l:0,n:[-5,-121+sin(t*1.5)*.4],f:[6,-125+sin(t*1.5)*.4],nf:1,ff_:1,fn:[-9.5,-9],ff:[9.5,-9],u:'latter'}),matNed:()=>({...STILL.strekk(34,-52),u:'latter'}),
   // Fyrstikken holdes bort til veken
   tenner:(t,D)=>{const a=D===PERS.p1?A.p1:A.p0,z=fs(a.y)*a.sk,[x,y]=LYSPLASS,X=(x-a.x)*a.dir/z-17,Y=(y-86*fs(y)-a.y)/z;return{vis:'side',h:[0,-90],l:.08,n:[max(16,min(50,X)),Y],f:[15,-90],fn:[-7,-9],ff:[9,-9],hr:.06,u:'ned'}}});

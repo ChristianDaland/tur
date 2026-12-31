@@ -369,7 +369,7 @@ const HISTORIER={
    {b:{still:'sittePrat'},a:{still:'stå'},si:['b','Da håper vi på mer regn.','Now we hope for more rain.'],snø:['Da håper vi på mer snø.','Now we hope for more snow.'],sek:3.4,se:'b'}]},
 
  hjertebildet:{navn:['Hjertebildet','The heart painting'],når:['kaffe','jobb','tur','bål'],krav:'jord',viser:'staffeli',liker:'male',dame:true,
-  idé:'Et stort, rødt hjerte blir malt, og et stearinlys tennes på bordet',vending:'To kråker og to harer kommer for å se på',poeng:'De får hver sin matbit, og gir hjerter tilbake',
+  idé:'Et stort, rødt hjerte blir malt, og et stearinlys tennes på bordet',vending:'To kråker og to harer kommer for å se på',poeng:'De får hver sin matbit, og så tenker alle små hjerter',
   start:{a:{til:[-150,76],dir:-1,still:'male'},b:{til:[262,86],dir:1,still:'stå'},d:{til:[86,124],dir:-1,gjør:'sitte'}},
   steg:[{skjer:'hjerteMaler',sek:3,se:'a'},
    {skjer:'tennLys',b:{still:'tenner'},si:['b','Litt stearinlys gjør det koselig.','Some candlelight makes it cosy.'],sek:2.6,se:'b'},
@@ -382,7 +382,7 @@ const HISTORIER={
    {skjer:'mat2',sek:1.9,se:-190},
    {skjer:'mat3',a:{still:'matNed'},sek:1.9,se:-190},
    {skjer:'mat4',sek:2.2,se:-190},
-   {skjer:'gjestehjerter',a:{still:'jubel'},b:{still:'sitteLe'},si:['a','Jeg fikk hjerter tilbake!','I got hearts in return!'],sek:4.6,se:-190}]},
+   {skjer:'gjestehjerter',a:{still:'hjerteglad'},b:{still:'sitteLe'},sek:4.6,se:-190}]},
 
  brøytebilen:{navn:['Brøytebilen','The snowplough'],når:['kaffe','jobb','tur'],krav:'snø',måker:true,drikk:['melk','te'],
   idé:'Brøytebilen kjører forbi og sprøyter snø over hele leiren',vending:'Den ene måker bort alt, mens den andre drikker te med dyret på fanget',poeng:'Når alt er borte, er det endelig tid for kaffe med melk',
