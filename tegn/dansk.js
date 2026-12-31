@@ -186,14 +186,18 @@ function gravesand(q){const u=sid('grav');if(u<0||u>3.4)return;const[x,y]=KRYSS;
 function tegnSnøre(q){const a=HI().r.a;if(a.har!==undefined&&a.still!=='drar'&&a.still!=='fiske'||a.går)return;const u=sid('napp2');if(u<0||u>2.4)return;const P=stilling(a),z=fs(a.y)*a.sk,v=P.sv||0,X=136,Y=-134,tx=a.x+(P.n[0]+4+X*cos(v)-Y*sin(v))*a.dir*z,ty=a.y+(P.n[1]+X*sin(v)+Y*cos(v))*z,k=myk(min(1,u/1.6)),by=lerp(-74,a.y-64*z,k),x=tx-a.dir*10*k+sin(t*3)*5*k;q.strokeStyle='rgba(235,240,245,.8)';q.lineWidth=.8;q.beginPath();q.moveTo(tx,ty);q.lineTo(x,by-29);q.stroke();q.save();if(k<.4){q.beginPath();q.rect(-900,-900,1800,900-74);q.clip()}q.translate(x,by);q.rotate(sin(t*3)*.12*k);DSK.flaskepost.sett(q,0,0,1.35);q.restore();if(u<.6){q.strokeStyle=`rgba(255,255,255,${.7-u})`;q.lineWidth=1.2;q.stroke(el(x,-74,8+u*24,2+u*5))}}
 
 // ---- Rekkefølgen de tegnes i ----
-function danskkø(){const l=[];if(!L)return l;const n=HI()?.n;if(L.sted==='kobenhavn'){lagDansk();l.push([-52,()=>tegnFru(ag)])}if(!HI()&&!AND&&!RESTER.length)return l;lagDansk();lagGjester();
+// Havfruen sitter bak alt i leiren, også bilen når den kjører inn og ut. Derfor tegnes hun for seg, før bilen
+const FRUBAK=[mk(1,1),mk(1,1)];function fruBak(k,ox,oy,E,ild){if(L.sted!=='kobenhavn')return;lagDansk();const[x0,y0,x1,y1]=spilles('havfruen')?[-330,-190,60,10]:[FRU[0]-45,FRU[1]-85,FRU[0]+45,FRU[1]+12],[a,b]=FRUBAK,B=Math.ceil((x1-x0)*k),H=Math.ceil((y1-y0)*k),X=Math.round(ox+x0*k),Y=Math.round(oy+y0*k);if(X>c.width||X+B<0||Y>c.height||Y+H<0)return;
+  if(a.width!==B||a.height!==H)for(const q of FRUBAK){q.width=B;q.height=H}const q=a.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,B,H);q.setTransform(k,0,0,k,ox-X,oy-Y);q.lineCap=q.lineJoin='round';tegnFru(q);
+  farg(b,a,ox-X,oy-Y,k);g.setTransform(1,0,0,1,0,0);g.drawImage(b,X,Y);kantlys(a,X,Y,k,E,ild)}
+function danskkø(){const l=[];if(!L)return l;const n=HI()?.n;if(!HI()&&!AND&&!RESTER.length)return l;lagDansk();lagGjester();
   if(n==='smørbrød')l.push([sid('ras')>=0?47.6:47.4,()=>tegnTårn(ag)]);if(n==='hygge'){lyskø(l);l.push([A.dyr.y+.3,()=>dyrebriller(ag)])}if(n==='lakris'){const M=måkeNå();if(M)l.push([M.fly?121:DALAND[1],()=>tegnFugl(ag)])}
   if(AND)l.push([AND.y,()=>tegnAnd(ag)],[AND.y-.1,()=>tegnSpeil(ag)]);if(n==='snømannen'&&sid('kule1')>=0||RESTER.some(e=>e.slag==='snø'))l.push([MANN[1]-1.4,()=>tegnSnømann(ag)]);if(n==='snømannen')for(const i of[0,1]){const H=snøhare(i);if(H)l.push([H.y,()=>tegnSnøhare(ag,H,i)])}
   for(const e of RESTER)if(e.slag==='hare'){const x=e.x-(t-e.fra)*HAREFART*1.3;l.push([e.y,()=>tegnHare(ag,{x,y:e.y,dir:-1,c:(t-e.fra)*2.5},0)])}
   if(n==='pinnsvinet'){const H=svinNå();if(H)l.push([H.y,()=>tegnSvin(ag,H)])}
   if(n==='flaskeposten')l.push([40,()=>tegnHull(ag)],[KRYSS[1]+3,()=>gravesand(ag)],[HI().r.a.y+.4,()=>tegnSnøre(ag)]);
-  if(n==='rødgrød'&&sid('servert')>=0)l.push([A.kunde.y+3,()=>{const[x,y]=SKÅL();DSK.skål.sett(ag,x,y-5,fs(y));skygger.push([{x,y,dir:1},-14,-4,28,8])}]);
-  const a=tone01();return a<1?l.map(([y,f],i)=>L.sted==='kobenhavn'&&!i?[y,f]:[y,()=>{ag.save();ag.globalAlpha=a;f();ag.restore()}]):l}
+  if(n==='rødgrød'&&sid('servert')>=0)l.push([117,()=>{const[x,y]=SKÅL();DSK.skål.sett(ag,x,y-5,fs(y));skygger.push([{x,y,dir:1},-14,-4,28,8])}]);
+  const a=tone01();return a<1?l.map(([y,f])=>[y,()=>{ag.save();ag.globalAlpha=a;f();ag.restore()}]):l}
 const SKÅL=()=>{const d=HI().r.d,M=munn(HUND,dyrStill(HUND,'snuse',0));return[HI().skålx??=d.x+d.dir*M[0]*fs(d.y),d.y+4]};
 // Flammene, og det som ellers ikke skal ha skyggene fra leiren
 function dansklys(q,px,py,S,n){if(!spilles('hygge')||sid('lys1')<0)return;q.save();q.translate(px,py);q.scale(S,S);flammer(q,n);q.restore()}

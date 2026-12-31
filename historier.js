@@ -574,7 +574,7 @@ const HISTORIER={
    {a:{still:'sliten2'},d:{til:[196,126],dir:-1,gjør:'stå'},sek:1,se:92},
    {a:{still:'vente'},si:['d'],sek:1.7,se:110},
    {k:{still:'klapper'},skjer:'d_servert',si:['k','Perfekt!','Perfect!'],sek:2.6,se:92},
-   {d:{gjør:'snuse'},a:{still:'vente'},b:{still:'sitteLe'},sek:3.6,se:110}]},
+   {k:{til:[-600,118],still:'stå',fart:128,ut:1},d:{gjør:'snuse'},a:{still:'vente'},b:{still:'sitteLe'},sek:4.2,se:92}]},
 
  hygge:{navn:['Ordentlig hygge','Proper hygge'],når:['bål','kveldskode','kaffe','tur'],krav:'kobenhavn',viser:'tomt',måker:true,
   idé:'Ett stearinlys gir hygge',vending:'Da må tjue gi enda mer',poeng:'Til slutt er det så hyggelig at de må ha solbriller',

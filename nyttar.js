@@ -56,7 +56,7 @@ function fyrspeil(q){if(!RAK.length||ROM(L.sted)||L.sted==='nordpol'||L.sted==='
 // ---- Kvelden før midnatt, og hunden som gjemmer seg ----
 const nyKort=(a,tekst,sek=3)=>{if(!a.borte)sier=[...sier.filter(q=>q.a!==a.n),{a:a.n,tekst,til:t+sek}]};
 const nyFyll=T=>{const m=floor(minutt()),d=NYT()[HUND.katt?'katt':'hund'];return T.replace('{}',String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')).replace('{dyr}',d).replace('{Dyr}',d[0].toUpperCase()+d.slice(1))};
-const nyMellom=T=>T<-3*3600?rand(720,1200):T<-3600?rand(360,600):T<-1800?rand(240,360):T<0?rand(120,200):rand(70,180);
+const nyMellom=T=>T<-3*3600?rand(720,1200):T<-3600?rand(360,600):T<-1800?rand(110,180):T<0?rand(80,140):rand(70,180);
 function skrem(){const a=A.dyr;if(a.redd||a.borte)return;a.ærend=null;a.bærer=null;a.svar=0;a.redd=t;a.gjemt=0;a.vei=a.x<330&&a.y<30?[[316,10]]:[...(a.y>100?[[165,118]]:[[a.x,118],[165,118]]),[165,22],[316,10]]}
 // Sier fra om at den styrer hunden, helt til den er ute igjen
 function reddHund(a,dt){if(!a.redd)return false;if(!a.gjemt){a.løper=true;a.gjør='stå';if(a.vei?.length)flytt(a,dt,290);if(!a.vei?.length){a.borte=true;a.gjemt=t;a.går=a.løper=false}return true}
@@ -66,7 +66,9 @@ const OPP={rake:'grilleOpp',sitteBål:'bålPek',kaffe:'pekOpp',sitteKaffe:'sitte
 function seOpp(a){if(a.borte||a.går||a.vei?.length||!OPP[a.still])return;const før=a.still;a.still=OPP[før];a.serOpp={før,til:t+3.4}}
 function kveldsraketter(T){for(const n of['p0','p1']){const a=A[n],o=a.serOpp;if(o&&(t>o.til||HIST)){if(a.still===OPP[o.før])a.still=o.før;a.serOpp=null}}
   if(nySi.length&&!HIST)nySi=nySi.filter(([når,n,x])=>{if(når>t)return true;nyKort(A[n],nyFyll(x));return false});
-  if(T>=-300&&T<SHOW+40){nesteRakett=null;return}nesteRakett??=t+(T<0?rand(40,110):rand(50,120));if(t<nesteRakett)return;if(HIST||T<0&&opptatteNå()){nesteRakett=t+6;return}nesteRakett=t+nyMellom(T);
+  if(T>=-300&&T<SHOW+40){nesteRakett=null;return}nesteRakett??=t+(T<0?rand(40,110):rand(50,120));
+  // Den siste timen kommer de tettere, og en lang ventetid fra tidligere på kvelden gjelder ikke lenger
+  if(T>-3600&&T<0)nesteRakett=min(nesteRakett,t+(T<-1800?180:140));if(t<nesteRakett)return;if(HIST||T<0&&opptatteNå()){nesteRakett=t+6;return}nesteRakett=t+nyMellom(T);
   const n=T>-3600&&Math.random()<.5?2:1;for(let i=0;i<n;i++)rakett('liten',{fra:t+i*.7,x:rand(.07,.36),y:rand(.16,.4)});if(T>0)return;
   A.dyr.redde=rand(18,30);skrem();const p=[A.p0,A.p1].filter(a=>!a.borte);if(!p.length)return;const a=ettAvdem(p),b=p.find(q=>q!==a),S=NYT();nySi=[[t+STIG+.5,a.n,ettAvdem(T>-1800?S.snart:S.tidlig)]];if(b)nySi.push([t+STIG+4,b.n,ettAvdem(S.svar)]);p.forEach(seOpp)}
 
