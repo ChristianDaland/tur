@@ -85,12 +85,14 @@ STEDER.london={...STEDER.oslo,ferge:['#f1f3f2','#27408a','#f1f3f2','#27408a','#c
   // Klokken slår hver hele time
   prat(vis){const m=minutt()%60;if(!HIST&&!spoler&&m<.25&&sin(t*2.6)>-.3)vis(LON.ord[NB()],LON.klokke[0],-512)}};
 // ---- Vakten ----
+// Luen og remmen under haken. Gardisten i København har den samme
+const bjørneskinn=k=>sprite(44,50,k,22,42,g=>vol(g,l=>{const P=sm([[-11,1],[-13.6,-9],[-14,-22],[-10,-33],[0,-37],[10,-33],[14,-22],[13.6,-9],[11,1],[0,-3.4]]);l.fillStyle='#17161a';l.fill(P);l.lineCap='round';for(let i=0;i<700;i++){const a=rr(-pi,pi),u=sqrt(rnd()),x=cos(a)*u*13.4,y=-18+sin(a)*u*18;l.strokeStyle=rgb(rnd()<.5?'#0c0b0e':'#4a4650',.6);l.lineWidth=rr(.3,.7);l.beginPath();l.moveTo(x,y);l.lineTo(x+x*.08+rr(-.7,.7),y+rr(1.4,3.4));l.stroke()}},{r:3.6,d:.4,l:.4})),
+  hakerem=k=>sprite(24,24,k,12,12,g=>{g.strokeStyle='#d9b45a';g.lineWidth=.9;g.stroke(ln([[-8.4,-6],[-6.4,4],[0,8.4],[6.4,4],[8.4,-6]]))});
 // Står bom stille. I historien danser vakten når ingen ser det
 function lagVakt(k){const A={...tolk(rens({kjønn:'mann',alder:'ung',frisyre:'kort',hår:HÅRF[1],hud:HUDER[3],øyne:ØYNE[3],skjegg:'ingen',bygning:'vanlig',høyde:'høy',klær:'fleece',jakke:TØYF[1],bukse:BUKSEF[1],sko:SKOF[3]}),false,''),jakke:'#c1211b',genser:'#8f1511',bukse:'#1f222b',sko:'#17181c'},D=lagPerson(A,k,['','blunk','latter'],[0]);
   // Hvitt belte og gullknapper males på jakken
   const q=D.kroppF.getContext('2d');q.save();q.setTransform(k,0,0,k,48*k,72*k);q.globalCompositeOperation='source-atop';q.fillStyle='#f3f0e6';q.fillRect(-30,-10,60,5.4);q.fillStyle='#d9b45a';q.fill(rect(-3.4,-10.6,6.8,6.6,1));for(let i=0;i<6;i++)q.fill(el(0,-50+i*7,1.25,1.25));q.restore();
-  D.hatt=sprite(44,50,k,22,42,g=>vol(g,l=>{const P=sm([[-11,1],[-13.6,-9],[-14,-22],[-10,-33],[0,-37],[10,-33],[14,-22],[13.6,-9],[11,1],[0,-3.4]]);l.fillStyle='#17161a';l.fill(P);l.lineCap='round';for(let i=0;i<700;i++){const a=rr(-pi,pi),u=sqrt(rnd()),x=cos(a)*u*13.4,y=-18+sin(a)*u*18;l.strokeStyle=rgb(rnd()<.5?'#0c0b0e':'#4a4650',.6);l.lineWidth=rr(.3,.7);l.beginPath();l.moveTo(x,y);l.lineTo(x+x*.08+rr(-.7,.7),y+rr(1.4,3.4));l.stroke()}},{r:3.6,d:.4,l:.4}));
-  D.hake=sprite(24,24,k,12,12,g=>{g.strokeStyle='#d9b45a';g.lineWidth=.9;g.stroke(ln([[-8.4,-6],[-6.4,4],[0,8.4],[6.4,4],[8.4,-6]]))});return D}
+  D.hatt=bjørneskinn(k);D.hake=hakerem(k);return D}
 function vaktStill(){const v=HIST?.vakt,S={vis:'front',h:[0,-90],l:0,n:[-18,-86],f:[18,-86],fn:[-7,-9],ff:[7,-9],u:t%5.3<.14?'blunk':''};if(!v)return S;const u=t-v.fra;
   if(v.hva==='dans'){const k=kl(0,.4,u),s=sin(u*7.2),b=abs(cos(u*7.2));return{...S,h:[s*7*k,-90+b*4*k-2],l:-s*.13*k,n:[lerp(-18,-31-s*4,k),lerp(-86,-128-22*s,k)],f:[lerp(18,31-s*4,k),lerp(-86,-128+22*s,k)],fn:[-9,-9-max(0,s)*12*k],ff:[9,-9-max(0,-s)*12*k],u:'latter'}}
   if(v.hva==='hilse'){const k=kl(.2,.6,u)*(1-kl(2.2,2.6,u));return{...S,f:[lerp(18,13,k),lerp(-86,-166,k)],u:k>.4?'latter':S.u}}return S}

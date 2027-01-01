@@ -8,9 +8,9 @@ const regler=h=>{const f=[],S=h.steg.filter(s=>s.si),L=S.filter(s=>s.si[0]!=='d'
   if(h.navn?.length!==2)f.push('navn på to språk');if(S.length>5)f.push(S.length+' replikker');if(!L.length)f.push('ingen replikker');
   for(const{si}of L.flatMap(s=>[s,...['barn','snø'].filter(k=>s[k]).map(k=>({si:[s.si[0],...s[k]]}))])){if(si.length!==3||!si[1]||!si[2])f.push('mangler språk: '+si);for(const r of si.slice(1)){if(r.length>38)f.push('for lang: '+r);if(FORBUDT.test(r.replace('1000,-','')))f.push('ikke lov: '+r);
     // Stor bokstav midt i en setning tyder på et navn
-    if(/[a-zæøå,] [A-ZÆØÅ][a-zæøå]/.test(r))f.push('navn? '+r)}}
+    if(/[a-zæøå,] [A-ZÆØÅ][a-zæøå]/.test(r.replace(/Rundetårn|Round Tower/,'x')))f.push('navn? '+r)}}
   for(const k of['a','b','d']){if(!h.start?.[k])f.push('start for '+k);if(!h.steg.some(s=>s[k]?.til||s[k]?.still||s[k]?.gjør||s.si?.[0]===k))f.push(k+' gjør ingenting')}
-  if(!h.steg.some(s=>s.d?.til))f.push('dyret flytter seg ikke');if(h.krav&&!['luft','jord','hund','katt','strand','by','oslo','kobenhavn','sydhav','mars','nordpol','manen','hongkong','london','snø','mørkt'].includes(h.krav))f.push('ukjent krav');if(!h.når?.length||h.når.some(n=>!PLANER.includes(n)))f.push('når');return f};
+  if(!h.steg.some(s=>s.d?.til))f.push('dyret flytter seg ikke');if(h.krav&&!['luft','jord','bobil','hund','katt','strand','by','oslo','kobenhavn','sydhav','mars','nordpol','manen','hongkong','london','snø','mørkt'].includes(h.krav))f.push('ukjent krav');if(!h.når?.length||h.når.some(n=>!PLANER.includes(n)))f.push('når');return f};
 for(const n in HI){const f=regler(HI[n]);sjekk('regler '+n+' '+f.join(', '),!f.length)}
 sjekk('sjekken stopper dårlige historier',regler({...HI.kopp,steg:[{si:['a','Hei på deg Kari, sees 3. juli','Hi']}]}).length>=4);
 sjekk('det finnes en historie til hver del av dagen',PLANER.every(p=>Object.values(HI).some(h=>!h.krav&&h.når.includes(p))));
