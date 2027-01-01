@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Penge | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Penge</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:04:31 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/penge" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Elpris stak af i december: Mere end dobbelt så dyrt som i fjor]]></title>
+            <link>https://www.dr.dk/nyheder/penge/elpris-stak-af-i-december-mere-end-dobbelt-saa-dyrt-som-i-fjor</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:316001b3-d3a9-4ccb-bed5-fda77165837d</guid>
+            <pubDate>Thu, 31 Dec 2026 06:18:12 GMT</pubDate>
+            <description><![CDATA[Den rene elpris var markant højere i år, lyder det fra Norlys. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Novo, vækst og madpriser: Her er historierne, der fyldte i 2026]]></title>
+            <link>https://www.dr.dk/nyheder/penge/novo-vaekst-og-madpriser-her-er-historierne-der-fyldte-i-2026</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:66f7b7e1-9e84-4c22-8e60-d1cfcd883ca1</guid>
+            <pubDate>Wed, 30 Dec 2026 17:30:00 GMT</pubDate>
+            <description><![CDATA[Et tilbageblik på året, hvor Novo kæmpede i modvind, dansk økonomi voksede, og fødevarepriserne gik nedad.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Det danske C25-indeks er lukket for i år med et plus på 11,1 procent]]></title>
+            <link>https://www.dr.dk/nyheder/penge/det-danske-c25-indeks-er-lukket-i-aar-med-et-plus-paa-11-1-procent</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:986f67ac-dd5d-4e82-99b7-9028dbc1fbc4</guid>
+            <pubDate>Wed, 30 Dec 2026 16:28:05 GMT</pubDate>
+            <description><![CDATA[De sidste danske aktier er handlet for i år.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Flere indbetaler ekstra til pension: Cheføkonom forventer endnu et rekordår]]></title>
+            <link>https://www.dr.dk/nyheder/penge/sidste-chance-indbetale-ekstra-til-din-pension-i-dag</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4174747a-b41c-4eff-bd36-e874b28fbb4a</guid>
+            <pubDate>Wed, 30 Dec 2026 11:40:00 GMT</pubDate>
+            <description><![CDATA[Danskerne holder fast i ekstra pensionsindbetalinger - skattereglerne påvirker den ekstra opsparing]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Efter årelang strid om udbytteskat: Canadisk pensionskasse betaler 1,6 mia. tilbage til Danmark]]></title>
+            <link>https://www.dr.dk/nyheder/penge/efter-aarelang-strid-om-udbytteskat-canadisk-pensionskasse-betaler-1-6-mia-tilbage-til-danmark</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:05370867-a4fb-482e-a31b-3bc29ee0a1e6</guid>
+            <pubDate>Tue, 29 Dec 2026 17:02:00 GMT</pubDate>
+            <description><![CDATA[Sag, som blev anlagt i 2018, er nu afsluttet med forlig.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Har du styr på økonomien? Quiz med om året der gik]]></title>
+            <link>https://www.dr.dk/nyheder/penge/har-du-styr-paa-oekonomien-quiz-med-om-aaret-der-gik</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:acdeae11-9cfe-40b1-937d-e85e668512d2</guid>
+            <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[Hvad lå inflationen på i Danmark? Og hvad koster et gennemsnitshus?]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansk Erhverv forventer julebytteræs for 600 millioner kroner]]></title>
+            <link>https://www.dr.dk/nyheder/penge/dansk-erhverv-forventer-julebytteraes-600-millioner-kroner</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a854748b-e5f1-4455-b89a-4dfaecf02213</guid>
+            <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+            <description><![CDATA[I dag går det løs med julegavebytningen i kølvandet på det store gaveræs. Især de bløde pakker skal returneres. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[For meget at vælge imellem? Firmajulegaven kan udløse skattesmæk]]></title>
+            <link>https://www.dr.dk/nyheder/penge/meget-vaelge-imellem-firmajulegaven-kan-udloese-skattesmaek</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f7fe0847-47d7-4786-890c-faa45017c6f5</guid>
+            <pubDate>Fri, 25 Dec 2026 18:30:00 GMT</pubDate>
+            <description><![CDATA[Tusindvis af lønmodtagere risikerer at blive beskattet af firmajulegaven, fordi de har fået for mange gaver at vælge imellem.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Bølge af cyberangreb får analoge aktier til at stikke af]]></title>
+            <link>https://www.dr.dk/nyheder/penge/boelge-af-cyberangreb-faar-analoge-aktier-til-stikke-af</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a022dc08-5d2a-469a-bf8e-5aaa7816be27</guid>
+            <pubDate>Fri, 25 Dec 2026 08:03:00 GMT</pubDate>
+            <description><![CDATA[Cyberangreb har fået fotoselskabet Kodak til at producere mikrofilm igen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Josefine jagter pensionsmillionen]]></title>
+            <link>https://www.dr.dk/nyheder/penge/reels/josefine-jagter-pensionsmillionen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:b881e00f-e761-4a67-95d0-87315d08c7e0</guid>
+            <pubDate>Thu, 24 Dec 2026 12:45:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Pensionsmodne mænds opsparingsforspring er skrumpet]]></title>
+            <link>https://www.dr.dk/nyheder/penge/pensionsmodne-maends-opsparingsforspring-er-skrumpet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e20c0d22-3cab-49e2-b79c-d767cfb99f71</guid>
+            <pubDate>Thu, 24 Dec 2026 10:20:00 GMT</pubDate>
+            <description><![CDATA[Kvinder haler ind på mænd, men der er fortsat markant forskel på pensionsopsparingerne]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Nu har mere end 500.000 kvinder en pensionsformue på mindst en million kroner]]></title>
+            <link>https://www.dr.dk/nyheder/penge/nu-har-mere-end-500-000-kvinder-en-pensionsformue-paa-mindst-en-million-kroner</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c537b028-fae0-4202-ba98-a4f3ce4b6299</guid>
+            <pubDate>Thu, 24 Dec 2026 06:32:00 GMT</pubDate>
+            <description><![CDATA[Antallet af kvindelige pensionsmillionærer er de seneste ti år steget hurtigere end antallet af mandlige pensionsmillionærer. Det viser tal fra Danmarks Statistik]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Mistanke om at Danmark bliver brugt til at smugle chips til Kina. Dansk Industri kalder det bekymrende]]></title>
+            <link>https://www.dr.dk/nyheder/penge/mistanke-om-danmark-bliver-brugt-til-smugle-chips-til-kina-dansk-industri-kalder-det-bekymrende</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1237027e-d7bd-40ab-8989-d462968e6909</guid>
+            <pubDate>Wed, 23 Dec 2026 19:44:00 GMT</pubDate>
+            <description><![CDATA[Dansk Industri kalder tallene bekymrende. Her frygter man, at det kan få betydning for amerikanernes tillid til Danmark.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Mette Wind Meyhoffs børn har fire investerede opsparinger]]></title>
+            <link>https://www.dr.dk/nyheder/penge/reels/mette-wind-meyhoffs-boern-har-fire-investerede-opsparinger</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:3129deb9-6d19-4f87-a09d-30f2c27c347e</guid>
+            <pubDate>Wed, 23 Dec 2026 18:05:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Se beregneren: Sådan kan dit barns opsparing vokse]]></title>
+            <link>https://www.dr.dk/nyheder/penge/se-beregneren-saadan-kan-dit-barns-opsparing-vokse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a9197d14-89a0-42fa-81a2-8f3163c2f742</guid>
+            <pubDate>Wed, 23 Dec 2026 10:38:00 GMT</pubDate>
+            <description><![CDATA[Der kan være stor forskel på, hvordan en opsparing udvikler sig, alt efter om den er investeret eller står på en bankkonto. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Branchens råd: Sådan kommer du i gang med at investere for dine børn]]></title>
+            <link>https://www.dr.dk/nyheder/penge/branchens-raad-saadan-kommer-du-i-gang-med-investere-dine-boern</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:32ce48cc-ac9b-48f4-888b-2dcdfc776ca8</guid>
+            <pubDate>Wed, 23 Dec 2026 08:12:00 GMT</pubDate>
+            <description><![CDATA[Børneopsparingen er et godt sted at begynde, hvis du vil investere på dine børns vegne. Men der er også andre muligheder, forklarer bankchef og investeringscoach. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Investeringer til børn: 'Der er sket en eksplosiv stigning']]></title>
+            <link>https://www.dr.dk/nyheder/penge/investeringer-til-boern-der-er-sket-en-eksplosiv-stigning</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a3809aa3-99f6-4ae3-be6b-d9a63d8e3ec4</guid>
+            <pubDate>Wed, 23 Dec 2026 04:56:00 GMT</pubDate>
+            <description><![CDATA[Alene hos investeringsplatformen Nordnet er antallet af aktiedepoter til børn blevet 20 gange større på bare ti år.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Ikeas underleverandør hacket - danske kunder kan være berørt]]></title>
+            <link>https://www.dr.dk/nyheder/penge/ikeas-underleverandoer-hacket-danske-kunder-kan-vaere-beroert</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:432a2b8b-cb7a-422a-b4d8-d76b369e2e02</guid>
+            <pubDate>Mon, 21 Dec 2026 13:17:42 GMT</pubDate>
+            <description><![CDATA[Et firma, der håndterer anmeldelser for Ikeas kundeklub, Ikea Family, har anmeldt et datalæk.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[For Casper Schrøder var det et eventyr. Nu sparer han op til, at datteren har mulighed for samme oplevelse]]></title>
+            <link>https://www.dr.dk/nyheder/penge/casper-schroeder-var-det-et-eventyr-nu-sparer-han-op-til-datteren-har-mulighed-samme-oplevelse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e7b7f0b3-964d-46c2-b3d3-16f728fc7914</guid>
+            <pubDate>Sun, 20 Dec 2026 20:17:00 GMT</pubDate>
+            <description><![CDATA[Hvordan finder man pengene, hvis ens barn gerne vil på efterskole eller udveksling? Casper Schrøder og en økonom guider dig her.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Mærsk indblandet i milliardstrid om ødelagt kirsebærlast]]></title>
+            <link>https://www.dr.dk/nyheder/penge/maersk-indblandet-i-milliardstrid-om-oedelagt-kirsebaerlast</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:73fd7835-2583-4e1f-b243-14b51cab8af1</guid>
+            <pubDate>Sun, 20 Dec 2026 15:12:00 GMT</pubDate>
+            <description><![CDATA[En domstol i Chile har påført den danske gigant et nederlag i sag om ødelagt kirsebærlast.]]></description>
+        </item>
+    </channel>
+</rss>

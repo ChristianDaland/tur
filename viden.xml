@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Viden | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Viden</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:05:05 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/viden" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[AI hjalp dansk læge med at opdage sjælden sygdom hos 10-årig pige]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/ai-hjalp-dansk-laege-med-opdage-sjaelden-sygdom-hos-10-aarig-pige</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:28b6d59b-8e03-4383-a5b2-00a5baaabc8d</guid>
+            <pubDate>Fri, 01 Jan 2027 11:39:00 GMT</pubDate>
+            <description><![CDATA[Det kan være en fordel for læger at bruge AI-værktøjer, men de skal være kritiske, lyder det fra Det Etiske Råd.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Flere læger bruger nu AI i deres arbejde: ’Jeg får mere tid med patienten’]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/flere-laeger-bruger-nu-ai-i-deres-arbejde-jeg-faar-mere-tid-med-patienten</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:89fbf66a-2f42-4e14-b0da-b07ef3cbf55e</guid>
+            <pubDate>Fri, 01 Jan 2027 07:44:00 GMT</pubDate>
+            <description><![CDATA[Kunstig intelligens letter arbejdsgangen for mange af landets læger.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Vildt 2026 slutter på toppen: Næste år bliver det sandsynligvis værre]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/vildt-2026-slutter-paa-toppen-naeste-aar-bliver-det-sandsynligvis-vaerre</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2bbc0d8a-9f29-4f6a-b1d2-58244c5abf03</guid>
+            <pubDate>Thu, 31 Dec 2026 18:45:00 GMT</pubDate>
+            <description><![CDATA[Prognoser spår et markant varmere 2027.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[’Rumfarten blev revolutioneret’: Se årets vildeste øjeblikke i rummet]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/rumfarten-blev-revolutioneret-se-aarets-vildeste-oejeblikke-i-rummet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ae2fe09b-60b0-44d6-bda2-e42bf704f873</guid>
+            <pubDate>Thu, 31 Dec 2026 16:33:00 GMT</pubDate>
+            <description><![CDATA[Året bød på et historisk raket-gennembrud, og så fløj mennesker igen helt ud til Månen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Microsofts AI-chef er 'dybt rystet' og kommer med spådomme for AI for næste år]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/microsofts-ai-chef-er-dybt-rystet-og-kommer-med-spaadomme-ai-naeste-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ebb545c1-0522-4d7a-a8a8-d5415c7d0c23</guid>
+            <pubDate>Wed, 30 Dec 2026 19:32:00 GMT</pubDate>
+            <description><![CDATA[Mustafa Suleyman, der er chef for Microsofts AI-forretning, mener, at AI vil overgå menneskets intelligens i 2027.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Metas AI-chef beklager udtalelser om menneskers intelligens]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/metas-ai-chef-beklager-udtalelser-om-menneskers-intelligens</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:16c94ced-f820-4955-b2a1-0805f3f69543</guid>
+            <pubDate>Wed, 30 Dec 2026 05:25:11 GMT</pubDate>
+            <description><![CDATA[Metas AI-chef beklager udtalelser fra sidste år. Ifølge avis kaldte han mennesker for retarderede og dumme.
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansk minister til britisk avis: Økonomien bliver ikke bremset af grøn omstilling]]></title>
+            <link>https://www.dr.dk/nyheder/politik/dansk-minister-til-britisk-avis-oekonomien-bliver-ikke-bremset-af-groen-omstilling</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b817e859-3797-491d-96ec-cfd67e14f632</guid>
+            <pubDate>Thu, 24 Dec 2026 18:35:11 GMT</pubDate>
+            <description><![CDATA[De danske klimamål har ikke hæmmet den danske økonomi, siger Lars Aagaard til The Guardian.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[OpenAI slukker for AI-agenter, der holdt virtuelt bryllup og trænede 'datter']]></title>
+            <link>https://www.dr.dk/nyheder/viden/openai-slukker-ai-agenter-der-holdt-virtuelt-bryllup-og-traenede-datter</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e2260ed9-0a1b-46e9-af85-51119b3ed60a</guid>
+            <pubDate>Mon, 21 Dec 2026 20:35:14 GMT</pubDate>
+            <description><![CDATA[Forsøg sættes på pause, efter at AI-agenter fandt på nye mål, oplyser OpenAI.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hun kæmpede for naturen og sit folks rettigheder – nu sidder hun fængslet i Rusland]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/hun-kaempede-naturen-og-sit-folks-rettigheder-nu-sidder-hun-faengslet-i-rusland</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5003210e-0ace-4682-bb71-54fc568d6ff9</guid>
+            <pubDate>Thu, 17 Dec 2026 20:10:00 GMT</pubDate>
+            <description><![CDATA[I dag er det ét år siden, at Daria Egereva blev anholdt. Hun risikerer 30 års fængsel.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Danmark er det eneste problem, når Stena Lines kæmpe færger skal sejle på batterier]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/danmark-er-det-eneste-problem-naar-stena-lines-kaempe-faerger-skal-sejle-paa-batterier</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4c723d19-2887-4783-ae7b-eb005350f635</guid>
+            <pubDate>Thu, 17 Dec 2026 17:32:00 GMT</pubDate>
+            <description><![CDATA[Mellem Sverige og Nordjylland kan færgerne om få år sejle på batterier, men et svagt dansk elnet står i vejen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[SE KORTET Her skal nye elmaster rejse sig i landskabet]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/se-kortet-her-skal-nye-elmaster-rejse-sig-i-landskabet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:669721dc-2e5f-4590-94fa-120bef64aa7d</guid>
+            <pubDate>Thu, 17 Dec 2026 13:37:00 GMT</pubDate>
+            <description><![CDATA[De fleste elkabler i Energinets nye store milliardplan vil blive luftledninger. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Ny milliardplan skal fikse problemerne for Danmarks elnet]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/ny-milliardplan-skal-fikse-problemerne-danmarks-elnet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:671cae69-3625-496e-a9d9-ba1bb92b4c6a</guid>
+            <pubDate>Thu, 17 Dec 2026 11:13:04 GMT</pubDate>
+            <description><![CDATA[Energinet vil bygge omkring 1.000 kilometer nye 'motorveje' for elnettet, og det koster op mod 94 milliarder kroner.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kæmpe projekt: 73.000 ton sten skal få fisk tilbage i havet]]></title>
+            <link>https://www.dr.dk/nyheder/viden/natur/reels/kaempe-projekt-73-000-ton-sten-skal-faa-fisk-tilbage-i-havet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:5e6932dc-0ab0-4e6e-997e-a7bc011c68df</guid>
+            <pubDate>Wed, 16 Dec 2026 15:11:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Forskere tættere på svar: Sådan ældes gopler baglæns]]></title>
+            <link>https://www.dr.dk/nyheder/viden/forskere-taettere-paa-svar-saadan-aeldes-gopler-baglaens</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ede568a2-1134-44c4-967c-f3ce97af4df1</guid>
+            <pubDate>Mon, 14 Dec 2026 15:29:00 GMT</pubDate>
+            <description><![CDATA[Et forskerhold er kommet et skridt tættere på at kunne forklare, hvordan det rent faktisk går til, når særlig gople-art laver 'foryngelsestrick'.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Har du mødt Metas nuttede AI-agent? Her er, hvad du skal være opmærksom på]]></title>
+            <link>https://www.dr.dk/nyheder/indland/har-du-moedt-metas-nuttede-ai-agent-her-er-hvad-du-skal-vaere-opmaerksom-paa</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:52adffd6-716d-4d6b-8883-f1295452ec44</guid>
+            <pubDate>Fri, 11 Dec 2026 19:24:00 GMT</pubDate>
+            <description><![CDATA[Det er "enormt lokkende" at bruge den nye type AI-agenter. Men tænk over, hvad du siger ja til, lyder det fra ekspert.  ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kun ni nye landvindmøller opstilles næste år: 'Vi har brug for langt mere strøm, end vi kan forestille os']]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/kun-ni-nye-landvindmoeller-opstilles-naeste-aar-vi-har-brug-langt-mere-stroem-end-vi-kan-forestille</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8924462c-bad3-462d-b5c5-f78507e69498</guid>
+            <pubDate>Fri, 11 Dec 2026 18:30:00 GMT</pubDate>
+            <description><![CDATA[Tyskland har langt mere fart på at stille vindmøller op på land, end vi har i Danmark. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansk minister vil skære i milliardrabatter til EU's største klimaforurenere]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/dansk-minister-vil-skaere-i-milliardrabatter-til-eu-s-stoerste-klimaforurenere</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:fa966f4a-fc59-4c02-bacd-261531b119b5</guid>
+            <pubDate>Fri, 11 Dec 2026 12:15:00 GMT</pubDate>
+            <description><![CDATA[EU-lande forsøger at nå til enighed om EU's kvotesystem. Danmark går efter ambitiøs aftale, lyder det.
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[ANALYSE Politikerne vil have strøm lige så hurtigt som kineserne – uden at ende som Kina]]></title>
+            <link>https://www.dr.dk/nyheder/viden/klima/analyse-politikerne-vil-have-stroem-lige-saa-hurtigt-som-kineserne-uden-ende-som-kina</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3f9a6e55-df61-4fe3-9b45-27eab3abb1ab</guid>
+            <pubDate>Wed, 09 Dec 2026 21:01:00 GMT</pubDate>
+            <description><![CDATA[Politikerne forsøger at file på hensyn uden at tromle hverken natur eller naboer, når Danmark skal have mere elnet hurtigt.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[It-ekspert: 'Det svarer til, at man kan bryde igennem enhver hoveddør']]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/it-ekspert-det-svarer-til-man-kan-bryde-igennem-enhver-hoveddoer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8620973c-8a13-4033-8e94-ea17623c86e6</guid>
+            <pubDate>Wed, 09 Dec 2026 14:04:55 GMT</pubDate>
+            <description><![CDATA[En sårbarhed er fundet i Microsofts webserver IIS, der driver cirka tre procent af alle hjemmesider.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[LIVE Stor kritisk fejl opdaget hos Microsoft]]></title>
+            <link>https://www.dr.dk/nyheder/viden/teknologi/live-stor-kritisk-fejl-opdaget-hos-microsoft</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:fa2bc1a8-5e00-4bd3-856a-8e37f494792e</guid>
+            <pubDate>Wed, 09 Dec 2026 12:50:30 GMT</pubDate>
+            <description><![CDATA[Sikkerhedsbrist hos Microsoft kan give stor risiko for hackerangreb. ]]></description>
+        </item>
+    </channel>
+</rss>

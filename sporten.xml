@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Sport | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Sport</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:05:39 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/sporten" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Dansk træner tager tøjlerne i polsk topklub]]></title>
+            <link>https://www.dr.dk/sporten/haandbold/liveblog-med-seneste-nyt-om-dansk-og-international-haandbold</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:fb2b77a7-a33e-4465-bd7f-89148a6e42f9</guid>
+            <pubDate>Fri, 01 Jan 2027 12:10:00 GMT</pubDate>
+            <description><![CDATA[Her i bloggen får du seneste nyt fra dansk og international håndbold i dag.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansker smadrer sin egen rekord igen, igen: 'Det er fantastisk']]></title>
+            <link>https://www.dr.dk/sporten/atletik/flyvende-loeber-smadrer-sin-egen-danske-rekord-igen-igen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:63e5dc06-0f4b-447f-ab85-b5ef6603ee6a</guid>
+            <pubDate>Fri, 01 Jan 2027 10:51:18 GMT</pubDate>
+            <description><![CDATA[På årets sidste dag forbedrede Joel Ibler Lillesø sin egen danske rekord i fem kilometer landevejsløb med hele ti sekunder.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Schmeichel råder Riemer til at udpege ny førstemålmand]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13134111#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:88761572-c508-4fb3-a3ca-f871fdfe2729</guid>
+            <pubDate>Fri, 01 Jan 2027 09:21:08 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Løbeklubben bliver til gåklubben i 2027, spår trendforsker]]></title>
+            <link>https://www.dr.dk/sporten/traening-og-sundhed/loebeklubben-bliver-til-gaaklubben-i-2027-spaar-trendforsker</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9cc73758-c7ce-4b5b-9a7c-6c91d6158424</guid>
+            <pubDate>Fri, 01 Jan 2027 07:55:00 GMT</pubDate>
+            <description><![CDATA[Trendforskeren spår, at gå-fællesskaber bliver en stor ting i 2027.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Real Madrid-stjerne kommer galt afsted i årets sidste træning]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b3e2dcd3-1bf2-40d7-8a35-ae9c2ead99df</guid>
+            <pubDate>Fri, 01 Jan 2027 07:32:00 GMT</pubDate>
+            <description><![CDATA[Her i bloggen får du seneste nyt fra dansk og international fodbold i dag.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kan du huske, hvilke danske atleter som stoppede karrieren i 2026?]]></title>
+            <link>https://www.dr.dk/sporten/kan-du-huske-hvilke-danske-atleter-som-stoppede-karrieren-i-2026</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:18ba62fe-bb73-40a0-9d07-03f6fa079e15</guid>
+            <pubDate>Thu, 31 Dec 2026 13:07:00 GMT</pubDate>
+            <description><![CDATA[Mange danske sportsstjerner valgte at stoppe karrieren i 2026. Se, om du kan gætte, hvem der gemmer sig bag billederne i denne quiz.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Gense de største danske sportsøjeblikke måned for måned]]></title>
+            <link>https://www.dr.dk/sporten/gense-de-stoerste-danske-sportsoejeblikke-maaned-maaned</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3de34a0b-aeb3-49c7-b2b6-af33b04ebd64</guid>
+            <pubDate>Thu, 31 Dec 2026 10:00:00 GMT</pubDate>
+            <description><![CDATA[Se eller gense nogle af de sportsøjeblikke, vi kommer til at huske fra de forgangne 12 måneder.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansker går viralt ved at ydmyge de fodboldgale i favelaen]]></title>
+            <link>https://www.dr.dk/sporten/dansker-gaar-viralt-ved-ydmyge-de-fodboldgale-i-favelaen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:06441478-cfa6-452d-9224-b70b267a3ddf</guid>
+            <pubDate>Thu, 31 Dec 2026 07:00:00 GMT</pubDate>
+            <description><![CDATA[Efter et langt liv i gadefodbolden har Jacob Corneliusen sat sig for at få brasilianerne til at have det sjovt med at lave tunneller igen. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dårlig opførsel indbringer russisk superstjerne en fyreseddel i NHL]]></title>
+            <link>https://www.dr.dk/sporten/ishockey/daarlig-opfoersel-indbringer-russisk-superstjerne-en-fyreseddel-i-nhl</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:bab90bc2-624d-40e6-a085-0f6eff188d42</guid>
+            <pubDate>Wed, 30 Dec 2026 22:36:57 GMT</pubDate>
+            <description><![CDATA[Nikita Kucherov er uønsket i Tampa Bay Lightning og skal byttes væk til et andet hold.
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Rødt kort kickstarter Liverpool-comeback, der ender i stor sejr]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13130018#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3d595427-f299-4122-938c-af07bdac3287</guid>
+            <pubDate>Wed, 30 Dec 2026 22:18:12 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Crystal Palace skuffer på hjemmebane]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13129790#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a5dea44e-731d-46cc-b12a-341ff6cf401c</guid>
+            <pubDate>Wed, 30 Dec 2026 21:35:48 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Magnus Carlsen vinder VM i lynskak for tiende gang]]></title>
+            <link>https://www.dr.dk/sporten/seneste-sport/magnus-carlsen-vinder-vm-i-lynskak-tiende-gang</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:72f8700f-f02b-4615-b9d7-e778124ea9f0</guid>
+            <pubDate>Wed, 30 Dec 2026 17:52:41 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Hovedpersonerne i skakkens største skandale er igen kommet i centrum]]></title>
+            <link>https://www.dr.dk/sporten/skak/skakkens-store-rivaler-er-uvenner-igen-denne-gang-handler-det-om-bandeord</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:02bf34be-40e6-4b6c-a58d-c1711df7559b</guid>
+            <pubDate>Wed, 30 Dec 2026 11:08:33 GMT</pubDate>
+            <description><![CDATA[Hans Niemann mener, at rivalen brød reglerne, da de to mødtes ved VM i lynskak]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dartkometen Littler slår norske Dekker og er klar til VM-kvartfinalen]]></title>
+            <link>https://www.dr.dk/sporten/seneste-sport/dartkometen-littler-slaar-dekker-og-er-klar-til-vm-kvartfinalen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e21929f5-cd55-49b2-a1d7-6ca268176f21</guid>
+            <pubDate>Wed, 30 Dec 2026 01:14:17 GMT</pubDate>
+            <description><![CDATA[Ottendedelsfinalen blev endestationen for den norske dartspiller Cor Dekker. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dart-sensation er færdig ved VM]]></title>
+            <link>https://www.dr.dk/sporten/seneste-sport/dart-sensation-er-faerdig-ved-vm</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:aa0e1d82-dabb-4c4e-83fd-aa130973cf8f</guid>
+            <pubDate>Tue, 29 Dec 2026 22:30:11 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Midlertidig cheftræner afleverer nøglerne sammen med pokal]]></title>
+            <link>https://www.dr.dk/sporten/haandbold/reels/midlertidig-cheftraener-afleverer-noeglerne-sammen-med-pokal</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:273c4d39-1c69-4f19-8714-bfb221b162be</guid>
+            <pubDate>Tue, 29 Dec 2026 22:05:34 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Trine Østergaard: 'Det brænder indvendigt']]></title>
+            <link>https://www.dr.dk/sporten/haandbold/liveblog-med-seneste-nyt-om-dansk-og-international-haandbold?focusId=13122735#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c6b8d77e-02d0-4745-b0b7-26af7f4d548b</guid>
+            <pubDate>Tue, 29 Dec 2026 21:24:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Vikar jubler over pokal: 'Odense Håndbold er sat i verden for at vinde titler']]></title>
+            <link>https://www.dr.dk/sporten/haandbold/liveblog-med-seneste-nyt-om-dansk-og-international-haandbold?focusId=13122578#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ab2b3252-645b-4146-8cfc-342b0ad9cec7</guid>
+            <pubDate>Tue, 29 Dec 2026 20:59:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Odense Håndbold genvinder pokalguld]]></title>
+            <link>https://www.dr.dk/sporten/haandbold/liveblog-med-seneste-nyt-om-dansk-og-international-haandbold?focusId=13122384#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:88593658-b964-4dae-aa55-aecba4baab76</guid>
+            <pubDate>Tue, 29 Dec 2026 20:32:22 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Med bronzemedaljen går Esbjerg fra "kæmpe katastrofe" til "lille katastrofe"]]></title>
+            <link>https://www.dr.dk/sporten/haandbold/liveblog-med-seneste-nyt-om-dansk-og-international-haandbold?focusId=13121079#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7bf3ac7c-8dde-48f0-8c75-1b747e6236b7</guid>
+            <pubDate>Tue, 29 Dec 2026 18:50:53 GMT</pubDate>
+        </item>
+    </channel>
+</rss>

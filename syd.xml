@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Syd- og Sønderjylland | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Syd- og Sønderjylland</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:20 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/syd" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Fra i dag holder Kathrine åbent alle årets dage: 'Det er nok den helligdag, vi er mest spændte på']]></title>
+            <link>https://www.dr.dk/nyheder/indland/fra-i-dag-holder-kathrine-aabent-alle-aarets-dage-det-er-nok-den-helligdag-vi-er-mest-spaendte-paa</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e7d72a6b-b8f0-4d3c-a424-8ea572893a47</guid>
+            <pubDate>Fri, 01 Jan 2027 09:20:00 GMT</pubDate>
+            <description><![CDATA[Nye regler i lukkeloven træder nu i kraft. Men hensynet til medarbejderne deler vandene hos butikscheferne ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Brand raserede 33 hjem nytårsaften: 'Hvis det sker igen, mister vi alt']]></title>
+            <link>https://www.dr.dk/nyheder/indland/brand-raserede-33-hjem-nytaarsaften-hvis-det-sker-igen-mister-vi-alt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2f39c866-e33c-4a00-b4aa-28aa3829d3c4</guid>
+            <pubDate>Thu, 31 Dec 2026 12:01:00 GMT</pubDate>
+            <description><![CDATA[For præcis et år siden ødelagde en brand Zain Raos og 32 andres lejligheder i en boligblok på Platanvej i Esbjerg. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Flere tyskere fejrer nytår på vestkysten: Ferieboligerne er allerede halvvejs booket til næste år]]></title>
+            <link>https://www.dr.dk/nyheder/indland/flere-tyskere-fejrer-nytaar-paa-vestkysten-ferieboligerne-er-allerede-halvvejs-booket-til-naeste-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5ddbcc08-06a9-4c41-9c3b-fb1d7af3ace5</guid>
+            <pubDate>Wed, 30 Dec 2026 08:05:00 GMT</pubDate>
+            <description><![CDATA[Især tyskere, som søger mod feriehusene, banker antallet af udenlandske overnatninger op. Og i år er ingen undtagelse.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Sønderjysk Elitesport er gået konkurs]]></title>
+            <link>https://www.dr.dk/sporten/seneste-sport/soenderjysk-elitesport-er-gaaet-konkurs</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:cc01c0da-b6af-470a-83d0-7be66d6841aa</guid>
+            <pubDate>Tue, 29 Dec 2026 15:25:19 GMT</pubDate>
+            <description><![CDATA[Ifølge tidligere bestyrelsesformand har man gjort, hvad man kunne for at mindske gælden mest muligt. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA['Endelig gjorde Donald Trump det': Cubaner i Danmark er lykkelig efter amerikansk angreb]]></title>
+            <link>https://www.dr.dk/nyheder/indland/endelig-gjorde-donald-trump-det-cubaner-i-danmark-er-lykkelig-efter-amerikansk-angreb</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f0749e6b-f317-40fc-ba86-f70781d37b16</guid>
+            <pubDate>Tue, 29 Dec 2026 14:10:00 GMT</pubDate>
+            <description><![CDATA[Tidligt i går morges gennemførte USA's militær et angreb på den cubanske hovedstad, Havana. Den nyhed vakte stor glæde hos en cubaner i Danmark.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Udviklingshæmmede har fået bedre hjælp til at komme af med stoffer]]></title>
+            <link>https://www.dr.dk/nyheder/indland/udviklingshaemmede-har-faaet-bedre-hjaelp-til-komme-af-med-stoffer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:18c0a99a-fd70-4c79-9bb6-6dab28c0648e</guid>
+            <pubDate>Sun, 27 Dec 2026 15:37:00 GMT</pubDate>
+            <description><![CDATA[En anderledes misbrugsbehandling i Esbjerg har på tre år enten nedsat eller helt standset stof- og alkoholmisbrug hos udviklingshæmmede, siger leder.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[200 babydyner forsvundet fra sygehus - nu slår personalet alarm]]></title>
+            <link>https://www.dr.dk/nyheder/indland/200-babydyner-forsvundet-fra-sygehus-nu-slaar-personalet-alarm</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7bef6df1-1223-4142-ac53-6f4d7adc3acf</guid>
+            <pubDate>Sat, 26 Dec 2026 13:15:00 GMT</pubDate>
+            <description><![CDATA[I løbet af i år er 200 babydyner forsvundet fra neonatal- og barselsafsnittet på Aabenraa Sygehus, og det kan give problemer, lyder det. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[35 arbejder i døgndrift hen over julen: Vi bliver hinandens reservefamilier]]></title>
+            <link>https://www.dr.dk/nyheder/indland/35-arbejder-i-doegndrift-hen-over-julen-vi-bliver-hinandens-reservefamilier</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c535430b-c4c5-42dc-8862-9a0528dd2bb1</guid>
+            <pubDate>Fri, 25 Dec 2026 08:00:53 GMT</pubDate>
+            <description><![CDATA[Et boretårn er ankommet midt i juletiden, så 35 folk er nu trukket i arbejdstøjet. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Christina og hendes mand holder anderledes jul: I år står andre for stegen og opvasken]]></title>
+            <link>https://www.dr.dk/nyheder/indland/christina-og-hendes-mand-holder-anderledes-jul-i-aar-staar-andre-stegen-og-opvasken</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b4fc1350-24e9-43a9-a24d-30e3a2758c3e</guid>
+            <pubDate>Thu, 24 Dec 2026 11:04:00 GMT</pubDate>
+            <description><![CDATA[Parret dropper pligterne og tager i stedet på hotel, hvor der venter julehygge og julemenu uden alle forberedelserne.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Debat i studiet: Julemænd rygende uenige]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/debat-i-studiet-julemaend-rygende-uenige</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:a1a65e0e-d35e-4b5d-b5ad-eaf6f95d1437</guid>
+            <pubDate>Wed, 23 Dec 2026 17:42:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Charlie holder jul med hundevennerne]]></title>
+            <link>https://www.dr.dk/nyheder/indland/charlie-holder-jul-med-hundevennerne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:80810866-59e7-4e77-a421-87f07ab50d67</guid>
+            <pubDate>Wed, 23 Dec 2026 12:48:00 GMT</pubDate>
+            <description><![CDATA[Når familien tager på juleferie, er der ikke altid det kan lade sig gøre at tage kæledyret med. Derfor holder mange hunde jul i en hundepension.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tre julemænd afslører, hvad det koster at få dem på besøg]]></title>
+            <link>https://www.dr.dk/nyheder/tre-julemaend-afsloerer-hvad-det-koster-faa-dem-paa-besoeg</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:affc24c7-8d1b-4b73-82f3-488086c6758a</guid>
+            <pubDate>Wed, 23 Dec 2026 09:32:00 GMT</pubDate>
+            <description><![CDATA[Nogle deler gaver ud og skaber julemagi helt gratis, mens andre tager 1500 kroner for 10 minutter.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kan et halsbånd holde ulve fra fårene? Minister vil have eksperter til at undersøge metoden]]></title>
+            <link>https://www.dr.dk/nyheder/indland/kan-et-halsbaand-holde-ulve-fra-faarene-minister-vil-have-eksperter-til-undersoege-metoden</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:52b922f4-d715-4a34-863e-a815b3b76788</guid>
+            <pubDate>Mon, 21 Dec 2026 17:14:00 GMT</pubDate>
+            <description><![CDATA[ Lydhalsbånd mod ulve kan komme på prøve i Danmark]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Søde grise skal sikre hjemløse Karina et sted at mindes]]></title>
+            <link>https://www.dr.dk/nyheder/indland/soede-grise-skal-sikre-hjemloese-karina-et-sted-mindes</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1781ea4b-a7a5-4f19-81ea-0ace76034f96</guid>
+            <pubDate>Mon, 21 Dec 2026 14:29:00 GMT</pubDate>
+            <description><![CDATA[Salg af marcipangrise skal skaffe hjemløse og udsatte en mindesten på kirkegården.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Lydhalsbånd vækker håb om færre ulveangreb]]></title>
+            <link>https://www.dr.dk/nyheder/indland/lydhalsbaand-vaekker-haab-om-faerre-ulveangreb</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5e8bb28a-37a1-4f81-a348-e194a198bdd5</guid>
+            <pubDate>Mon, 21 Dec 2026 05:44:50 GMT</pubDate>
+            <description><![CDATA[Et halsbånd, der udsender en højfrekvent lyd, kan være med til at skræmme ulve væk fra husdyr.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Mark blev skygget af privatdetektiver hyret af hans arbejdsplads]]></title>
+            <link>https://www.dr.dk/nyheder/indland/mark-blev-skygget-af-privatdetektiver-hyret-af-hans-arbejdsplads</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a434b644-16fb-44b3-88e4-3450aec891dd</guid>
+            <pubDate>Sat, 19 Dec 2026 08:12:01 GMT</pubDate>
+            <description><![CDATA[En bortvisningssag mellem en arbejdsgiver og medarbejder endte i retten. Blandt andet fordi der var brugt privatdetektiver.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Se før og efter: Udsatte som Flemming blev klippet gratis]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/se-foer-og-efter-udsatte-som-flemming-blev-klippet-gratis</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:4696bd4b-68c5-4947-b2e6-78ef1d32b214</guid>
+            <pubDate>Sat, 19 Dec 2026 07:42:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[De vil ikke lave LGBTQ+-håndbog om: 'Det er både vores faglige og menneskelige ståsted, der gør det svært']]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-vil-ikke-lave-lgbtq-haandbog-om-det-er-baade-vores-faglige-og-menneskelige-staasted-der-goer-det</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:cc2cb047-fa5d-4d2b-a6d9-38077572232d</guid>
+            <pubDate>Fri, 18 Dec 2026 13:22:00 GMT</pubDate>
+            <description><![CDATA[Håndbogen, som skal hjælpe sundhedspersonale i Region Syddanmark i deres møde med LGBTQ+-personer, har været omstridt. Det er nu op til regionsrådet at beslutte, hvad der skal ske med den.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kunstig intelligens opdager, når de ældre falder]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/kunstig-intelligens-opdager-naar-de-aeldre-falder</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:1cc927d8-44c8-4486-b25a-eb8275a80413</guid>
+            <pubDate>Thu, 17 Dec 2026 20:34:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[De fik 100 kroner hver og skulle få dem til at vokse. I dag blev det afsløret, hvor meget de har tjent]]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-fik-100-kroner-hver-og-skulle-faa-dem-til-vokse-i-dag-blev-det-afsloeret-hvor-meget-de-har-tjent</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4768cb27-6fa9-4cd9-aefb-2992ad3c0220</guid>
+            <pubDate>Thu, 17 Dec 2026 12:32:00 GMT</pubDate>
+            <description><![CDATA[Ifølge elevernes lærer Line Iversen Møller er det er vigtigt at have fokus på iværksætteri så tidligt som muligt. ]]></description>
+        </item>
+    </channel>
+</rss>

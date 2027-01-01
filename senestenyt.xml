@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Kort nyt | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Kort nyt</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:05:04 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/senestenyt" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Uheld spærrer strækning på motorvej mod Esbjerg - pas på, det er glat]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/uheld-spaerrer-straekning-paa-motorvej-mod-esbjerg</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5f724e5f-94f6-4326-882d-7b3c3c91226a</guid>
+            <pubDate>Fri, 01 Jan 2027 11:43:48 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ung pige i kritisk tilstand efter påkørsel i nat]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/ung-pige-i-kritisk-tilstand-efter-paakoersel-i-nat</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:79b0373f-7225-4bc6-b891-4c4e6554edcf</guid>
+            <pubDate>Fri, 01 Jan 2027 07:53:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Trump udpeger miljøchef til fungerende FN-ambassadør]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/trump-udpeger-miljoechef-til-fungerende-fn-ambassadoer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:53d85329-671a-4498-bc54-5f1865b72254</guid>
+            <pubDate>Thu, 31 Dec 2026 21:47:34 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Kvinde i 80'erne død i lejlighedsbrand i Risskov]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/kvinde-i-80-erne-doed-i-lejlighedsbrand-i-risskov</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:0c14a84b-2042-4229-a616-37b479cee49f</guid>
+            <pubDate>Thu, 31 Dec 2026 21:10:33 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Mette Frederiksen reagerer på 'krudtkrig' i Odense]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/mette-frederiksen-reagerer-paa-krudtkrig-i-odense</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e0f51dc6-f515-4ce2-b79d-6fca20daa30f</guid>
+            <pubDate>Thu, 31 Dec 2026 17:10:20 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Mindst 65 menes at være døde efter lavine i indisk landsby]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/mindst-65-menes-vaere-doede-efter-lavine-i-indisk-landsby</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:fba521a4-aba1-472f-a054-96dabdbb3e1d</guid>
+            <pubDate>Thu, 31 Dec 2026 16:09:56 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[USA forbyder salg af kinesiske biler]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/usa-forbyder-salg-af-kinesiske-biler</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1535fcbf-4d17-4851-92db-f1f6087497db</guid>
+            <pubDate>Thu, 31 Dec 2026 13:52:58 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Guccis moderselskab smed 157.000 luksustasker og sko ud på ét år]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/guccis-moderselskab-smed-157-000-luksustasker-og-sko-ud-paa-et-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:275c150f-1d52-438f-9372-1735ef18a6eb</guid>
+            <pubDate>Thu, 31 Dec 2026 13:31:27 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[870 krysantemumbomber beslaglagt]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/870-krysantemumbomber-beslaglagt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:25be3bfc-43ce-40a8-af8c-ddc93c291a91</guid>
+            <pubDate>Thu, 31 Dec 2026 11:14:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Omfattende brand: Flere biler udbrændt]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/omfattende-bilbrand-flere-biler-udbraendt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8b999d94-578a-4c7b-9b2f-dd7dc89cdf10</guid>
+            <pubDate>Thu, 31 Dec 2026 09:18:27 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Mindst 23 er dræbt i busulykke i Tyrkiet]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/mindst-23-er-draebt-i-busulykke-i-tyrkiet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:0cc9fe5e-51e0-4055-a306-f5a2d2ad7e83</guid>
+            <pubDate>Thu, 31 Dec 2026 06:00:39 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Politiet kommer med opfordring: Det er IKKE fyrværkeri]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/politiet-kommer-med-opfordring-det-er-ikke-fyrvaerkeri</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:089359d9-f27b-4a9d-b677-4bc1b8c5d0a1</guid>
+            <pubDate>Thu, 31 Dec 2026 05:17:46 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Putin og Xi ønsker hinanden godt nytår og vil styrke forholdet i 2027]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/putin-og-xi-oensker-hinanden-godt-nytaar-og-vil-styrke-forholdet-i-2027</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:efc256ab-1db3-4764-9fb2-f4b04d97e4ef</guid>
+            <pubDate>Thu, 31 Dec 2026 03:17:56 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Mindst 37 døde under ekstrem hedebølge med op til 55 grader i Argentina]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/mindst-37-doede-under-ekstrem-hedeboelge-med-op-til-55-grader-i-argentina</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:678c4e93-d492-40d8-872a-6041467f3ea5</guid>
+            <pubDate>Thu, 31 Dec 2026 00:56:59 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Techgiganter lider nederlag i kamp mod lov om børns brug af sociale medier]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/techgiganter-lider-nederlag-i-kamp-mod-lov-om-boerns-brug-af-sociale-medier</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:50b2a302-65a5-4158-8a09-356d31541c56</guid>
+            <pubDate>Wed, 30 Dec 2026 22:56:14 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Rødt kort kickstarter Liverpool-comeback, der ender i stor sejr]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13130018#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3d595427-f299-4122-938c-af07bdac3287</guid>
+            <pubDate>Wed, 30 Dec 2026 22:18:12 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Crystal Palace skuffer på hjemmebane]]></title>
+            <link>https://www.dr.dk/sporten/fodbold/seneste-og-vigtigste-nyt-om-fodbold?focusId=13129790#liveblog-embed</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a5dea44e-731d-46cc-b12a-341ff6cf401c</guid>
+            <pubDate>Wed, 30 Dec 2026 21:35:48 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Mindst 4.400 migranter er døde eller forsvundet til søs i år]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/mindst-4-400-migranter-er-doede-eller-forsvundet-til-soes-i-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2484b2d0-fcc4-4c9e-8d3c-cddf78bee16e</guid>
+            <pubDate>Wed, 30 Dec 2026 19:34:39 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Nu kører der igen tog mellem Varde og Nr. Nebel]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/faerdselsuheld-forstyrrer-togtrafikken-mellem-varde-og-nr-nebel</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:41d8aaf2-bf1f-4942-9ea4-b2c61d1efeab</guid>
+            <pubDate>Wed, 30 Dec 2026 18:12:12 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Magnus Carlsen vinder VM i lynskak for tiende gang]]></title>
+            <link>https://www.dr.dk/sporten/seneste-sport/magnus-carlsen-vinder-vm-i-lynskak-tiende-gang</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:72f8700f-f02b-4615-b9d7-e778124ea9f0</guid>
+            <pubDate>Wed, 30 Dec 2026 17:52:41 GMT</pubDate>
+        </item>
+    </channel>
+</rss>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Nordjylland | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Nordjylland</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:05:52 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/nord" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Store shows erstatter privat fyrværkeri flere steder i landet]]></title>
+            <link>https://www.dr.dk/nyheder/indland/store-shows-erstatter-privat-fyrvaerkeri-flere-steder-i-landet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:14e18999-fe2b-4c89-8806-ea9932248e00</guid>
+            <pubDate>Thu, 31 Dec 2026 11:32:00 GMT</pubDate>
+            <description><![CDATA[I flere byer samles der penge ind for at holde fælles fyrværkerishows. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Parkering er gratis - alligevel risikerer man bøder på nyt hospital]]></title>
+            <link>https://www.dr.dk/nyheder/indland/parkering-er-gratis-alligevel-risikerer-man-boeder-paa-nyt-hospital</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:75ca69eb-13b7-420f-88c4-9d7885b1fe73</guid>
+            <pubDate>Thu, 31 Dec 2026 09:38:00 GMT</pubDate>
+            <description><![CDATA[I efteråret besluttede Region Nordjylland at gøre parkering gratis for alle på det nye hospital i Aalborg.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Monica fik diabetes under graviditeten – nu minder et brev hende om at blive tjekket]]></title>
+            <link>https://www.dr.dk/nyheder/indland/monica-fik-saerlig-sygdom-under-graviditeten-nu-minder-et-brev-hende-om-blive-tjekket</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a332f277-a7ea-4a57-9bc1-489300d4374c</guid>
+            <pubDate>Thu, 31 Dec 2026 06:10:00 GMT</pubDate>
+            <description><![CDATA[Flere kvinder med tidligere graviditetsdiabetes får tjekket blodsukkeret efter besked i e-Boks.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Slut med røg og snus? Nyt forslag vil gøre dit nytårsforsæt overflødigt]]></title>
+            <link>https://www.dr.dk/nyheder/indland/slut-med-roeg-og-snus-nyt-forslag-vil-goere-dit-nytaarsforsaet-overfloedigt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b454cd64-7a89-402a-80ea-f47e6fb832ff</guid>
+            <pubDate>Wed, 30 Dec 2026 15:23:00 GMT</pubDate>
+            <description><![CDATA[Hvis det står til Kræftens Bekæmpelse, skal personer født i 2015 eller senere aldrig kunne købe tobak eller nikotinprodukter.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Silas tog snus i 15 år – få hans 5 gode råd til at stoppe]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/silas-tog-snus-i-15-aar-faa-hans-5-gode-raad-til-stoppe</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:c385c0f0-a290-4493-b306-a8732f4218ea</guid>
+            <pubDate>Wed, 30 Dec 2026 10:22:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Sengekabale på presset hospital: Patienter må ligge på andre afdelinger]]></title>
+            <link>https://www.dr.dk/nyheder/indland/sengekabale-paa-presset-hospital-patienter-maa-ligge-paa-andre-afdelinger</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a44b1408-dd31-4d61-b208-5aadcd8a73a3</guid>
+            <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+            <description><![CDATA[Der er for mange patienter til for få senge på Aalborg Universitetshospital. Overbelægningen er så stor, at patienter må rykke ind på andre afdelinger.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tristan og Kasper tager snus mange gange dagligt: 'Det bliver hårdt, hvis der går et par timer uden']]></title>
+            <link>https://www.dr.dk/nyheder/indland/tristan-og-kasper-tager-snus-mange-gange-dagligt-det-bliver-haardt-hvis-der-gaar-et-par-timer-uden</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:d6bea80a-5299-4c2f-a060-9ed8d4633ee2</guid>
+            <pubDate>Wed, 30 Dec 2026 07:05:00 GMT</pubDate>
+            <description><![CDATA[Unge kan tage nikotin næsten overalt, uden at forældre og lærere opdager det.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Andre går til håndbold - de går til hacking]]></title>
+            <link>https://www.dr.dk/nyheder/indland/andre-gaar-til-haandbold-de-gaar-til-hacking</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7c18e0d7-53d9-4eaa-9c55-d8bb6d4f0c37</guid>
+            <pubDate>Tue, 29 Dec 2026 19:47:00 GMT</pubDate>
+            <description><![CDATA[Hver tirsdag mødes cyberentusiaster for at hacke fiktive hjemmesider og lære at forsvare sig mod cyberangreb. Ifølge foreningens formand er interessen stigende.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Seks minutters udstrækning hver morgen har givet Charlotte livet tilbage]]></title>
+            <link>https://www.dr.dk/nyheder/indland/seks-minutters-udstraekning-hver-morgen-har-givet-charlotte-livet-tilbage</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ea6dcf19-e552-4b46-a309-deaa8b004164</guid>
+            <pubDate>Tue, 29 Dec 2026 09:02:00 GMT</pubDate>
+            <description><![CDATA[Et studie fra Aalborg Universitet viser, at daglige udstrækninger kan hjælpe folk med kroniske smerter. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Minimesterlære har givet Rasmus lyst til at gå i skole]]></title>
+            <link>https://www.dr.dk/nyheder/indland/minimesterlaere-har-givet-rasmus-lyst-til-gaa-i-skole</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9b85d9f8-90a5-4be8-bf62-7e35dcc1e988</guid>
+            <pubDate>Sun, 27 Dec 2026 08:22:00 GMT</pubDate>
+            <description><![CDATA[På flere skoler i Aalborg Kommune kan elever ned til 6. klasse arbejde i skoletiden. Målet er at kurere skoletræthed.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Skal dit barn i byen i aften? I julen er der færre til at passe på de fulde unge]]></title>
+            <link>https://www.dr.dk/nyheder/indland/skal-dit-barn-i-byen-i-aften-i-julen-er-der-faerre-til-passe-paa-de-fulde-unge</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c5d3c3ce-3c78-4ba6-9e87-cb24e6085528</guid>
+            <pubDate>Fri, 25 Dec 2026 16:20:00 GMT</pubDate>
+            <description><![CDATA[Den 25. december er en af årets største aftener i nattelivet. Men julen er samtidig den periode, hvor Natteravnene har færrest frivillige på gaden.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Her undgår man livsfarlige isflager, der flyver af lastbilen]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/her-undgaar-man-livsfarlige-isflager-der-flyver-af-lastbilen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:8b24d60e-bbd6-4f55-97d9-e247d8d0e903</guid>
+            <pubDate>Wed, 23 Dec 2026 10:15:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Beboere på plejehjem ramt af roskildesyge: Risikerer at holde jul uden deres pårørende]]></title>
+            <link>https://www.dr.dk/nyheder/indland/beboere-paa-plejehjem-ramt-af-roskildesyge-risikerer-holde-jul-uden-deres-paaroerende</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8c67f700-1e3c-43d1-a6ec-19f00619051d</guid>
+            <pubDate>Wed, 23 Dec 2026 09:46:12 GMT</pubDate>
+            <description><![CDATA[Siden midten af december har Læsø Plejehjem været ramt af roskildesyge blandt både beboere og personale. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Godt nyt til KOL-patienter: Hurtigere hjælp på vej]]></title>
+            <link>https://www.dr.dk/nyheder/indland/godt-nyt-til-kol-patienter-hurtigere-hjaelp-paa-vej</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:80b8aa28-bd40-4b93-ba24-1eeed38663ea</guid>
+            <pubDate>Tue, 22 Dec 2026 16:30:00 GMT</pubDate>
+            <description><![CDATA[Annette Kristensen kom først i behandling to år efter diagnosen og mener, det har givet hende et dårligere lungefunktion.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[13 fiskefartøjer udsat for hærværk: Politiet har anholdt mistænkt]]></title>
+            <link>https://www.dr.dk/nyheder/indland/13-fiskefartoejer-udsat-haervaerk-politiet-har-anholdt-mistaenkt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:54d9db4a-8519-4940-ab18-129e5b515330</guid>
+            <pubDate>Mon, 21 Dec 2026 17:05:58 GMT</pubDate>
+            <description><![CDATA[På få dage har en stribe fiskefartøjer været udsat for hærværk i fire danske havne. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[To nordjyske byer jubler midt i julehandlen: 'Vi har ikke længere flere ledige butikslokaler']]></title>
+            <link>https://www.dr.dk/nyheder/indland/nordjyske-byer-jubler-midt-i-julehandlen-vi-har-ikke-laengere-flere-ledige-butikslokaler</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c48f0da8-e603-4f74-b0c6-878460fcf141</guid>
+            <pubDate>Sun, 20 Dec 2026 13:36:00 GMT</pubDate>
+            <description><![CDATA[På fem år har Danmark mistet over 1.100 fysiske butikker, viser tal fra SMV Danmark, men i to nordjyske byer har de vendt udviklingen. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Picasso fik rekordmange af os på kunstmuseum – og der kommer mere af samme skuffe]]></title>
+            <link>https://www.dr.dk/nyheder/indland/picasso-fik-rekordmange-af-os-paa-kunstmuseum-og-der-kommer-mere-af-samme-skuffe</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1eda4f6c-68c4-4c29-972e-53da1664b05c</guid>
+            <pubDate>Thu, 17 Dec 2026 14:19:00 GMT</pubDate>
+            <description><![CDATA[I Aalborg har museet Kunsten haft det højeste antal besøgende nogensinde.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Pind eller pis? Ved drengene, hvordan klamydia testes?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/pind-eller-pis-ved-drengene-hvordan-klamydia-testes</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:b2a5d356-6673-4e92-bc67-29fd3d435369</guid>
+            <pubDate>Wed, 16 Dec 2026 20:32:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Efterskole samler triste elever op med ny idé]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/efterskole-samler-triste-elever-op-med-ny-ide</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:12225b78-d234-41b3-9f2f-668d8c28307a</guid>
+            <pubDate>Wed, 16 Dec 2026 05:20:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Strudsefugl fanget efter flere dage på fri fod – men ingen vil kendes ved den]]></title>
+            <link>https://www.dr.dk/nyheder/indland/strudsefugl-fanget-efter-flere-dage-paa-fri-fod-men-ingen-vil-kendes-ved-den</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e0728df9-42a3-4bb9-bb38-c4adb77c47c8</guid>
+            <pubDate>Tue, 15 Dec 2026 17:45:15 GMT</pubDate>
+            <description><![CDATA[En nandu har de seneste dage løbet vildfaren rundt i Nordjylland. Ingen ved indtil videre, hvor den kommer fra.]]></description>
+        </item>
+    </channel>
+</rss>

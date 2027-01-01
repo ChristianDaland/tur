@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Fyn | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Fyn</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:04:40 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/fyn" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Ung pige i kritisk tilstand efter påkørsel i nat]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/ung-pige-i-kritisk-tilstand-efter-paakoersel-i-nat</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:79b0373f-7225-4bc6-b891-4c4e6554edcf</guid>
+            <pubDate>Fri, 01 Jan 2027 07:53:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Flere hundrede tog del i voldsom 'krudtkrig' i nat – otte personer anholdt]]></title>
+            <link>https://www.dr.dk/nyheder/indland/flere-hundrede-tog-del-i-voldsom-krudtkrig-i-nat-otte-personer-anholdt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:346751c9-2b71-4f6f-bbee-569bfa1ab796</guid>
+            <pubDate>Thu, 31 Dec 2026 06:23:29 GMT</pubDate>
+            <description><![CDATA[Politiet blev også truet med bomberør.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[For tredje aften i træk skyder unge med fyrværkeri efter hinanden: Fem anholdt efter ’krudtkrig’]]></title>
+            <link>https://www.dr.dk/nyheder/indland/tredje-aften-i-traek-skyder-unge-med-fyrvaerkeri-efter-hinanden-fem-anholdt-efter-krudtkrig</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5d07c708-e6df-4588-b503-760fbc366824</guid>
+            <pubDate>Wed, 30 Dec 2026 06:44:49 GMT</pubDate>
+            <description><![CDATA[Tre af de unge er blevet løsladt, mens to stadig er i politiets varetægt.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[17-årig varetægtsfængslet efter 'krudtkrig']]></title>
+            <link>https://www.dr.dk/nyheder/indland/17-aarig-varetaegtsfaengslet-efter-krudtkrig</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2829b301-e852-4887-a627-bd01a1359c42</guid>
+            <pubDate>Tue, 29 Dec 2026 13:26:44 GMT</pubDate>
+            <description><![CDATA[Omkring 100 unge var samlet i Odense i aftes for at skyde fyrværkeri efter hinanden, forklarede han under grundlovsforhør.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[17-årig anholdt efter at have skudt efter politiet med bomberør]]></title>
+            <link>https://www.dr.dk/nyheder/indland/17-aarig-anholdt-efter-have-skudt-efter-politiet-med-bomberoer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5644eeab-7ccb-4864-8331-21bc4da63a52</guid>
+            <pubDate>Tue, 29 Dec 2026 05:56:49 GMT</pubDate>
+            <description><![CDATA[Vagtchefen er glad for, at ingen af betjente blev ramt af skuddene, men kalder sagen "meget alvorlig".]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kold vinter presser 'fiskernes store fjende']]></title>
+            <link>https://www.dr.dk/nyheder/indland/kold-vinter-presser-fiskernes-store-fjende</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7b27a953-b6e5-492a-9fd4-4f268ba3a9a6</guid>
+            <pubDate>Sun, 27 Dec 2026 15:16:00 GMT</pubDate>
+            <description><![CDATA[Bestanden af ynglende skarver er på det laveste niveau, man har set siden 2010. Forskere mener, at den kolde og blæsende vinter i 2026 er den primære årsag. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Færge aflyser alle afgange de næste tre dage]]></title>
+            <link>https://www.dr.dk/nyheder/indland/faerge-aflyser-alle-afgange-de-naeste-tre-dage</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c5735efb-c3af-4ab7-babc-4d5ba54b5009</guid>
+            <pubDate>Sat, 26 Dec 2026 08:15:19 GMT</pubDate>
+            <description><![CDATA[Aflysningerne skyldes tekniske problemer.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[AI i sagsbehandlingen: Nu kræver borgere en uvildig undersøgelse]]></title>
+            <link>https://www.dr.dk/nyheder/indland/ai-i-sagsbehandlingen-nu-kraever-borgere-en-uvildig-undersoegelse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ecddb101-3864-47e5-8f02-0dff32528670</guid>
+            <pubDate>Wed, 23 Dec 2026 16:04:00 GMT</pubDate>
+            <description><![CDATA[Borgergruppen 'Svigtet i Nyborg' efterlyser en ekstern kulegravning af Nyborg Kommunes brug af kunstig intelligens i sagsbehandlingen. Flere byrådspolitikere bakker op om kravet.   
+
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Unge mænd stoppet med 73 kilo nytårskrudt i bilen]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/unge-maend-stoppet-med-73-kilo-nytaarskrudt-i-bilen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:723aaf7b-badd-4579-b54c-16e5ad55ea23</guid>
+            <pubDate>Wed, 23 Dec 2026 15:28:27 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Fynsk AI-sag: Politikere kræver forklaring efter brev-bommert]]></title>
+            <link>https://www.dr.dk/nyheder/indland/fynsk-ai-sag-politikere-kraever-forklaring-efter-brev-bommert</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:96fdf2e4-a6e8-4f47-919d-738bd95a27c7</guid>
+            <pubDate>Tue, 22 Dec 2026 13:21:00 GMT</pubDate>
+            <description><![CDATA[Nyborg Kommune påstod, at der var sagt undskyld til 39 borgere for fejlagtig brug af kunstig intelligens. Men det passede ikke. Nu vil flere medlemmer af byrådet have en forklaring. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Skal du læse for dine børn i julen? Her er fem tips til en dejlig oplevelse]]></title>
+            <link>https://www.dr.dk/nyheder/indland/skal-du-laese-dine-boern-i-julen-her-er-fem-tips-til-en-dejlig-oplevelse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:af1f8f93-98ac-40f8-9014-ce562fe37cd0</guid>
+            <pubDate>Tue, 22 Dec 2026 12:10:00 GMT</pubDate>
+            <description><![CDATA[120.000 børnebøger bliver i  december delt ud i dagtilbud i hele landet. De er en del af projekt "Bogfrø - de små læser".]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Joy har ikke modtaget en personlig undskyldning, selvom kommunen har undskyldt offentligt: 'Det er hul i hovedet']]></title>
+            <link>https://www.dr.dk/nyheder/indland/joy-har-ikke-modtaget-en-personlig-undskyldning-selvom-kommunen-har-undskyldt-offentligt-det-er-hul</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2fba8c23-a419-485a-ab79-c84aa9827b80</guid>
+            <pubDate>Mon, 21 Dec 2026 20:47:00 GMT</pubDate>
+            <description><![CDATA[Nyborg Kommune skriver i en pressemeddelse, at den undskylder for brug af AI i sagsbehandling, men i kommunens brev til borger, stod der ikke undskyld.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kommune undskylder til 39 borgere efter brug af AI i strid med egne regler]]></title>
+            <link>https://www.dr.dk/nyheder/indland/kommune-undskylder-til-39-borgere-efter-brug-af-ai-i-strid-med-egne-regler</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ed7edc98-8af3-48f1-a52a-0ef7db18b13a</guid>
+            <pubDate>Mon, 21 Dec 2026 16:01:24 GMT</pubDate>
+            <description><![CDATA[Nyborg Kommune har i flere tilfælde brugt AI-programmet Copilot i borgernes sagsbehandling.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kommune skal spare massivt - men vil fyre millioner af på fodboldfestival]]></title>
+            <link>https://www.dr.dk/nyheder/indland/kommune-skal-spare-massivt-men-vil-fyre-millioner-af-paa-fodboldfestival</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:bffcb778-d9d9-44a0-8ebc-d84c640ee26d</guid>
+            <pubDate>Mon, 21 Dec 2026 09:17:00 GMT</pubDate>
+            <description><![CDATA[Nyborg Kommune, som i år og næste år sparer over 100 millioner kroner på velfærd, vil samtidig afsætte to millioner kroner til en fodboldfestival. Beslutningen deler både byrådet og borgerne. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Politi: Personpåkørsel på banegård skyldtes ulykke]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/politi-personpaakoersel-paa-banegaard-skyldtes-ulykke</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:76b3a88e-cc20-42a2-ae2b-3ae92be52714</guid>
+            <pubDate>Mon, 21 Dec 2026 05:56:41 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ny tælling overrasker: 663 sommerfugle-arter fundet i fynsk skov]]></title>
+            <link>https://www.dr.dk/nyheder/indland/ny-taelling-overrasker-663-sommerfugle-arter-fundet-i-fynsk-skov</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8048df42-3166-4cad-b682-274fd42dc224</guid>
+            <pubDate>Sun, 20 Dec 2026 20:44:00 GMT</pubDate>
+            <description><![CDATA[Et større antal og flere sjældne arter af sommerfugle er registreret. Formålet er at vise naturgenopretning gavner dyre- og planteliv.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Når strømmen går, holder børnehaven åbent med varmt tøj og alternativt toilet]]></title>
+            <link>https://www.dr.dk/nyheder/indland/naar-stroemmen-gaar-holder-boernehaven-aabent-med-varmt-toej-og-alternativt-toilet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7b4e5907-42a4-4026-88c8-64168b430e93</guid>
+            <pubDate>Fri, 18 Dec 2026 13:03:00 GMT</pubDate>
+            <description><![CDATA[Forældre i Middelfart har fået besked på Aula om, at hvis krisen rammer, så har de en plan klar.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Lille stationsby drømmer om at tage en tur med S-toget]]></title>
+            <link>https://www.dr.dk/nyheder/indland/lille-stationsby-droemmer-om-tage-en-tur-med-s-toget</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3b1a669e-4764-4cce-9ca3-1da6e7301750</guid>
+            <pubDate>Wed, 16 Dec 2026 16:45:11 GMT</pubDate>
+            <description><![CDATA[Planerne om en fynsk udgave af S-toget kører efter planen uden om Ullerslev. Men det vil politikerne i Nyborg nu lave om på. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[73.000 tons sten skal skabe mere liv]]></title>
+            <link>https://www.dr.dk/nyheder/indland/73-000-tons-sten-skal-skabe-mere-liv</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f9986b3a-8097-45bb-8746-6d233900547a</guid>
+            <pubDate>Wed, 16 Dec 2026 05:32:00 GMT</pubDate>
+            <description><![CDATA[I dag begynder en af de største genetableringer af stenrev. Bunkevis af sten skal skabe fundament for bedre liv under overfladen. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Sjælden fugl fra Sibirien invaderer Danmark: 13-årige Asmus kom helt tæt på]]></title>
+            <link>https://www.dr.dk/nyheder/indland/sjaelden-fugl-fra-sibirien-invaderer-danmark-13-aarige-asmus-kom-helt-taet-paa</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:208e3dda-daea-4b1f-bfd9-a10452ad52da</guid>
+            <pubDate>Tue, 15 Dec 2026 20:24:00 GMT</pubDate>
+            <description><![CDATA[Asmus Holt er vild med at fotografere fugle. Vi tog med, da han jagtede et skud af en art fra Sibirien, som lige nu er på en sjælden visit.]]></description>
+        </item>
+    </channel>
+</rss>

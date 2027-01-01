@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Musik | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Musik</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:17 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/musik" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Birthe Kjær hylder manden bag smølferne]]></title>
+            <link>https://www.dr.dk/musik/reels/birthe-kjaer-hylder-manden-bag-smoelferne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:0a412339-d4c0-4b19-ac17-61bed50fcd88</guid>
+            <pubDate>Sat, 26 Dec 2026 06:15:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Amerikanske medier fremhæver dansk duet fra DR's Store Juleshow]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/amerikanske-medier-fremhaever-dansk-duet-fra-dr-s-store-juleshow</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:6bb7abfd-b346-4527-9f24-d88cde5031f9</guid>
+            <pubDate>Wed, 16 Dec 2026 10:03:36 GMT</pubDate>
+            <description><![CDATA[Det er ikke første gang, at Elias Rønnefelt er på mediernes radar, men det er første gang for DR's juleshow.  ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Her spiller verdensstjernerne for 90 gæster i en privat stue]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/der-er-gratis-billetter-til-90-heldige-naar-verdensstjerner-spiller-hjemme-i-birgits-stue</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9855ad2e-3c02-43dd-8f64-dd44181f06f3</guid>
+            <pubDate>Sun, 13 Dec 2026 20:09:13 GMT</pubDate>
+            <description><![CDATA[Brodie Sessions insisterer på at være en modkultur til tidens gigant-koncerter.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Musik-forbund kritiserer DR: Hvorfor er AI ikke forbudt til Melodi Grand Prix?]]></title>
+            <link>https://www.dr.dk/musik/musik-forbund-kritiserer-dr-hvorfor-er-ai-ikke-forbudt-til-melodi-grand-prix</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:899fab6e-3aa8-4490-a21e-06de6331b0ed</guid>
+            <pubDate>Fri, 11 Dec 2026 07:21:00 GMT</pubDate>
+            <description><![CDATA[Så længe nummeret fremstår menneskeskabt, er AI tilladt i musikken til Melodi Grand Prix. Musiker-organisationer kritiserer DR, som kalder sagen "blæst ud af proportioner".]]></description>
+        </item>
+        <item>
+            <title><![CDATA['Der flød mavesyre ud, hvor det ikke skulle være']]></title>
+            <link>https://www.dr.dk/musik/der-floed-mavesyre-ud-hvor-det-ikke-skulle-vaere</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e840171a-3915-4124-80c6-ad77b5904a5a</guid>
+            <pubDate>Sun, 06 Dec 2026 20:27:00 GMT</pubDate>
+            <description><![CDATA[Den danske metalstjerne Jacob Bredahl fortæller om nogle hårde år i sit liv, hvor han var ved at dø, og hvordan han har rejst sig igen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Milliarder har hørt Bastians musik, men du kender ham ikke: 'Det er sjovere at være bag kulisserne']]></title>
+            <link>https://www.dr.dk/nyheder/kultur/milliarder-har-hoert-bastians-musik-men-du-kender-ham-ikke-det-er-sjovere-vaere-bag-kulisserne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9e64be5d-5b2a-44a3-b0e6-e4f31936184a</guid>
+            <pubDate>Sat, 05 Dec 2026 20:07:00 GMT</pubDate>
+            <description><![CDATA[Bastian Langebæk kan vinde tre Grammy-priser næste år. Selv nyder han et liv langt væk fra rampelyset.  ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Guldimund kalder sit kæmpehit med Saveus for en 'hyldest og en horror story']]></title>
+            <link>https://www.dr.dk/nyheder/kultur/guldimund-kalder-sit-kaempehit-med-saveus-en-hyldest-og-en-horror-story</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:026a3b42-62ce-41fe-8ce1-cdfa57bbd160</guid>
+            <pubDate>Sat, 05 Dec 2026 11:20:00 GMT</pubDate>
+            <description><![CDATA[Danskernes mest streamede sang, 'Vil du noget?', handler ikke kun om nostalgi, fortæller Guldimund.  ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[’Som boblerne fra en champagneflaske’: Dansk album kåret til et af årets bedste i internationale medier]]></title>
+            <link>https://www.dr.dk/musik/som-boblerne-fra-en-champagneflaske-dansk-album-kaaret-til-et-af-aarets-bedste-i-internationale</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:35855a45-4b52-4baf-b40e-da780039aca8</guid>
+            <pubDate>Thu, 03 Dec 2026 13:30:00 GMT</pubDate>
+            <description><![CDATA[Både en dansk sanger og et band er med helt i toppen over årets albums hos toneangivende medier.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[5 ting der gør en julesang dårlig: 'Det fungerer ikke']]></title>
+            <link>https://www.dr.dk/musik/hjerneforsker-paapeger-5-ting-der-kan-faa-en-julesang-til-floppe</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:19d93e69-5f4a-4a8e-8ee5-ba6ca5864245</guid>
+            <pubDate>Tue, 01 Dec 2026 19:30:00 GMT</pubDate>
+            <description><![CDATA[De samme ting er ofte på spil i dårlige julesange ifølge hjerneforsker og komponist Peter Vuust.]]></description>
+        </item>
+        <item>
+            <title><![CDATA['Fuldstændig gigantisk booking': Musikekspert begejstret over nyt Roskilde-navn]]></title>
+            <link>https://www.dr.dk/musik/festival/fuldstaendig-gigantisk-booking-musikekspert-begejstret-over-nyt-roskilde-navn</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:aac0ac1c-8897-46ad-b001-a7a5a9e04ae8</guid>
+            <pubDate>Thu, 19 Nov 2026 12:29:00 GMT</pubDate>
+            <description><![CDATA[Roskilde Festival har offentliggjort Billie Eilish som hovednavn.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[I sommer spillede de for 60.000 på Roskilde - nu får dansk band deres egen musical]]></title>
+            <link>https://www.dr.dk/musik/nu-skal-tv-2-s-stoerste-sange-forvandles-til-en-musical</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:29a11104-df44-4fd1-9ab5-b7abff3ce419</guid>
+            <pubDate>Thu, 19 Nov 2026 06:00:00 GMT</pubDate>
+            <description><![CDATA[Nogle af de største sange fra det danske band TV-2 bliver næste år flettet ind i en musical i Fredericia, Aarhus og København.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Duet med Bono blev Dolly Partons sidste indspilning – nu er sangen udkommet]]></title>
+            <link>https://www.dr.dk/musik/duet-med-bono-blev-dolly-partons-sidste-indspilning-nu-er-sangen-udkommet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c3065252-9994-4764-9d47-7de691a1a050</guid>
+            <pubDate>Fri, 13 Nov 2026 18:46:00 GMT</pubDate>
+            <description><![CDATA[Dolly Parton rejste sig fra sygesengen for at indspille sang med U2. Nu er sangen 'Torn' udkommet.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Copenhell om kontroversiel booking: 'Det er noget, der giver meget stof til eftertanke']]></title>
+            <link>https://www.dr.dk/musik/festival/copenhell-om-kontroversiel-booking-det-er-noget-der-giver-meget-stof-til-eftertanke</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7425a435-9a1f-41fd-8df8-deea7c4236a1</guid>
+            <pubDate>Thu, 12 Nov 2026 19:45:00 GMT</pubDate>
+            <description><![CDATA[Copenhell siger i et skriftligt svar til P1-programmet 'K-Live', at de ikke før har oplevet, at en booking af kunstner har skabt så store problemer. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Fem (helvedes) hårde hits til nybegynderen i dansk metalmusik]]></title>
+            <link>https://www.dr.dk/nyheder/indland/fem-helvedes-haarde-hits-til-nybegynderen-i-dansk-metalmusik</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:caf74564-313a-4dc3-8de5-34f08ab9a1fb</guid>
+            <pubDate>Fri, 23 Oct 2026 12:22:00 GMT</pubDate>
+            <description><![CDATA[Find vejen til dansk metal med hjælp fra Sort Søndag. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Du kan se det på gader og stræder - hård musikgenre er i sin guldalder]]></title>
+            <link>https://www.dr.dk/nyheder/indland/du-kan-se-det-paa-gader-og-straeder-haard-musikgenre-er-i-sin-guldalder</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:bb7aacc9-e538-4d80-aef0-e7c2deb5daa0</guid>
+            <pubDate>Fri, 23 Oct 2026 08:53:00 GMT</pubDate>
+            <description><![CDATA[En hård verden får os til at samle os om hård musik, lyder det fra flere steder. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Bob Dylans koncert i Horsens får blandet modtagelse]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/bob-dylans-koncert-i-horsens-faar-blandet-modtagelse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:23c5be6c-927c-49a7-9d23-c943e9f45e10</guid>
+            <pubDate>Thu, 22 Oct 2026 07:27:46 GMT</pubDate>
+            <description><![CDATA[Knap 4000 fans fyldte Forum Horsens onsdag, men anmelderne er uenige om Bob Dylans præstation.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Roskilde Festival afslører de første navne: Kunstnere må gerne mene noget]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/roskilde-festival-efter-debat-om-politiske-ytringer-kunstnere-maa-mene-hvad-de-vil</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a377a6a7-4728-4303-8530-dba31439760a</guid>
+            <pubDate>Wed, 30 Sep 2026 09:10:00 GMT</pubDate>
+            <description><![CDATA[Engagement i samfundet er en del af festivallens rødder, siger musikchef.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Roskilde festival afslører 18 kunstnere – musikekspert peger på et absolut hovednavn]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/roskilde-festival-afsloerer-18-kunstnere-musikekspert-peger-paa-et-absolut-hovednavn</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:310563df-7015-4967-802e-86ae0f891ab1</guid>
+            <pubDate>Wed, 30 Sep 2026 08:00:00 GMT</pubDate>
+            <description><![CDATA[Roskilde festival blev i 2026 kritiseret for at mangle "stjernefaktor". Men næste års program har allerede et hovednavn, mener musikjournalist. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Taylor Swift overgår Beyoncé og slår rekorden for flest VMA-priser]]></title>
+            <link>https://www.dr.dk/nyheder/udland/taylor-swift-overgaar-beyonce-og-slaar-rekorden-flest-vma-priser</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:63338733-4476-4a34-87bd-e7b42e0b440a</guid>
+            <pubDate>Mon, 28 Sep 2026 03:53:36 GMT</pubDate>
+            <description><![CDATA[Taylor Swift modtager prisen for årets musikvideo ved MTV's Video Music Awards for 'The Fate of Ophelia'.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Gaffas talentliste 'taler direkte ind i et strukturelt problem': Det ser anderledes ud i deres norske afdeling]]></title>
+            <link>https://www.dr.dk/musik/gaffas-talentliste-taler-direkte-ind-i-et-strukturelt-problem-det-ser-anderledes-ud-i-deres-norske</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c0b9a29c-118d-491f-a7cc-729787531d41</guid>
+            <pubDate>Wed, 09 Sep 2026 17:33:00 GMT</pubDate>
+            <description><![CDATA[Mens danske Gaffa møder kritik for en øvre aldersgrænse på sin talentliste, har magasinets redaktion i Norge valgt en anden model.]]></description>
+        </item>
+    </channel>
+</rss>

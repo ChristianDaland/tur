@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Trekantområdet | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Trekantområdet</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:20 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/trekanten" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Nytårsfesten skulle gerne blive til fem nye venskaber]]></title>
+            <link>https://www.dr.dk/nyheder/indland/nytaarsfesten-skulle-gerne-blive-til-fem-nye-venskaber</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:d0538867-8ad3-4203-baca-5150d9411c5c</guid>
+            <pubDate>Thu, 31 Dec 2026 14:22:00 GMT</pubDate>
+            <description><![CDATA[Hvis alle de interesserede på Facebook dukker op, så kunne der blive en mindre byfest i aften hos Pascal og Natascha Vestergaard.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Brandvæsen har travlt med kontrol af fyrværkeri]]></title>
+            <link>https://www.dr.dk/nyheder/indland/brandvaesen-har-travlt-med-kontrol-af-fyrvaerkeri</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4d03e2f2-16f8-4024-bcb7-4ccdee0a88d2</guid>
+            <pubDate>Wed, 30 Dec 2026 12:27:28 GMT</pubDate>
+            <description><![CDATA[Det halter især med afspærringer og egenkontrol.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[’Forventer man, at vi holder åbent?’: Apotekerne mangler plan for, hvad de skal gøre i en krise]]></title>
+            <link>https://www.dr.dk/nyheder/indland/forventer-man-vi-holder-aabent-apotekerne-mangler-plan-hvad-de-skal-goere-i-en-krise</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:80d1e3bc-6563-4360-a92f-ed9a337a5037</guid>
+            <pubDate>Fri, 25 Dec 2026 06:15:00 GMT</pubDate>
+            <description><![CDATA[I sidste ende er det borgernes helbred, der er på spil, lyder det fra Danmarks Apotekerforening. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Er julemiddagen ved at få dig til at koge over? Flere bestiller den færdig udefra]]></title>
+            <link>https://www.dr.dk/nyheder/indland/er-julemiddagen-ved-faa-dig-til-koge-over-flere-bestiller-den-faerdig-udefra</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a160518d-dbc0-4b34-bedd-9a331dd0eadd</guid>
+            <pubDate>Thu, 24 Dec 2026 07:45:00 GMT</pubDate>
+            <description><![CDATA[Flere springer årets store madlavningsdag over og lader et cateringfirma stå for det hårde arbejde]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Julegudstjeneste allerede i dag kan være en god løsning for skilsmissefamilier]]></title>
+            <link>https://www.dr.dk/nyheder/indland/julegudstjeneste-allerede-i-dag-kan-vaere-en-god-loesning-skilsmissefamilier</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b8f1ced1-bab9-4175-b072-69005fb18374</guid>
+            <pubDate>Wed, 23 Dec 2026 18:33:00 GMT</pubDate>
+            <description><![CDATA[I dag åbner kirken døren for børn, der holder jul flere gange.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[De bor oven på en gammel losseplads - nu vil de have tre millioner af kommunen]]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-bor-oven-paa-en-gammel-losseplads-nu-vil-de-have-tre-millioner-af-kommunen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b004c30f-0e0d-49ea-951a-f4ed8ec6871d</guid>
+            <pubDate>Wed, 23 Dec 2026 17:22:00 GMT</pubDate>
+            <description><![CDATA[Fem husejere går nu rettens vej for at få erstatning af kommune.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Her er de varer i supermarkedet, der er steget mest i pris siden 2021]]></title>
+            <link>https://www.dr.dk/nyheder/indland/her-er-de-varer-i-supermarkedet-der-er-steget-mest-i-pris-siden-2021</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a02f3706-7da5-4682-84f1-13813bede22f</guid>
+            <pubDate>Sun, 20 Dec 2026 17:10:00 GMT</pubDate>
+            <description><![CDATA[Synes du, det er dyrt at handle til jul? Så har du ret. Her er de fire fødevarer, der er steget mest.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Per får mindre julemad for pengene: 'Den vogn bliver mindre og mindre']]></title>
+            <link>https://www.dr.dk/nyheder/indland/per-faar-mindre-julemad-pengene-den-vogn-bliver-mindre-og-mindre</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ae48fd10-fb48-43c2-96ca-5c4789611f40</guid>
+            <pubDate>Sun, 20 Dec 2026 08:12:00 GMT</pubDate>
+            <description><![CDATA[En beregning fra AL Sydbank viser, at julemiddagen er blevet 20 procent dyrere siden 2021.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Rosa tog til læge for at få B12 – hun endte til brætspil med andre ensomme]]></title>
+            <link>https://www.dr.dk/nyheder/indland/rosa-tog-til-laege-faa-b12-hun-endte-til-braetspil-med-andre-ensomme</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:67be0a6c-a10c-4622-a448-8f1ecad4a16e</guid>
+            <pubDate>Sat, 19 Dec 2026 10:46:00 GMT</pubDate>
+            <description><![CDATA[Hun gik til lægen med et spørgsmål til B12-vitamin, men det endte med en henvisning til et socialt fællesskab. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Forskningschef er begejstret: Vil have ny 'recept' mod ensomhed ud til hele landet]]></title>
+            <link>https://www.dr.dk/nyheder/indland/forskningschef-er-begejstret-vil-have-ny-recept-mod-ensomhed-ud-til-hele-landet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:ee4d28d3-503b-4d84-a0fc-383b5686d2d9</guid>
+            <pubDate>Sat, 19 Dec 2026 05:58:00 GMT</pubDate>
+            <description><![CDATA[Ensomhed kan ikke behandles med medicin. Derfor har praktiserende læger i Vejle Kommune nu fået endnu et redskab i værktøjskassen, og det bør bredes ud til hele landet, mener forskningschef. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Fanget i 10 meters højde - fire måneder efter genåbner forlystelse]]></title>
+            <link>https://www.dr.dk/nyheder/indland/fanget-i-10-meters-hoejde-fire-maaneder-efter-genaabner-forlystelse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c55dab5c-6b9e-4a5e-bd92-d9c1ffff11d7</guid>
+            <pubDate>Fri, 18 Dec 2026 16:21:00 GMT</pubDate>
+            <description><![CDATA[Fredag formiddag genåbnede Legoland forlystelsen Minifigure Speedway, der lukkede d. 5. august, fordi den gik i stå med 20 gæster ombord.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[De vil ikke lave LGBTQ+-håndbog om: 'Det er både vores faglige og menneskelige ståsted, der gør det svært']]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-vil-ikke-lave-lgbtq-haandbog-om-det-er-baade-vores-faglige-og-menneskelige-staasted-der-goer-det</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:cc2cb047-fa5d-4d2b-a6d9-38077572232d</guid>
+            <pubDate>Fri, 18 Dec 2026 13:22:00 GMT</pubDate>
+            <description><![CDATA[Håndbogen, som skal hjælpe sundhedspersonale i Region Syddanmark i deres møde med LGBTQ+-personer, har været omstridt. Det er nu op til regionsrådet at beslutte, hvad der skal ske med den.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dorthe mistede sin datter for tre år siden: Nu åbner hun kirken for andre med sorg]]></title>
+            <link>https://www.dr.dk/nyheder/indland/dorthe-mistede-sin-datter-tre-aar-siden-nu-aabner-hun-kirken-andre-med-sorg</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a1844edf-dde9-4ea4-be9b-7e5a3f6e91f1</guid>
+            <pubDate>Thu, 17 Dec 2026 18:36:00 GMT</pubDate>
+            <description><![CDATA[I Vor Frelsers Kirke i Vejle er der i dag en julesorgsgudtjeneste. Noget sognepræst Dorthe Rask Jensen selv har taget initiativ til, fordi hun selv bærer på en sorg.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Laura mangler en hånd og er pirat: 'Jeg ligner meget én']]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/laura-mangler-en-haand-og-er-pirat-jeg-ligner-meget-en</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:20a9abf2-28ab-44fb-ab62-1c1d6e1b1e1e</guid>
+            <pubDate>Thu, 17 Dec 2026 05:20:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[De har 19 forskellige nationaliteter ansat: Plejecenter har holdt julebootcamps]]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-har-19-forskellige-nationaliteter-ansat-plejecenter-har-holdt-julebootcamps</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c5440a20-bfc8-4442-9296-976e09322413</guid>
+            <pubDate>Sun, 13 Dec 2026 16:29:00 GMT</pubDate>
+            <description><![CDATA[Plejecenter har holdt træningslejr, så ansatte fra andre lande får styr på dansk jul]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Karens læge kaldte hendes arbejdsevne for 'ikke eksisterende' - kommunen mener, hun kan arbejde fuld tid]]></title>
+            <link>https://www.dr.dk/nyheder/indland/karens-laege-kaldte-hendes-arbejdsevne-ikke-eksisterende-kommunen-mener-hun-kan-arbejde-fuld-tid</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4a136e78-0ae4-43c9-80a5-d7933b031971</guid>
+            <pubDate>Sun, 13 Dec 2026 10:21:00 GMT</pubDate>
+            <description><![CDATA[Karen Banke mistede i maj sin fleksjobydelse, da kommunen vurderer, at hun laver frivilligt arbejde, der næsten svarer til et fuldtidsjob.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Pædagoger og forældre demonstrerer mod utrygge afleveringer]]></title>
+            <link>https://www.dr.dk/nyheder/regionale/trekanten/paedagoger-og-foraeldre-demonstrerer-mod-utrygge-afleveringer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4a1952c8-99ad-49fb-85ba-b9a9757fcced</guid>
+            <pubDate>Tue, 08 Dec 2026 06:28:00 GMT</pubDate>
+            <description><![CDATA[Forældre og pædagoger samles landet over for blandt andet at råbe op om forholdene i landets daginstitutioner, og det hele starter foran Christiansborg. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Nu tælles der ned til Grand Prix-festen i Kolding]]></title>
+            <link>https://www.dr.dk/nyheder/indland/nu-taelles-der-ned-til-grand-prix-festen-i-kolding</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b3787001-7c38-406d-8989-90ad8201c49f</guid>
+            <pubDate>Sun, 06 Dec 2026 12:30:00 GMT</pubDate>
+            <description><![CDATA[Mens vi venter kommer de næste uger til at stå i Grand Prixets tegn i Kolding.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Manden bag enormt Space Center-projekt håber at være klar i 2029]]></title>
+            <link>https://www.dr.dk/nyheder/indland/manden-bag-enormt-space-center-projekt-haaber-vaere-klar-i-2029</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2fd972a4-d27d-424c-b679-e1c4d73cebb0</guid>
+            <pubDate>Sat, 05 Dec 2026 12:10:00 GMT</pubDate>
+            <description><![CDATA[Måske kan Billund snart prale af en rumfartsattraktion hvis lige kun findes i USA.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Direktør kaldte det uansvarligt: Nu har han sat gang i byggeri af kæmpe shoppingområde]]></title>
+            <link>https://www.dr.dk/nyheder/indland/direktoer-kaldte-det-uansvarligt-nu-har-han-sat-gang-i-byggeri-af-kaempe-shoppingomraade</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8d80ee14-be5b-41de-abeb-deb722f66f24</guid>
+            <pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate>
+            <description><![CDATA[Coop har klaget til Planklagenævnet over et kommende butikscenter i Grindsted, og sagen er endnu ikke afgjort. ]]></description>
+        </item>
+    </channel>
+</rss>

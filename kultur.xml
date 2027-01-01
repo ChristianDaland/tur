@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Kultur | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Kultur</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:04:41 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/kultur" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA['Denne suppe føles som et kram dagen efter nytår']]></title>
+            <link>https://www.dr.dk/nyheder/kultur/anbefalinger/denne-suppe-foeles-som-et-kram-dagen-efter-nytaar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:70e43552-7479-4495-8529-b84ad4fdf8d7</guid>
+            <pubDate>Fri, 01 Jan 2027 08:31:00 GMT</pubDate>
+            <description><![CDATA[Frederikke Legaard forstår ikke 2026's hype om Dubai-chokolade. Til gengæld glæder hun sig "psykopat meget" til sin første rejse til Japan og til at opleve landets madkultur.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hørte du det? Tre nye sange blev sunget af DR Pigekoret]]></title>
+            <link>https://www.dr.dk/det-bedste-fra-dr/reels/hoerte-du-det-tre-nye-sange-blev-sunget-af-dr-pigekoret</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:10759412-16c7-42e4-b227-ee2c732085dc</guid>
+            <pubDate>Fri, 01 Jan 2027 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Anders Hemmingsen og hans følgere har fået nok. Her er det, de vil efterlade i 2026]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/anders-hemmingsen-og-hans-foelgere-har-faaet-nok-her-er-det-de-vil-efterlade-i-2026</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a4a49f66-3ccd-4917-81a5-2da19475910c</guid>
+            <pubDate>Thu, 31 Dec 2026 15:40:20 GMT</pubDate>
+            <description><![CDATA[Hvad skal vi tage med ind i det nye år? Ikke disse ting, mener instagrammer og podcaster Anders Hemmingsen. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hvad var årets største øjeblikke i kongehuset? Stil spørgsmål til DR's kongehusredaktør]]></title>
+            <link>https://www.dr.dk/nyheder/indland/hvad-var-aarets-stoerste-oejeblikke-i-kongehuset-stil-spoergsmaal-til-dr-s-kongehusredaktoer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:09474b47-9f7d-4b99-bb67-46eb0940a4d0</guid>
+            <pubDate>Thu, 31 Dec 2026 13:30:00 GMT</pubDate>
+            <description><![CDATA[Kongehuset har været vidt omkring i 2026, og nu er det tid til at se tilbage. Her kan du stille spørgsmål til Karen Lerbech. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA['Marlboro Man' er død i en alder af 99 år]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/marlboro-man-er-doed-i-en-alder-af-99-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9e92c6bc-623e-4f6e-86c4-b00d27bf232d</guid>
+            <pubDate>Thu, 31 Dec 2026 10:01:32 GMT</pubDate>
+            <description><![CDATA[Den amerikanske skuespiller Peter Walker var blandt andet kendt som en af de første Marlboro Men.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Festen & Gæsten: Legendarisk P3-program hjælper danskerne med den store nytårsfest]]></title>
+            <link>https://www.dr.dk/p3/festen-gaesten-legendarisk-p3-program-hjaelper-danskerne-med-den-store-nytaarsfest</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:bfb1ea08-6bdf-40d0-bbc3-759cb8900aa8</guid>
+            <pubDate>Thu, 31 Dec 2026 09:00:00 GMT</pubDate>
+            <description><![CDATA[P3’s nytårsprogram står igen klar til at hjælpe danskerne med at springe ud af 2026 med et brag af en nytårsfest.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tre ting, du måske ikke vidste om nytårstalen]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/reels/tre-ting-du-maaske-ikke-vidste-om-nytaarstalen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:8876cecd-d26f-493c-aa62-43c934ece019</guid>
+            <pubDate>Thu, 31 Dec 2026 07:39:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Annette Heick har lagt stemme til Disney-figur i 30 år. Nu takker hun af]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/annette-heick-har-lagt-stemme-til-disney-figur-i-30-aar-nu-takker-hun-af</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:744e1c4d-0b2c-488c-b004-0e920c11a4f7</guid>
+            <pubDate>Wed, 30 Dec 2026 21:13:43 GMT</pubDate>
+            <description><![CDATA[Annette Heick lægger Andersine på hylden efter tre årtier – en rolle, der har betydet noget særligt for hende. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA['De malkes som køer': Gucci-boss undskylder kommentar om pengestærke kunder]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/de-malkes-som-koeer-gucci-boss-undskylder-kommentar-om-pengestaerke-kunder</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4da9add4-ca27-4d72-b79b-20d0031cccf8</guid>
+            <pubDate>Wed, 30 Dec 2026 19:00:00 GMT</pubDate>
+            <description><![CDATA[Det var ment som selvkritik, lyder Luca de Meos forklaring om udtalelser om pengestærke kunder og ansatte.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Vil du opleve de store filmstjerner? Så skal du i teatret i 2027]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/vil-du-opleve-de-store-filmstjerner-saa-skal-du-i-teatret-i-2027</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:86774494-dc26-4eaa-8db9-8d330e1cf2dd</guid>
+            <pubDate>Tue, 29 Dec 2026 18:32:00 GMT</pubDate>
+            <description><![CDATA[Der er flere grunde til, at du næste år kan komme helt tæt på de stjerner, du plejer at se i film og serier. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Schmeichels nye titel: Arbejdsløs]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/reels/schmeichels-nye-titel-arbejdsloes</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:43909517-e199-4c0c-a1c7-ec252d709a86</guid>
+            <pubDate>Tue, 29 Dec 2026 15:30:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ny Harry Potter-serie slår seerrekord efter bare tre dage]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/film/ny-harry-potter-serie-slaar-seerrekord-efter-bare-tre-dage</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:11c8bc06-ffb6-4ba2-accf-1c207874bfd7</guid>
+            <pubDate>Mon, 28 Dec 2026 22:14:56 GMT</pubDate>
+            <description><![CDATA[Den nye serie baseret på J.K. Rowlings bøger har tiltrukket knap 47 millioner seere på verdensplan og overbevist flere skeptiske danske anmeldere.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tommy Kenter har tømt sin skuffe for idéer – men han har en enkelt tilbage i hovedet]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/tommy-kenter-har-toemt-sin-skuffe-ideer-men-han-har-en-enkelt-tilbage-i-hovedet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:bd00611c-514c-4b81-a298-3405cfbbcca2</guid>
+            <pubDate>Mon, 28 Dec 2026 20:09:00 GMT</pubDate>
+            <description><![CDATA[76-årige Tommy Kenter har stor succes med sit sidste Kentex-show. Efter seks årtier på scenen er han ikke helt færdig endnu. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Frank Ocean giver endelig lyd fra sig igen, men dansk fan tør næsten ikke håbe på mere]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/frank-ocean-giver-endelig-lyd-fra-sig-igen-men-dansk-fan-toer-naesten-ikke-haabe-paa-mere</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:255fb7a8-a1ee-471c-a8db-b9c23a071080</guid>
+            <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+            <description><![CDATA[Ti år efter sit seneste album lægger Frank Ocean ny sang på nettet.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[I år er publikum begyndt at vende ryggen til Zar Paulo. Men det er faktisk et godt tegn]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/zar-paulo-har-lagt-maerke-til-noget-saerligt-blandt-deres-publikum-i-aar</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:09cda347-ccce-4d0f-aee3-35c18a54cbea</guid>
+            <pubDate>Sun, 27 Dec 2026 14:02:00 GMT</pubDate>
+            <description><![CDATA[Både Zar Paulos forsanger, Emil Vammen, og strikdesigner Lærke Bagger har i år mærket danskernes voksende lyst til at være en del af et fællesskab.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hammerslags-eksperter gætter historisk langt forbi hinanden]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/reels/hammerslags-eksperter-gaetter-historisk-langt-forbi-hinanden</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:349af30d-eccd-4f1a-87bc-12a123f34b65</guid>
+            <pubDate>Sun, 27 Dec 2026 09:09:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Jane skrev satiriske historier om kærlighed og ægteskab, der efter 200 år stadig tiltrækker nye fans]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/jane-skrev-satiriske-historier-om-kaerlighed-og-aegteskab-der-efter-200-aar-stadig-tiltraekker-nye</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:584f0aac-0c0e-4283-bebd-b59b33f8287f</guid>
+            <pubDate>Sat, 26 Dec 2026 20:29:00 GMT</pubDate>
+            <description><![CDATA[Jane Austen skrev en af historiens mest populære kærlighedshistorier. Selv blev hun aldrig gift. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Birthe Kjær hylder manden bag smølferne]]></title>
+            <link>https://www.dr.dk/musik/reels/birthe-kjaer-hylder-manden-bag-smoelferne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:0a412339-d4c0-4b19-ac17-61bed50fcd88</guid>
+            <pubDate>Sat, 26 Dec 2026 06:15:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Her er de kendte navne, der døde i 2026]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/her-er-de-kendte-navne-der-doede-i-2026</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:46fc03cf-c977-49c1-89ad-bb190f38b431</guid>
+            <pubDate>Sat, 26 Dec 2026 06:02:00 GMT</pubDate>
+            <description><![CDATA[En række kendte personer fra ind- og udland er døde i året, der snart er forbi.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[I 70 år har danskerne elsket dette ferieparadis. I dag kan ferieboligerne snildt koste et tocifret millionbeløb]]></title>
+            <link>https://www.dr.dk/nyheder/kultur/i-70-aar-har-danskerne-elsket-dette-ferieparadis-i-dag-kan-ferieboligerne-snildt-koste-et-tocifret</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f4ade170-d5ee-484b-afc6-5e26522b7710</guid>
+            <pubDate>Fri, 25 Dec 2026 20:29:00 GMT</pubDate>
+            <description><![CDATA[Siden det første charterfly lettede i 50'erne, har Mallorca været et ferieparadis for danskerne. Men priserne er steget eksplosivt på boliger de seneste fem år. ]]></description>
+        </item>
+    </channel>
+</rss>

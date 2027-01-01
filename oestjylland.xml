@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Østjylland | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Østjylland</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:19 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/oestjylland" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[En lille bordbombe kan futte en container af: Sådan håndterer du nytårsskraldet]]></title>
+            <link>https://www.dr.dk/nyheder/indland/en-lille-bordbombe-kan-futte-en-container-af-saadan-haandterer-du-nytaarsskraldet</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1c3db5df-545d-4b62-862e-fc4c77c049a6</guid>
+            <pubDate>Fri, 01 Jan 2027 10:44:00 GMT</pubDate>
+            <description><![CDATA[Det er langt fra lige meget, hvor og hvordan du afleverer dit nytårsaffald.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Bliver dit nytår ofte en fuser? Psykologens gode råd til årets sidste aften]]></title>
+            <link>https://www.dr.dk/nyheder/indland/bliver-dit-nytaar-ofte-en-fuser-psykologens-gode-raad-til-aarets-sidste-aften</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:24c8391a-d369-4adc-8c66-7a8d01d52dca</guid>
+            <pubDate>Thu, 31 Dec 2026 11:46:00 GMT</pubDate>
+            <description><![CDATA[Forventningerne kan være tårnhøje, men svære at indfri, når vi skal skåle nytåret ind.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Fra enke og alene til ny kærlighed? De ældre står i kø til at fejre nytår på højskolerne]]></title>
+            <link>https://www.dr.dk/nyheder/indland/fra-enke-og-alene-til-ny-kaerlighed-de-aeldre-staar-i-koe-til-fejre-nytaar-paa-hoejskolerne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:06cc164f-b50d-426c-a792-64f6f0b9c607</guid>
+            <pubDate>Tue, 29 Dec 2026 20:42:00 GMT</pubDate>
+            <description><![CDATA[I stedet for at sidde alene hjemme til nytår, vælger flere ældre at tage på højskoleophold. Her kan de både svinge hofterne, synge fællessang og måske endda finde kærligheden.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tager iPad'en over i ferien? Sådan holder Maja sine børn væk fra skærmen – uden skænderier]]></title>
+            <link>https://www.dr.dk/nyheder/indland/tager-ipad-en-over-i-ferien-saadan-holder-maja-sine-boern-vaek-fra-skaermen-uden-skaenderier</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c39885a1-3ad8-473b-87fb-c94d6d3e8e3b</guid>
+            <pubDate>Sun, 27 Dec 2026 09:40:00 GMT</pubDate>
+            <description><![CDATA[Hjemme hos Maja Sülau i Hørning er skærmen pakket væk til hverdag. Alligevel overvejer hun nu en ny ferietradition.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Patienter venter månedsvis på afgørende hjælp, mens overlæge advarer om risiko for amputationer]]></title>
+            <link>https://www.dr.dk/nyheder/indland/patienter-venter-maanedsvis-paa-afgoerende-hjaelp-mens-overlaege-advarer-om-risiko-amputationer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:22a11934-1dfe-454e-aff0-ebb9a1d46e98</guid>
+            <pubDate>Sat, 26 Dec 2026 07:47:00 GMT</pubDate>
+            <description><![CDATA[Diabetesforeningen kalder det "helt uacceptabelt" og kræver national handling.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Julen er ekstra dyr i år: Her er tre spareråd]]></title>
+            <link>https://www.dr.dk/nyheder/indland/julen-er-ekstra-dyr-i-aar-her-er-tre-spareraad</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3188231b-8cd9-4b9f-882d-e88bb28a5a95</guid>
+            <pubDate>Mon, 21 Dec 2026 11:34:00 GMT</pubDate>
+            <description><![CDATA[En privatøkonomisk rådgiver giver her sine bedste bud på en billigere jul. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Efter den mest forfærdelige juleaften gav Emil sig selv et løfte]]></title>
+            <link>https://www.dr.dk/nyheder/indland/efter-den-mest-forfaerdelige-juleaften-gav-emil-sig-selv-et-loefte</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e65345c1-5d01-4ce5-bdda-26531ba4fd4c</guid>
+            <pubDate>Sun, 20 Dec 2026 19:24:00 GMT</pubDate>
+            <description><![CDATA[Interessen for at holde jul med fremmede stiger støt, lyder det fra Røde Kors. Emil Gandrup Sørensen og hans familie gør det for første gang i år.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Randers må være i chok: Mokai er fortid]]></title>
+            <link>https://www.dr.dk/nyheder/indland/randers-maa-vaere-i-chok-mokai-er-fortid</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:6dc01122-acb5-4499-b04a-fa2429dc72ff</guid>
+            <pubDate>Fri, 18 Dec 2026 08:36:00 GMT</pubDate>
+            <description><![CDATA[Royal Unibrew har valgt at udfase Mokai efter faldende salgstal. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Landets første rødlys-kameraer i gang i berygtet dødskryds]]></title>
+            <link>https://www.dr.dk/nyheder/indland/landets-foerste-roedlys-kameraer-i-gang-i-berygtet-doedskryds</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:0922de9b-bb5e-4b2c-8778-7832b829a686</guid>
+            <pubDate>Thu, 17 Dec 2026 17:55:00 GMT</pubDate>
+            <description><![CDATA[Kameraer registrerer nu automatisk bilister, der kører overfor rødt i kryds i Aarhus, hvor flere er dræbt i rødlys-ulykker]]></description>
+        </item>
+        <item>
+            <title><![CDATA[51-årig udvises af Danmark for at sende datter på genopdragelsesrejse]]></title>
+            <link>https://www.dr.dk/nyheder/indland/51-aarig-udvises-af-danmark-sende-datter-paa-genopdragelsesrejse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:fe517d20-2209-4a0b-a950-2308d2b13e25</guid>
+            <pubDate>Tue, 15 Dec 2026 13:28:00 GMT</pubDate>
+            <description><![CDATA[Manden får tre år og seks måneders ubetinget fængsel og bliver udvist af Danmark for bestandig. Han ønsker at anke dommen til landsretten.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Far risikerer at blive udvist i dag: Anklaget for at sende datter på fire år lang genopdragelsesrejse]]></title>
+            <link>https://www.dr.dk/nyheder/indland/far-risikerer-blive-udvist-i-dag-anklaget-sende-datter-paa-fire-aar-lang-genopdragelsesrejse</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2f6d4baf-b1e0-4f23-8946-94d504234168</guid>
+            <pubDate>Tue, 15 Dec 2026 06:14:00 GMT</pubDate>
+            <description><![CDATA[Aarhus Kommune kender til i alt fem konkrete sager i år, hvor der er mistanke om, at børn og unge har været eller er sendt på genopdragelsesrejse.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Forsyningsselskab advarer kunder efter sikkerhedsbrud]]></title>
+            <link>https://www.dr.dk/nyheder/seneste/forsyningsselskab-advarer-kunder-efter-sikkerhedsbrud</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:118a2ea8-b4cf-4c22-8b81-358e0c4e3171</guid>
+            <pubDate>Mon, 14 Dec 2026 15:08:31 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Miljøstyrelsen med løftet pegefinger: De her ting skal du undgå, når du køber julegaver til børn]]></title>
+            <link>https://www.dr.dk/nyheder/indland/miljoestyrelsen-med-loeftet-pegefinger-de-her-ting-skal-du-undgaa-naar-du-koeber-julegaver-til-boern</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:293b56b3-b216-4ae1-be40-9730d55280dd</guid>
+            <pubDate>Mon, 14 Dec 2026 05:24:00 GMT</pubDate>
+            <description><![CDATA[Indholdet af kemikalier i legetøj kan være skadeligt for børn, og derfor er der en række ting, du bør være opmærksom på, mener Miljøstyrelsen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Er du også træt af grannåle på gulvet? Sådan får du juletræet til at holde længe(re)]]></title>
+            <link>https://www.dr.dk/nyheder/indland/er-du-ogsaa-traet-af-grannaale-paa-gulvet-saadan-faar-du-juletraeet-til-holde-laenge-re</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:2c15afdd-041f-4db6-84ac-9039240775fc</guid>
+            <pubDate>Sun, 13 Dec 2026 19:42:00 GMT</pubDate>
+            <description><![CDATA[Ingen gider bruge julen på at støvsuge. Her guider en juletræsekspert dig til, hvordan du forlænger holdbarheden på juletræet.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Nu rykker kunstig intelligens helt ind under huden på danske rygpatienter som Turan]]></title>
+            <link>https://www.dr.dk/nyheder/indland/nu-rykker-kunstig-intelligens-helt-ind-under-huden-paa-danske-rygpatienter-som-turan</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e0275cab-0222-47bd-98ad-48e914b4d323</guid>
+            <pubDate>Sun, 13 Dec 2026 08:30:00 GMT</pubDate>
+            <description><![CDATA[Med Nordens første AI-rygrobot får en bred gruppe af danskere med slidgigt og diskusprolaps nu gavn af robotpræcision på operationsstuen.  ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Antallet af danske julemarkeder er stukket af, men hvorfor og hvilke er bedst?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/antallet-af-danske-julemarkeder-er-stukket-af-men-hvorfor-og-hvilke-er-bedst</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:581208b1-c79f-47fd-8f4f-df07ee53afce</guid>
+            <pubDate>Sat, 12 Dec 2026 19:34:00 GMT</pubDate>
+            <description><![CDATA[I år er der omkring 1.000 julemarkeder i Danmark, og det er flere end nogensinde. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Målrettet hærværk mørklægger lyssignal i stort vejkryds]]></title>
+            <link>https://www.dr.dk/nyheder/indland/maalrettet-haervaerk-moerklaegger-lyssignal-i-stort-vejkryds</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9dc3243e-d385-4961-ba69-e567e98d1224</guid>
+            <pubDate>Fri, 11 Dec 2026 19:02:00 GMT</pubDate>
+            <description><![CDATA[- Det er voldsomt. Jeg har ikke oplevet noget, der kommer i nærheden af det i de 11 år, jeg har været ved Aarhus Kommune, siger projektleder Asbjørn Halskov.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Emilla er overbevist om, at hun blev drugget: Nu står danske forskere bag gamechanger for drugging-ofre i hele verden]]></title>
+            <link>https://www.dr.dk/nyheder/indland/emilla-er-overbevist-om-hun-blev-drugget-nu-staar-danske-forskere-bag-gamechanger-drugging-ofre-i</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f04cffe5-bfb1-41b7-bf38-4120a64d3053</guid>
+            <pubDate>Fri, 11 Dec 2026 07:30:00 GMT</pubDate>
+            <description><![CDATA[Emilla Møller mistænker, at hun blev drugget med GHB. Ny banebrydende forskning kan spore stoffet markant længere tid i blodet. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[John ser sit værtshus efter fodbold-hærværk: 'Det er godt nok trist']]></title>
+            <link>https://www.dr.dk/nyheder/indland/john-ser-sit-vaertshus-efter-fodbold-haervaerk-det-er-godt-nok-trist</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:254402b6-d980-4cd7-8bda-6c093e180a9c</guid>
+            <pubDate>Thu, 10 Dec 2026 15:02:00 GMT</pubDate>
+            <description><![CDATA[John Schacht var blevet varslet en pubcrawl på op til 50 mennesker, men aftenen sluttede med et stort sammenstød mellem fodboldgrupperinger og 37 anholdelser.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[37 anholdt efter voldsomt sammenstød mellem fodboldfans i aftes]]></title>
+            <link>https://www.dr.dk/nyheder/indland/fodboldfans-laver-haervaerk-paa-klassisk-aarhus-vaertshus-dagen-foer-opgoer</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:df273ff7-3b0c-48b9-9a90-85680a0050c8</guid>
+            <pubDate>Thu, 10 Dec 2026 06:35:46 GMT</pubDate>
+            <description><![CDATA[Det gik blandt andet hårdt ud over værtshuset Hjorten, da AGF-fans og Twente-fans mødte hinanden i byen.]]></description>
+        </item>
+    </channel>
+</rss>

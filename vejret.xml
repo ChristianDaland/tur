@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Vejret | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Vejret</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:18 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/vejret" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Varmerekord, 'dunkelflaute' og en meget kold start - her er vejråret der gik]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/kom-med-i-arkiverne-hvad-husker-du-vejret-2026</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:8e1b52fc-c5c2-48cc-89a1-fc76c75b8ab5</guid>
+            <pubDate>Thu, 31 Dec 2026 07:58:00 GMT</pubDate>
+            <description><![CDATA[Vi ser tilbage på de største vejr-begivenheder, 2026 har budt på.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Regnjakke eller festtøj? Sådan bliver vejret nytårsaften]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/regnjakke-eller-festtoej-saadan-bliver-vejret-nytaarsaften</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:50843510-ebee-4ccf-9e48-477698d4a484</guid>
+            <pubDate>Wed, 30 Dec 2026 14:30:00 GMT</pubDate>
+            <description><![CDATA[Skal du ud at fejre årets sidste dag? Så kan det være en god idé at klæde sig på til lidt af hvert.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Snevejret deler Europa: Se, hvor der er gode forhold på pisterne]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/snevejret-deler-europa-se-hvor-der-er-gode-forhold-paa-pisterne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:d971f83d-7845-496a-ba47-ee1159ef8ac3</guid>
+            <pubDate>Tue, 29 Dec 2026 17:32:00 GMT</pubDate>
+            <description><![CDATA[Der er gode nyheder, hvis du er til ski. Juledagene har budt på sne, og det betyder fornuftige forhold på skibakkerne. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Norditalien får største mængde julesne i 45 år: Frygter for laviner]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/norditalien-faar-stoerste-maengde-julesne-i-45-aar-frygter-laviner</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:f87113b1-0a90-40e2-b4c5-d763b83eab71</guid>
+            <pubDate>Mon, 28 Dec 2026 15:50:00 GMT</pubDate>
+            <description><![CDATA[Et usædvanligt kraftigt snefald har lagt dele af Norditalien under et tykt lag sne.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Flot dag med sol, men vinden får det til at føles koldere]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/flot-dag-med-sol-men-vinden-faar-det-til-foeles-koldere</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:9131acec-e76e-4123-9f41-1c3ca687495c</guid>
+            <pubDate>Mon, 28 Dec 2026 11:10:21 GMT</pubDate>
+            <description><![CDATA[Selvom solen flere steder kommer til at titte frem, skal man ikke lade sig narre af temperaturen. Vinden får det til at føles markant koldere, og ved Vestkysten kan der komme vindstød af stormstyrke.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Ingen grund til at finde kælken frem: Varmen og regnen fortsætter i juledagene]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/ingen-grund-til-finde-kaelken-frem-varmen-og-regnen-fortsaetter-i-juledagene</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:dccef857-4936-45b1-b171-372faae277dd</guid>
+            <pubDate>Fri, 25 Dec 2026 12:45:00 GMT</pubDate>
+            <description><![CDATA[På 2. juledag vil de fleste vågne op til overskyet vejr, fortæller DR's vejrvært. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Julevejret deler landet i to: Her titter solen frem]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/julevejret-deler-landet-i-her-titter-solen-frem</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:414b153a-60c7-47e7-8d07-167a4575c51a</guid>
+            <pubDate>Thu, 24 Dec 2026 08:00:44 GMT</pubDate>
+            <description><![CDATA[Julevejret bliver mildt og byder på et kærkomment gensyn med solen, inden nye skyer og regn trækker ind fra vest i aften.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Supermåne pryder himlen juleaften]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/supermaane-pryder-himlen-juleaften</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:d651a492-4cd5-4705-bffe-f61120417bde</guid>
+            <pubDate>Wed, 23 Dec 2026 15:30:00 GMT</pubDate>
+            <description><![CDATA[Juleaftensdag kan du opleve årets største supermåne - hvis altså vejret tillader det.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hold ud - om lidt bliver det lysere]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/reels/hold-ud-om-lidt-bliver-det-lysere</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:eb77b8ce-c997-4010-a2d8-fb1a205bce6a</guid>
+            <pubDate>Mon, 21 Dec 2026 17:02:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Derfor vælter regnen ned over Ecuador]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/derfor-vaelter-regnen-ned-over-ecuador</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:dd1a9226-a6a9-4293-b829-4cb44dcaf29a</guid>
+            <pubDate>Mon, 21 Dec 2026 14:44:00 GMT</pubDate>
+            <description><![CDATA[Timingen er uheldig i Ecuador, hvor et rekordkraftigt vejrfænomen kan være med til at forstærke den naturlige regnsæson.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tæt tåge over dele af landet - og i aften vender den tilbage]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/taet-taage-over-dele-af-landet-og-i-aften-vender-den-tilbage</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:5b988421-85e9-4e74-8055-92cfab6711a9</guid>
+            <pubDate>Mon, 21 Dec 2026 07:59:29 GMT</pubDate>
+            <description><![CDATA[Mandagen byder på gråvejr fra morgen til aften, og flere steder kan tæt tåge give udfordringer i trafikken.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Hurra! Nu går vi mod lysere tider]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/hurra-nu-gaar-vi-mod-lysere-tider</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1c83cbd4-d1af-4f28-bc4f-12c61656a34e</guid>
+            <pubDate>Mon, 21 Dec 2026 07:46:00 GMT</pubDate>
+            <description><![CDATA[Årets korteste dag er nået, og selv om vinteren langtfra er forbi, er mørket på retur.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Ikke ét snefnug i prognoserne: Hvid jul er aflyst]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/ikke-et-snefnug-i-prognoserne-hvid-jul-er-aflyst</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:3275722f-7f55-4bb4-8dfa-9f3035e14012</guid>
+            <pubDate>Fri, 18 Dec 2026 10:51:50 GMT</pubDate>
+            <description><![CDATA[Der er ikke meget i vejrprognoserne, der tyder på sne, når julefreden sænker sig.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Havfugle skyller op på Californiens strande: Havet er blevet for varmt]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/havfugle-skyller-op-paa-californiens-strande-havet-er-blevet-varmt</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:1e676779-81a4-4fce-af04-7d69245bc70a</guid>
+            <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+            <description><![CDATA[En langvarig hedebølge i havet og vejrfænomenet El Niño har forstyrret livet under havoverfladen. Nu sulter havfuglene ihjel.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[42 kilometer i frostvejr: 82 løb maraton på Antarktis]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/reels/42-kilometer-i-frostvejr-82-loeb-maraton-paa-antarktis</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:dc3aad33-a10c-4ce2-8e31-87ab29bf3932</guid>
+            <pubDate>Wed, 16 Dec 2026 17:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Da Leonardo da Vinci malede for 500 år siden, så klimaet noget anderledes ud: Nu rustes maleri til 2027]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/da-leonardo-da-vinci-malede-500-aar-siden-saa-klimaet-noget-anderledes-ud-nu-rustes-maleri-til-2027</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:825a01d2-4fe2-4533-9b54-e1a419fe3ff3</guid>
+            <pubDate>Tue, 15 Dec 2026 16:13:00 GMT</pubDate>
+            <description><![CDATA[Leonardo da Vincis 530 år gamle maleri 'Den Sidste Nadver' er en del af UNESCO's verdensarv. Nu skal nye investeringer beskytte det mod blandt andet høje temperaturer.
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Tæt tåge tirsdag morgen: Her er forholdsreglerne]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/taet-taage-tirsdag-morgen-her-er-forholdsreglerne</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:16511903-7fdc-4d20-b52c-769a36cbd771</guid>
+            <pubDate>Mon, 14 Dec 2026 19:17:00 GMT</pubDate>
+            <description><![CDATA[Tæt tåge øger risikoen for trafikuheld. Sænk farten, hold afstand og beregn ekstra tid til turen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Nyd sneen i dag: En snedræber er på vej]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/nyd-sneen-i-dag-en-snedraeber-er-paa-vej</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:50bdcd82-6e50-4eef-9278-3b3524c5571d</guid>
+            <pubDate>Mon, 14 Dec 2026 11:24:55 GMT</pubDate>
+            <description><![CDATA[Det er om at nyde det, hvis du er glad for det hvide snedækkede landskab. Allerede i dag vender det - og det er ikke sikkert, at vi får sneen at se igen før jul. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[BILLEDSERIE Sne, sne sne - hvid weekend]]></title>
+            <link>https://www.dr.dk/nyheder/vejret/billedserie-sne-sne-sne-hvid-weekend</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:d3b955f6-18f4-4355-abb8-14bc7cd0eeef</guid>
+            <pubDate>Mon, 14 Dec 2026 10:43:04 GMT</pubDate>
+            <description><![CDATA[Vi har simpelthen modtaget så mange rigtig flotte og hyggelige billeder fra denne weekend. Se nogle af dem her]]></description>
+        </item>
+        <item>
+            <title><![CDATA[BILLEDSERIE Sne er lig med kælketure og snemænd]]></title>
+            <link>https://www.dr.dk/nyheder/indland/billedserie-sne-er-lig-med-kaelketure-og-snemaend</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c5a9edb7-bce6-4d85-9db1-cbc63ae23cce</guid>
+            <pubDate>Sun, 13 Dec 2026 14:33:27 GMT</pubDate>
+            <description><![CDATA[Flere nyder sneens muligheder i Danmark.]]></description>
+        </item>
+    </channel>
+</rss>

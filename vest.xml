@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Midt- og Vestjylland | DR</title>
+        <link>https://www.dr.dk/</link>
+        <description>Nyheder fra sektionen Midt- og Vestjylland</description>
+        <lastBuildDate>Fri, 01 Jan 2027 13:06:20 GMT</lastBuildDate>
+        <docs>https://www.dr.dk/nyheder/dr-nyheder-som-rss-feed</docs>
+        <generator>rss-feeds</generator>
+        <language>da</language>
+        <atom:link href="https://www.dr.dk/nyheder/service/feeds/regionale/vest" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Nytårsklassiker er spiseklar - men må ikke sælges]]></title>
+            <link>https://www.dr.dk/nyheder/indland/nytaarsklassiker-er-spiseklar-men-maa-ikke-saelges</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c656b003-5afc-41ff-8c2f-f802648f6c17</guid>
+            <pubDate>Thu, 31 Dec 2026 13:30:00 GMT</pubDate>
+            <description><![CDATA[Producent har lavet spiseklare østers i Limfjorden, men der er lang vej til, at forbrugere kan sætte tænderne i dem. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Skolebørn giver kongen gode råd til nytårstalen]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/skoleboern-giver-kongen-gode-raad-til-nytaarstalen</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:e1cb5ecd-6c65-462a-9608-70e0af4edafe</guid>
+            <pubDate>Thu, 31 Dec 2026 10:37:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Odderungen Odin skulle aflives, men dyrlæge sagde nej]]></title>
+            <link>https://www.dr.dk/nyheder/indland/odderungen-odin-skulle-aflives-men-dyrlaege-sagde-nej</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:7af8432b-5eb8-485d-9e8a-bb541f8d9449</guid>
+            <pubDate>Tue, 29 Dec 2026 13:48:00 GMT</pubDate>
+            <description><![CDATA[Lillejuleaften blev en forfrossen odderunge afleveret til aflivning på en dyrlægeklinik. Men i stedet for giftsprøjten fandt dyrlægen mælkeflasken frem.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Catering-firmaer har gyldne dage: Mange bestiller nytårsmenuen udefra]]></title>
+            <link>https://www.dr.dk/nyheder/indland/catering-firmaer-har-gyldne-dage-mange-bestiller-nytaarsmenuen-udefra</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:65cd9190-fca7-4294-a84d-97990bc8d194</guid>
+            <pubDate>Tue, 29 Dec 2026 12:28:00 GMT</pubDate>
+            <description><![CDATA[Nytårsaften er blevet en vigtig dag for mange restauranter og cateringvirksomheder. Stadig flere bestiller nemlig nytårsmaden ude.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Høje priser for nytårstorsk får danskerne til at kigge andre veje]]></title>
+            <link>https://www.dr.dk/nyheder/indland/hoeje-priser-nytaarstorsk-faar-danskerne-til-kigge-andre-veje</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:4064b40a-462b-413e-a5f0-a838bde64b82</guid>
+            <pubDate>Tue, 29 Dec 2026 08:02:00 GMT</pubDate>
+            <description><![CDATA[Det har været populært at spise torsk til nytår i mange år, men flere er begyndt at vælge billigere alternativer. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Vi panter løs, men kan du gætte, hvor meget og hvem der gør det mest?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/vi-panter-loes-men-kan-du-gaette-hvor-meget-og-hvem-der-goer-det-mest</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:77964a4c-d1dd-46f6-b376-cdb7b5b70d61</guid>
+            <pubDate>Mon, 28 Dec 2026 14:04:00 GMT</pubDate>
+            <description><![CDATA[Flasker og dåser hober sig op hen over julen i mange danske hjem, så i dag panter vi mere end normalt. ]]></description>
+        </item>
+        <item>
+            <title><![CDATA[De kan sluge en hel sæk pant ad gangen: Her finder du dem]]></title>
+            <link>https://www.dr.dk/nyheder/indland/de-kan-sluge-en-hel-saek-pant-ad-gangen-her-finder-du-dem</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:e7015a95-a1d6-4955-b845-2266b190d864</guid>
+            <pubDate>Mon, 28 Dec 2026 07:32:00 GMT</pubDate>
+            <description><![CDATA[Første hverdag efter jul er vinterens største pantdag, og flere af os vælger en nyere slags pantautomat, når vi skal af med store mængder. 
+]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Vi panter ekstra meget netop i dag]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/vi-panter-ekstra-meget-netop-i-dag</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:1f68f922-4fe6-4d2d-9ea7-9eaa3d325900</guid>
+            <pubDate>Mon, 28 Dec 2026 05:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Kan DR's mand slå 11-årig danmarksmester i bordtennis?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/kan-dr-s-mand-slaa-11-aarig-danmarksmester-i-bordtennis</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:8c159bbd-34da-434a-b856-1d3629dfe935</guid>
+            <pubDate>Sun, 27 Dec 2026 20:36:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Bedst med bat: I årets bordtennisklub giver de ældre den fuld skrue]]></title>
+            <link>https://www.dr.dk/nyheder/indland/bedst-med-bat-i-aarets-bordtennisklub-giver-de-aeldre-den-fuld-skrue</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:a20ba8b8-366e-4edf-ab89-7b21d38284cb</guid>
+            <pubDate>Sun, 27 Dec 2026 13:07:00 GMT</pubDate>
+            <description><![CDATA[Over halvdelen af medlemmerne er over 60 år i 'Årets bordtennisklub' i landsbyen Sjørring.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Her er tre råd til dig, der skal være julemand i aften]]></title>
+            <link>https://www.dr.dk/nyheder/indland/reels/her-er-tre-raad-til-dig-der-skal-vaere-julemand-i-aften</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:ccedf639-77c2-4ca5-b974-2c331809cd68</guid>
+            <pubDate>Thu, 24 Dec 2026 08:47:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ketty har lavet sprød svær i 37 år: Sådan gør hun]]></title>
+            <link>https://www.dr.dk/nyheder/regionale/midtvest/reels/ketty-har-lavet-sproed-svaer-i-37-aar-saadan-goer-hun</link>
+            <guid isPermaLink="false">urn:dr:umbraco:reel:fecec78e-304f-488b-80da-3a7473ebd783</guid>
+            <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Tre alternative ting, du kan lave juleaften]]></title>
+            <link>https://www.dr.dk/nyheder/indland/tre-alternative-ting-du-kan-lave-juleaften</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:83b64eef-8996-4a7d-b01c-1d7ea28c4f59</guid>
+            <pubDate>Wed, 23 Dec 2026 19:12:00 GMT</pubDate>
+            <description><![CDATA[Hvad skal juleaften gå med? Her er tre alternative idéer til den 24. december, hvis du vil prøve noget andet.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Juleretten der deler vandene - er vi langsomt ved at udfase den?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/juleretten-der-deler-vandene-er-vi-langsomt-ved-udfase-den</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:b2b985f5-cfd5-4072-92e9-50374fa064b3</guid>
+            <pubDate>Tue, 22 Dec 2026 15:59:00 GMT</pubDate>
+            <description><![CDATA[Blodpølse kæmper for sin plads på julebordet. Spørgsmålet er, om vi er i gang med at afvikle den som juletradition? Madhistoriker er ikke i tvivl.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Dansk favorit på julefrokostbordet er blevet tykkere, billigere og bedre op til jul]]></title>
+            <link>https://www.dr.dk/nyheder/indland/dansk-favorit-paa-julefrokostbordet-er-blevet-tykkere-billigere-og-bedre-op-til-jul</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:df935f0d-ac13-47b4-a51a-c1a90b2ef815</guid>
+            <pubDate>Tue, 22 Dec 2026 10:03:00 GMT</pubDate>
+            <description><![CDATA[Vestjyske fiskere har i de senere måneder landet langt flere og langt tykkere rødspætter, end de plejer. Og det vækker undren.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Mange unge plasmadonorer: Agnete giver sit blod og får cellerne tilbage]]></title>
+            <link>https://www.dr.dk/nyheder/indland/mange-unge-plasmadonorer-agnete-giver-sit-blod-og-faar-cellerne-tilbage</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:c29f1b82-6549-4245-804c-af9351148619</guid>
+            <pubDate>Tue, 22 Dec 2026 05:48:00 GMT</pubDate>
+            <description><![CDATA[Ny tappeafdeling i Herning har tappet flere tons blodplasma på et år.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Stjerneregn i Gjellerup: Mathilde og Mikkel har flettet sig til en millionforretning]]></title>
+            <link>https://www.dr.dk/nyheder/indland/stjerneregn-i-gjellerup-mathilde-og-mikkel-har-flettet-sig-til-en-millionforretning</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:63bd839c-8c09-4acc-8659-784c3f9f1c4f</guid>
+            <pubDate>Mon, 21 Dec 2026 13:29:00 GMT</pubDate>
+            <description><![CDATA[Søskendepars forretningseventyr begyndte som en hobby med at flette julepynt af presenningrester. Nu har det udviklet sig til en millionforretning med omkring 20 ansatte og egen butik.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Nu er det på plads: Skulpturen med de store bryster flytter til Lemvig]]></title>
+            <link>https://www.dr.dk/nyheder/indland/nu-er-det-paa-plads-skulpturen-med-de-store-bryster-flytter-til-lemvig</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:10716cfb-492d-4fe5-a724-e07a3866e0e2</guid>
+            <pubDate>Mon, 21 Dec 2026 11:46:19 GMT</pubDate>
+            <description><![CDATA[Efter en otte måneder lang sagsbehandling er det nu vedtaget, at 'Den Store Havfrue' kan flytte til Vestjylland.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Fænomen florerer på sociale medier: Kan din mobil virkelig forme din lillefinger?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/faenomen-florerer-paa-sociale-medier-kan-din-mobil-virkelig-forme-din-lillefinger</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:805b5102-16bc-4d5f-9ab4-2aa7d5683a54</guid>
+            <pubDate>Sat, 19 Dec 2026 20:14:00 GMT</pubDate>
+            <description><![CDATA[Fænomenet 'iPhone-pinky' vækker opsigt på sociale medier, men håndkirurg tvivler på sammenhængen.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Trods svinevalg køber danskerne masser af billig julegris: Hvad gør politikerne nu?]]></title>
+            <link>https://www.dr.dk/nyheder/indland/trods-svinevalg-koeber-danskerne-masser-af-billig-julegris-hvad-goer-politikerne-nu</link>
+            <guid isPermaLink="false">urn:dr:umbraco:article:66c389cc-6971-4d60-8698-d1cd2ebbcbf0</guid>
+            <pubDate>Sat, 19 Dec 2026 15:12:00 GMT</pubDate>
+            <description><![CDATA[Selvom snakken om dyrevelfærd fylder mere på Christiansborg, så flår danskerne stadig billige flæskestege op af kølediskene. ]]></description>
+        </item>
+    </channel>
+</rss>
