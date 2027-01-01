@@ -19,7 +19,7 @@ Object.assign(SETE,{skru:0});Object.assign(STILL,{
   løfterHjul:t=>({...STILL.grave(t),h:[-10,-46],l:.3,n:[30,-54],f:[34,-20],u:'ned'}),
   klør:t=>stå2(t,{n:[8,-152+sin(t*8)*1.6],f:[14,-88],l:.02,u:'undring'})});
 // Bilen uten hjulet: bare hjulbuen og bremseskiven er igjen. Kalles fra lagBilbilde
-function utenHjul(q){const x=NAV(),y=-35;q.save();q.globalCompositeOperation='destination-out';q.fill(el(x,y-1,43.6,43.6));q.beginPath();q.rect(x-46,-26,92,30);q.fill();q.restore();q.save();q.beginPath();q.rect(x-50,-90,100,64);q.clip();q.fillStyle='#0b0b0d';q.fill(el(x,y-1,43.6,43.6));q.restore();
+function utenHjul(q){const x=NAV(),y=-35;q.save();q.globalCompositeOperation='destination-out';q.fill(el(x,y-1,43.6,43.6));q.beginPath();q.rect(x-46,-26,92,42);q.fill();q.restore();q.save();q.beginPath();q.rect(x-50,-90,100,64);q.clip();q.fillStyle='#0b0b0d';q.fill(el(x,y-1,43.6,43.6));q.restore();
   q.fillStyle='#24272a';q.fill(rect(x-7,-68,14,34,3));vol(q,l=>{l.fillStyle='#8b9397';l.fill(el(x,y,19,19));l.fillStyle='#5c6468';l.fill(el(x,y,9,9));l.fillStyle='#a8b0b4';l.fill(el(x,y,4,4))},{r:3,d:.5,l:.5});q.fillStyle='#8f3a2c';q.fill(rect(x+9,-47,10,20,3));q.fillStyle='#1b1d1f';for(let i=0;i<5;i++)q.fill(el(x+cos(i*1.257-1.57)*6.4,y+sin(i*1.257-1.57)*6.4,1.2,1.2))}
 
 function lagFremhjul(){VEI.kø.push(lagHjulting);const i=AVT.findIndex(a=>['dame','jente'].includes(a.kjønn)),W=i<0?1:i;REISE.fremhjul={W:'p'+W,M:'p'+(1-W),X:0,v:700,cam:0,zo:1,i:-1,u:0,vipp:0,vippmål:0,funnet:0,skrudd:0,jekk:0}}
