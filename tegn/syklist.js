@@ -28,8 +28,8 @@ function tegnTruffet(q){const S=TRUFFET,d=diskNå(),a1=HI()?.n==='uhellskastet'?
   }else vis()}
 // Disken som ligger i kurven til historien er over
 function kurvkø(){const d=HI()?.n==='uhellskastet'&&HI().m?diskNå():null;return d?.inne?[[KURV[1]+.5,()=>{ag.save();ag.globalAlpha=tone01();diskbilde(ag,d);ag.restore()}]]:[]}
-function syklistliv(dt){const S=TRUFFET;if(!S)return;if(L.sted!=='kobenhavn'||REISE){TRUFFET=null;return}
-  const med=HIST?.n==='uhellskastet',k=S.klonk==null?-1:t-S.klonk;if(!med)S.drar=true;
+function syklistliv(dt){const S=TRUFFET;if(!S)return;const med=HIST?.n==='uhellskastet';if(L.sted!=='kobenhavn'&&!med||REISE){TRUFFET=null;return}
+  const k=S.klonk==null?-1:t-S.klonk;if(!med)S.drar=true;
   if(S.drar){S.fot+=(0-S.fot)*min(1,dt*6);S.v=min(SYKF,S.v+300*dt)}else if(k>=0){S.v=max(0,S.v-680*dt);S.fot+=((S.v<120?1:0)-S.fot)*min(1,dt*8)}
   S.x-=S.v*dt;A.syklist.x=S.x-10;A.syklist.y=KBH.bane;if(S.x<-640)TRUFFET=null}
 Object.assign(HENDER,{s_sykler(){HIST.m??={};TRUFFET={x:1069,v:SYKF,fot:0};S0=null},

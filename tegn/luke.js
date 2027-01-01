@@ -44,9 +44,10 @@ function takting(q,E){const R=REISE;if(R?.tøm!=='luke')return;lagLuketing();con
   if(R.fase!=='pakk'&&R.fase!=='ut')return;q.save();q.globalAlpha=R.fase==='pakk'?kl(0,.8,R.u):1;lystLuke('hull',null,am).sett(q,X,Y);q.translate(X-35,Y-5);q.rotate(-.42-sin(t*3)*.03*(R.fase==='ut'?2:1));lystLuke('lem',null,am).sett(q,0,0);q.restore()}
 
 // ---- Motorveien ----
-function tegnLuke(E){const R=REISE,C=R.luke,B=bromål(),z=B.z,am=E.amb,v=VEI.v,Å=VEI.Å,l=KJ.lengde,m=(KJ.start||0)+l/2,Af=c=>hex(c).map((q,i)=>q*am[i]/255),Ac=(c,a)=>rgb(Af(c),a),Sk=c=>rgb(mix(Af(c),c,E.lampe*.6));
-  const sx=w/2,xl=C.X-sx/z,xr=xl+w/z,W=xr-xl,yb=(h-B.y)/z,yt=-B.y/z,km=C.X,gå=(par,gap,f)=>{const o=km*(1-par);for(let i=floor((xl-o)/gap)-1;i<(xr-o)/gap+1;i++)f(i*gap+o,i)};
-  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';himmel(g,w,h,E,B.y-125*z);g.setTransform(z*dpr,0,0,z*dpr,(sx-C.X*z)*dpr,B.y*dpr);g.lineCap=g.lineJoin='round';
+// Det flate landet bak veien, som også melketuren bruker. cam er midten av bildet, og B og z er hvor veien ligger og hvor stort alt er
+function flattland(E,C,B,z,cam){const am=E.amb,v=VEI.v,Å=VEI.Å,Af=c=>hex(c).map((q,i)=>q*am[i]/255),Ac=(c,a)=>rgb(Af(c),a),Sk=c=>rgb(mix(Af(c),c,E.lampe*.6));
+  const sx=w/2,xl=cam-sx/z,xr=xl+w/z,W=xr-xl,yb=(h-B.y)/z,yt=-B.y/z,km=cam,gå=(par,gap,f)=>{const o=km*(1-par);for(let i=floor((xl-o)/gap)-1;i<(xr-o)/gap+1;i++)f(i*gap+o,i)};
+  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';himmel(g,w,h,E,B.y-125*z);g.setTransform(z*dpr,0,0,z*dpr,(sx-cam*z)*dpr,B.y*dpr);g.lineCap=g.lineJoin='round';
   const nr=am.map(q=>q>>3).join(),T=C.nr===nr?C.tre:(C.nr=nr,C.tu=VEI.tust.map(c=>lys1(c,am)),C.tre=VEI.tre.map(c=>lys1(c,am))),by=KAI(VEI.sted),tk=VEI.tre[0].width/(by?180:VEI.sted==='skog'?270.4:150),T1=by?[6]:VEI.sted==='skog'?[0,1,3]:[0,1],
     tre=(L1,x,y,s1,k)=>{g.save();g.translate(x,y);g.scale(s1,s1);g.drawImage(L1.u,-L1.ox,-L1.oy,L1.W/k,L1.H/k);g.restore()};
   // Flatt land med vindmøller, jorder og gårder
@@ -56,6 +57,8 @@ function tegnLuke(E){const R=REISE,C=R.luke,B=bromål(),z=B.z,am=E.amb,v=VEI.v,�
   gå(.22,620,(x,i)=>{g.fillStyle=Ac(v?['#f4f8fc','#dbe5ef'][i&1]:VEI.år==='høst'?['#c9a55a','#8a7a4a','#a98f52'][(i%3+3)%3]:['#e6c93a','#8fae4e','#d8c77a'][(i%3+3)%3]);g.fill(poly([[x,-122],[x+420,-122],[x+560,-106],[x-90,-106]]))});
   gå(.3,1500,(x,i)=>{g.fillStyle=Ac('#f1ece0');g.fillRect(x,-158,150,50);g.fillStyle=Ac(v?'#eef3f8':'#a8432f');g.fill(poly([[x-10,-156],[x+20,-192],[x+130,-192],[x+160,-156]]));g.fillStyle=rgb(E.lampe>.2?'#ffd48c':mix(Af('#3d4d50'),E.bunn,.1));for(const q of[24,62,104])g.fillRect(x+q,-142,16,16);g.fillStyle=Ac('#8a3a2c');g.fillRect(x+164,-148,84,40);g.fillStyle=Ac(v?'#eef3f8':'#5f6468');g.fill(poly([[x+156,-146],[x+176,-176],[x+238,-176],[x+256,-146]]))});
   gå(.5,360,(x,i)=>{if(hash(i,2)<.6)tre(T[T1[floor(hash(i,7)*T1.length)]],x+hash(i,4)*200,-98,.34+hash(i,5)*.14,tk)});
+  return{am,v,Å,Af,Ac,Sk,sx,xl,xr,W,yb,yt,km,gå,T,T1,tk,tre}}
+function tegnLuke(E){const R=REISE,C=R.luke,B=bromål(),z=B.z,l=KJ.lengde,m=(KJ.start||0)+l/2,{am,v,Af,Ac,Sk,sx,xl,xr,W,yb,km,T,T1,tk,tre}=flattland(E,C,B,z,C.X);
   // Veien den andre veien, langt bak
   g.fillStyle=Ac(v?'#7f868d':'#66666a');g.fillRect(xl,-96,W,13);g.fillStyle=Ac('#e9e7df');for(let x=floor(xl/260)*260;x<xr;x+=260)g.fillRect(x,-90,120,1);
   const bil=(i,x,y,s1,flip)=>lystLuke('biler',i,am).sett(g,x,y,s1,flip),rundt=(a,T2)=>((a%T2)+T2)%T2-T2/2;
