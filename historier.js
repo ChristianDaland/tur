@@ -839,5 +839,21 @@ const HISTORIER={
    {skjer:'e_kastfisk',a:{dir:-1,still:'kasterFisk'},si:['a','Hent!','Fetch!'],sek:1.3,se:-60},
    {skjer:'e_hjemigjen',a:{still:'se'},sek:3.4,se:0},
    {d:{til:[166,86],dir:-1,gjør:'ligge'},a:{dir:1,still:'vente'},se:140},
-   {b:{still:'sitteLe'},si:['b','Der kom det en til.','There is another one.'],sek:3.2,se:270}]}
+   {b:{still:'sitteLe'},si:['b','Der kom det en til.','There is another one.'],sek:3.2,se:270}]},
+
+ uhellskastet:{navn:['Uhellskastet','The lucky throw'],når:['kaffe','jobb','tur'],krav:'kobenhavn',viser:'kurv',mann:true,følg:true,
+  idé:'Han skal vise at han treffer kurven på første forsøk',vending:'Disken treffer en syklist i hjelmen',poeng:'Hun kaster den tilbake, og den går rett i kurven',
+  start:{a:{til:[215,122],dir:1,still:'sikte'},b:{til:[62,112],dir:1,still:'stå'},d:{til:[136,129],dir:1,gjør:'sitte'}},
+  steg:[{si:['a','Se nå! Rett i kurven.','Watch this! Straight in.'],sek:2.4,se:300},
+   {skjer:'s_sykler',a:{still:'svinge'},sek:.45,se:330},
+   {skjer:'s_kast',a:{still:'kaste'},sek:.85,se:'flyr'},
+   {skjer:'s_klonk',a:{still:'vente'},b:{still:'vente'},d:{til:[300,130],dir:1,gjør:'stå'},sek:2,se:'flyr'},
+   {a:{still:'snakke'},si:['a','Å nei! Unnskyld!','Oh no! So sorry!'],sek:2,se:340},
+   {skjer:'s_si',a:{still:'vente'},d:{gjør:'sitte'},sek:2.3,se:'flyr'},
+   {skjer:'s_tilbake',a:{still:'fange'},sek:1.15,se:'flyr'},
+   {a:{still:'serOpp'},b:{still:'serOpp'},sek:1.7,se:'flyr'},
+   {skjer:'s_kurv',sek:1.5,se:'flyr'},
+   {b:{still:'snakke'},si:['b','Slik gjør man det.','That is how you do it.'],sek:2.2,se:150},
+   {skjer:'s_drar',a:{still:'vente'},b:{still:'stå'},d:{gjør:'stå'},sek:3.6,se:300},
+   {a:{still:'snakke'},d:{gjør:'sitte'},si:['a','Akkurat som jeg planla.','Just as I planned.'],sek:3,se:260}]}
 };

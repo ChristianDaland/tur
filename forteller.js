@@ -17,7 +17,7 @@ const hvemMåker=()=>{const v=[0,1].map(i=>barnet(i)?AVT[i].kjønn==='gutt'?1:0:
 // Den lengste historien varer i omtrent 45 sekunder, og de skal rekke å gå på plass også. På nyttårsaften starter ingen som ikke rekker å bli ferdig
 const HISTLENGDE=150;
 function startHistorie(n){if(UTFLUKT[n])return startUtflukt(n);if(HISTORIER[n])avbrytUtflukt();const h=HISTORIER[n];if(!h||!klarNå||REISE||!kanSpille(h)||!rekker(HISTLENGDE))return false;
-  const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),D=h.dame?[0,1].filter(i=>['dame','jente'].includes(AVT[i].kjønn)):[],i=D.length===1?D[0]:l?(k[0]??r[0]??0):h.måker?hvemMåker():floor(Math.random()*2);
+  const l=h.liker,k=[0,1].filter(i=>AVT[i].liker===l),r=[0,1].filter(i=>AVT[i].også===l),D=h.dame||h.mann?[0,1].filter(i=>(h.mann?['mann','gutt']:['dame','jente']).includes(AVT[i].kjønn)):[],i=D.length===1?D[0]:l?(k[0]??r[0]??0):h.måker?hvemMåker():floor(Math.random()*2);
   begynn(n,h,{a:A['p'+i],b:A['p'+(1-i)],d:A.dyr,...lagRoller(h.kunde)});forrigeHist=n;merk('tur-historier',n);visTittel(navnet(h));return true}
 // Setter i gang en historie, eller et av øyeblikkene i kjaere.js
 function begynn(n,h,r){if(HIST)ryddHistorie();sier=[];HIST={n,h,i:-1,fra:t,tid:0,r,bilde:null};for(const a of[A.p0,A.p1]){a.svar=0;a.fr=null;a.akt='hist';if(a.vei)a.vei=[]}Object.assign(A.dyr,{svar:0,ærend:null,neste:0,vei:[],løper:false});
